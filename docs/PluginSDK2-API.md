@@ -2,7 +2,7 @@
 
 本参考以 HutaoPlugin.idl、C# PluginContext.cs / PluginSettings.cs / HutaoPlugin.cs 和正式宿主 PluginHostContext.cs 为准。SDK 产品版本 2.0 与 ABI major 1 / minor 0 是不同的概念；ABI 是 DLL 与宿主二进制接口，不能因 C# 或 C++ 项目重构而改变既有 IID 和 vtable 方法顺序。
 
-先阅读 [架构与开发模型](PluginSDK2-Architecture.md) 了解 ABI、NuGet、宿主和插件的关系；[开发技术记录](PluginSDK2-EngineeringNotes.md) 解释线程、封送、XAML 与构建方面的历史问题。
+动手示例和各功能需要的清单能力见 [能力清单与 C# / C++ 教程](PluginSDK2-Cookbook.md)。先阅读 [架构与开发模型](PluginSDK2-Architecture.md) 了解 ABI、NuGet、宿主和插件的关系；[开发技术记录](PluginSDK2-EngineeringNotes.md) 解释线程、封送、XAML 与构建方面的历史问题。
 
 具体旧版 API 与新版代码对照见 [迁移](PluginSDK2-Migration.md)，完整 UI 示例与 XBF/PRI 说明见 [XAML 开发指南](PluginSDK2-Xaml.md)。游戏附加库是 [包声明](PluginSDK2-Packages.md) 贡献，不新增任意进程控制 ABI。
 
@@ -102,14 +102,14 @@ Dispatcher.InvokeAsync(Action) 保证 callback 在 UI 执行，不保证调用�
 
 WinUI 自身的 Click、Command 等事件未必经 SDK ABI adapter，异步事件应使用 Context.RunOnUiAsync 并在其中 catch 异常。页面关闭时解除 handler、撤销观察者、取消自有工作。SDK 不能强行取消任意第三方 Task；作者要让工作响应关闭，并在完成时检查页面是否已经关闭。
 
-## 3. UI 的三种正式模式和一项实验
+## 3. UI 模式
 
 | ui.mode | 允许的 UI | 必须注意 |
 |---|---|---|
 | none | 不注册导航或视图 | 可注册命令、设置等 |
 | programmatic | new Button / StackPanel 等内置控件 | 无 xaml capability |
 | loose | 程序式控件、LoadXaml/ParseXaml | xaml capability；松散 XAML 不含 x:Class 或编译事件 |
-| compiled | WinUI runtime component + 内嵌 XBF 的组件 PRI | C++ PrototypeHost 已实测，主程序已接入待验收；C# compiled 未实现 |
+| compiled | WinUI 编译型页面 + 内嵌 XBF 的组件 PRI | C# 模板和 CppCompiled 样例均提供实现；按 [验收指南](PluginSDK2-Testing.md) 验证宿主运行 |
 
 ### 松散 XAML（.xaml）
 
@@ -164,9 +164,9 @@ public sealed partial class Model : System.ComponentModel.INotifyPropertyChanged
 
 `root.DataContext = model` 时，原生 WinUI 使用插件侧 CCW（COM Callable Wrapper）访问 Model，宿主不需要知道 Model CLR 类型。此实现需要跨独立 AOT 运行时的真实验证，当前不能承诺所有 Binding、转换器、模板都支持。事件方式是独立基线，不是 Binding 通过的证据。
 
-### 编译期 XAML 实验
+### 编译期 XAML
 
-C++ runtime component 的 Page 使用正常 IDL、x:Class、x:Bind、编译器生成的 Connect/GetBindingConnector 与 InitializeComponent。组件 PRI 内嵌 XBF，不分发独立 XBF。两个宿主共享 PluginPriResources：ResourceManagerRequested 接入普通 MRT manager，ResourceNotFound 将未找到的组件资源路由到其 PRI，返回 EmbeddedData。PrototypeHost 使用生成的 AddOtherProvider；主程序保留原有自动 provider 生成并显式实现 IXamlMetadataProvider 补充插件查找。C++ PRI 页面、Click 与 Exercise ABI 已有用户成功日志；主程序编译、两种发布及完整资源行为待验证。C# 编译型模板使用相同的 PRI 路由和 WinRT 激活接口，详见 [XAML 指南](PluginSDK2-Xaml.md)。
+C++ runtime component 的 Page 使用正常 IDL、x:Class、x:Bind、编译器生成的 Connect/GetBindingConnector 与 InitializeComponent。组件 PRI 内嵌 XBF，不分发独立 XBF。两个宿主共享 PluginPriResources：ResourceManagerRequested 接入普通 MRT manager，ResourceNotFound 将未找到的组件资源路由到其 PRI，返回 EmbeddedData。PrototypeHost 使用生成的 AddOtherProvider；主程序保留原有自动 provider 生成并显式实现 IXamlMetadataProvider 补充插件查找。C++ PRI 页面、Click 与 Exercise ABI 已有用户成功日志。主程序 Native AOT 构建已通过，普通版和 AOT 版的完整资源行为仍需实际运行验证。C# 编译型模板使用相同的 PRI 路由和 WinRT 激活接口，详见 [XAML 指南](PluginSDK2-Xaml.md)。
 
 ## 4. C++/WinRT ABI 参考
 
@@ -188,8 +188,9 @@ MIDL 的 14 个接口及 IID 在 HutaoPlugin.idl 中。所有公共参数使用 
 | IPluginCommand | ExecuteAsync(commandId) | 返回 IAsyncAction |
 | IPluginSettingObserver | OnChanged(name) | 已持久化设置观察者 |
 | IPluginUi | LoadXaml(relativePath)、ParseXaml(markup) | 松散 XAML |
+| IHutaoGamePathService | LocateAsync() | Services.winmd 中的业务接口。game-path + active UI；未找到返回空字符串 |
 
-GetService 只识别上述允许服务的 IID，未知 Guid 返回 null。获取服务不代表可以跳过 capability 与 phase 验证。禁止查询主程序 IServiceProvider、Window、ViewModel、IMessenger、数据库或游戏注入接口。WinRT QI（QueryInterface）不是安全边界；宿主在调用时再次验证权限。
+GetService 识别宿主显式公开的服务 IID，包括上述上下文服务及 `IHutaoGamePathService`。未知 IID 或当前未提供的服务返回 null。获取服务不代表可以跳过 capability 与 phase 验证。禁止查询主程序 IServiceProvider、Window、ViewModel、IMessenger、数据库或游戏注入接口。WinRT QI（QueryInterface）不是安全边界；宿主在调用时再次验证权限。
 
 ```cpp
 auto settings = context.Settings();

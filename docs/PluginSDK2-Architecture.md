@@ -113,6 +113,8 @@ PrototypeHost 复用加载器、驻留、会话、context 和设置存储的源�
 
 ## 5. 我应该怎样开发？
 
+[能力清单与动手教程](PluginSDK2-Cookbook.md) 按需求列出 SDK 能力和清单配置，并提供从现有 C# / C++ 模板开始的代码。内部主程序调用的边界和新增服务流程见 [宿主服务与 Authoring](PluginSDK2-Authoring.md)。
+
 日常在 VS Build / Publish（C# NativeAot profile），然后运行 Pack-Samples.ps1（仓库样例）或 Pack-Plugin.ps1（外部模板）生成 .hutao。MIDL 生成由项目自动执行。Build-Sdk.ps1 仅供 SDK 发行者，Test-Packaging.ps1 仅供维护者回归，不要求插件开发者运行。
 
 SDK 源码根目录按职责分为 contracts（IDL/ABI）、libraries（可复用库）、samples（独立可运行示例）、templates（外部项目起点）、tools（命令行工具）、tests（测试宿主）和 build（构建脚本）。CppCore 与 CppCompiled 是不同 DLL；不再由 ID 选择是否加载 XBF。
@@ -129,4 +131,4 @@ SDK 源码根目录按职责分为 contracts（IDL/ABI）、libraries（可复�
 | 发布给用户 | 分发 .hutao；用户在正式插件管理页检查来源和哈希，确认后启用 |
 | 扩展宿主 API | 先设计并审核 ABI/IID、capability、线程、所有权、版本和测试，不直接引用内部业务类型 |
 
-C++ 编译期 Page 使用组件 DLL + 内嵌 PRI；PrototypeHost 的初始化、Click 与异步 ABI 已有用户实测成功报告。主程序已接入相同 PluginPriResources，启用/启动/更新不再拒绝 compiled；新的主程序 JIT/AOT 编译及运行尚未验收。主程序保留 XAML 编译器自动发现控件库 provider，App 显式实现 IXamlMetadataProvider，在生成的 provider 后查询插件 provider。C# 模板和样例使用编译型 XAML，通过同名组件 PRI 和元数据提供程序加载。现有 V2 loose 包继续沿用既有 ABI。完整开发命令见 [开发者上手](PluginSDK2-GettingStarted.md)，接口见 [API](PluginSDK2-API.md)，包规范见 [Packages](PluginSDK2-Packages.md)，历史技术问题见 [Engineering Notes](PluginSDK2-EngineeringNotes.md)，验证证据见 [Testing](PluginSDK2-Testing.md)。
+C++ 编译期 Page 使用组件 DLL + 内嵌 PRI；PrototypeHost 的初始化、Click 与异步 ABI 已有用户实测成功报告。主程序已接入相同 PluginPriResources，启用/启动/更新不再拒绝 compiled；主程序 Native AOT 打包已通过 Windows CI，普通版和 AOT 版中插件运行仍需验收。主程序保留 XAML 编译器自动发现控件库 provider，App 显式实现 IXamlMetadataProvider，在生成的 provider 后查询插件 provider。C# 模板和样例使用编译型 XAML，通过同名组件 PRI 和元数据提供程序加载。现有 V2 loose 包继续沿用既有 ABI。完整开发命令见 [开发者上手](PluginSDK2-GettingStarted.md)，接口见 [API](PluginSDK2-API.md)，包规范见 [Packages](PluginSDK2-Packages.md)，历史技术问题见 [Engineering Notes](PluginSDK2-EngineeringNotes.md)，验证证据见 [Testing](PluginSDK2-Testing.md)。

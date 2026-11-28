@@ -40,7 +40,7 @@ v1 示例包含这些项目项：
 <ProjectReference Include="..\..\Snap.Hutao.Remastered\Snap.Hutao.Remastered\Snap.Hutao.Remastered.csproj" />
 ```
 
-删除 GenerateHutaoPlugin、旧 SDK 引用和主程序 ProjectReference。复制新版 templates/CSharpPlugin，修改项目名称、插件 ID 和 manifest。新版项目的关键项如下（完整配置见模板）：
+用 Visual Studio 的「创建新项目」选择新版 C# Native AOT 模板，修改插件 ID 和 manifest，再把旧业务源码迁进新项目。旧的 GenerateHutaoPlugin、SDK 1.0 引用和主程序 ProjectReference 无需迁移。新版项目的关键项如下（完整配置见模板）：
 
 ```xml
 <PropertyGroup>
@@ -98,7 +98,11 @@ await counter.ResetAsync();
 
 OnLoad 注册默认值；在 active 状态读写设置。在 OnInstall 需要迁移自己的文件时使用 Context.DataDirectory，确保幂等。保留 manifest ID、设置名称和类型，旧的 JSON 设置才有机会被读取；不要在安装时把所有值无条件重置。
 
-## 4. 导航：不再寻找主窗口，也不需要 Harmony
+## 4. 把旧版补丁迁移成正式扩展点
+
+1.0 的 [TestPlugin 源码](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/2.0.2/src/Snap.Hutao.Plugin.SDK/TestPlugin/TestPlugin.cs) 通过 `context.ServiceProvider.GetRequiredService<T>()` 获取 `IMessenger`、`IPluginService` 和 `ITaskContext`，通过 `Harmony.PatchAll` 给 `MainWindow` 构造函数附加 Postfix（构造结束后执行的补丁），以在窗口重建时补回菜单。2.0 的导航、通知和调度 API 覆盖这些需求，原有补丁、反射查找和服务获取应改成对应的调用。
+
+迁移时先找出旧补丁的业务目的。如果是添加菜单、显示通知、保存设置或定位路径，直接对照 [当前能力清单](PluginSDK2-Cookbook.md)。如果补丁用来替换主程序算法、拦截内部方法，或读取没有公开接口的状态，则 2.0 没有通用替代。应提出具体的事件、命令或服务契约，并说明所需输入、输出、调用时机与授权。普通 .NET 版宿主也使用 2.0 的原生加载路径；重新引用主程序或安装 Harmony 不会恢复旧加载模型。详细原因见 [宿主服务与 Authoring](PluginSDK2-Authoring.md)。
 
 v1 示例在 OnEnable 中调用 SetupPage，使用反射寻找 MainView、遍历 VisualTree，再执行：
 
@@ -160,7 +164,7 @@ public TestPluginPage(HutaoPlugin plugin) : base(plugin)
 
 旧 PluginScopedPage.LoadXamlManually 先调用 Assembly.GetManifestResourceStream 读取 EmbeddedResource，找不到就尝试 Assembly.Location 旁的文件；再 XamlReader.Load(string)，将结果赋给 Page.Content。这不是 XAML 编译器生成的 InitializeComponent，也没有使用该插件自己的 XBF/PRI。
 
-v2 把松散 XAML 改为标准 .xaml，作为 None 项而不是 Page，放到 staging/views/，调用：
+新 C# 模板默认使用编译型 XAML。迁移可重新建立 Page，用 `InitializeComponent` 载入内嵌 XBF，具体见 [C# 编译型页面](PluginSDK2-Xaml.md#c-编译型页面)。以下是需要保留旧式运行时解析时的写法：将松散 XAML 改为标准 .xaml，作为 None 项，放到 staging/views/，用 `ui.mode: loose` 并声明 `xaml`：
 
 ```csharp
 [WinRT.DynamicWindowsRuntimeCast(typeof(FrameworkElement))]

@@ -21,6 +21,26 @@ flowchart LR
 
 原有 HutaoPluginCreate、14 个核心接口及 IID 不变。新增业务契约不再手写 IDL。正式主项目继续实现业务逻辑，Authoring 项目只编译公开契约；这是防止依赖环和把主程序实现带进插件的构建边界。
 
+## 插件能引用主程序后调用任意方法吗？
+
+SDK 2.0 支持通过公开 WinRT 契约调用**正在运行的宿主实例**。普通 C# `ProjectReference` 只给编译器一组类型和依赖。即使某段代码能成功引用并编入 Native AOT 插件，那也是插件编译进去的代码，无法借此获得宿主正在使用的服务实例、静态状态或 UI 对象。这也适用于普通 .NET 版宿主，因为两种宿主都用同一原生插件加载路径。C++ 项目用 WinMD 生成的是接口投影，WinMD 本身没有可供直接调用的业务实现。
+
+三个环节须同时成立：
+
+| 环节 | 当前设计 |
+|---|---|
+| 两端知道方法怎么调用 | 公共 WinRT 接口和固定 IID（接口标识）写入 WinMD。CsWinRT 与 C++/WinRT 各生成自己语言的调用代码。 |
+| 插件拿到活的宿主对象 | 宿主在 `OnLoad` 传入 `IPluginContext`。后续按 IID 调用 `GetService`，由宿主选择要返回的接口。 |
+| 宿主允许这次调用 | `PluginHostContext` 检查 capability、会话状态和 UI 线程，再调用主程序自己的服务。 |
+
+`QueryInterface`（C++ 的 `try_as<T>()`）询问一个已取得的 WinRT 对象是否实现某个 IID。给它随意填一个 GUID 无法获得其他任意对象，即使对象支持多个接口，敏感操作仍由宿主在调用时验证。C# 的 `Context.GamePath` 是 SDK 对这一查询的强类型包装；它没有公开一个能按任意 .NET 类型获取宿主对象的容器。
+
+实际例子：仓库内 `IGameService.GetGamePathAsync()` 返回 `ValueTask<ValueResult<bool, string>>`。宿主用依赖注入（DI）容器取得正在运行的 `IGameService` 实例，调用该方法，把内部结果适配成 `IAsyncOperation<string>`（WinRT 可等待的异步结果）。C# 插件用 `await`，C++ 用 `co_await`。调试时可以从 `Context.GamePath` 追到 `PluginHostContext.GetService` / `LocateAsync`，再到 `PluginService.LocateGamePathAsync` 和 `GameService.GetGamePathAsync`。
+
+- [C# SDK 的服务属性](../src/Snap.Hutao.Plugin.SDK/libraries/Snap.Hutao.Plugin.SDK/PluginContext.cs)
+- [正式宿主的服务分发和检查](../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Service/Plugin/PluginHostContext.cs)
+- [正式宿主的游戏路径适配](../src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Service/Plugin/PluginService.cs)
+
 ## 为什么不对整个主程序直接打开 CsWinRTComponent？
 
 CsWinRT 2.3.1 的 Authoring 是扫描公开 API 的组件生成器，而不是按任意标记自动选择所有 CLR 方法的代理生成器。当前主程序的 Service/Game/IGameService.cs 已包含 ValueTask<ValueResult<bool,string>>、Func<string,Task<ValueResult<bool,string?>>>、GameAccount 和 IAdvancedCollectionView<GameAccount> 等签名。它们不能原样成为 WinRT ABI。已有 XAML 类型、公开泛型、DI 和其他生成代码也是需要审查的范围。不能通过 suppression 把这些类型变成合法 ABI。
@@ -28,6 +48,8 @@ CsWinRT 2.3.1 的 Authoring 是扫描公开 API 的组件生成器，而不是�
 公开契约放在独立的 Authoring 项目。它使用完整组件生成流程产出 WinMD，主程序继续实现业务服务。这个构建边界让 Projection 可以先读取契约，再供主程序引用。把契约生成放进主程序会让 Projection 依赖主程序，同时让主程序依赖 Projection，形成项目引用循环。
 
 新增服务时，先在 `contracts/Services` 定义 WinRT 能表达的接口并分配稳定 IID（接口标识），再重建 Projection，最后在主程序的 `PluginHostContext` 实现授权与分发。比如返回字符串的异步方法使用 `IAsyncOperation<string>`，由宿主内部把现有异步服务接到该 WinRT 接口。接口签名和宿主实现可以独立演进。
+
+CsWinRT 版本影响能生成哪些组件元数据与封送代码，SDK 的公开服务范围由上述接口和宿主分发决定。即便换用 CsWinRT 3.x 并成功编译，普通 CLR 方法、内部容器实例和 Harmony 的修改方式依然没有自动对应的插件 API。
 
 ### 复现主程序集直接 Authoring 的诊断
 
@@ -85,6 +107,18 @@ if (service)
 
 模块模式使用 `import winrt.Snap.Hutao.Plugin.Services;`，参考 samples/CppCore。不要在 worker 直接调用该服务；通过已有 dispatcher 返回 UI。C# facade 使用具体接口转换而不是依赖反射动态发现任意服务类型。无需激活新 runtimeclass，也无需 DllGetActivationFactory 来创建游戏服务。
 
+## 维护者如何增加一个宿主能力
+
+以游戏路径为骨架。外部插件作者可以在插件内添加自己的功能；要新增能访问**宿主内部状态**的能力，需要在宿主代码和 SDK 中一起增加公共契约。
+
+1. **先定义业务意图。** 例如“定位游戏路径”，确定调用何时允许、找不到时返回什么、可能修改哪些状态。沿用宿主现有服务，避免向插件暴露整个容器或内部 ViewModel。
+2. **为这个意图设计 WinRT 接口。** 在 `contracts/Services` 增加公开 C# 接口、固定且唯一的 IID，选择 WinRT 能表示的签名。WinRT 异步结果用 `IAsyncAction` / `IAsyncOperation<T>`，具体业务实体要有明确的公共契约。现有 IID 的方法布局必须保持稳定；不兼容变更定义新接口及 IID。
+3. **先构建契约和投影。** `Snap.Hutao.Plugin.Services.Authoring.csproj` 输出 Services WinMD，`Snap.Hutao.Plugin.Projection.csproj` 消费该 WinMD，C++ 的工程引用同一份元数据。用投影生成出的接口编译宿主实现和插件，避免两端各自手写一个同名接口导致 IID 或布局漂移。
+4. **实现宿主适配和权限。** 按 `PluginHostContext.GetService` 及 `LocateAsync` 的模式显式注册接口，检查线程、能力和会话，必要时用 `Track` 将已启动的异步操作计入关闭流程。宿主内部把公开签名转换为现有 DI 服务调用。若加新的 capability，同时审核清单校验、宿主授权和信任确认对用户的说明。
+5. **提供 C# 与 C++ 的使用方式。** C# 暴露强类型访问器，像 `PluginContext.GamePath` 一样使用具体投影类型。C++ 通过生成的头文件或模块，按 IID 查询后转换；服务可能缺失，插件应能报告原因或降级。重新打包并在测试宿主与正式宿主的普通版、Native AOT 版实际执行，分别验证有权、无权、找不到服务及会话结束。
+
+这个流程把对第三方的兼容承诺放在公共接口上。宿主内部的 `GameService` 可以改名或更换实现，只要公开 ABI 和语义保持兼容，已编译插件就仍可使用。
+
 ## 构建机制与 AOT
 
 Authoring 项目设置 CsWinRTComponent=true，使用完整组件生成流程；不启用 CsWinRTGenerateWinMDOnly。CsWinRT 2.3.1 同时开启二者会生成 ExportsType.g.cs，却跳过生成它依赖的 WinRT.Module，导致 CS0234。关闭 CsWinRTGenerateProjection 和 CsWinRTAotExportsEnabled；尽管生成组件代码，消费者仍只使用其 WinMD，不链接或激活 Authoring 程序集。详见 [技术记录](PluginSDK2-EngineeringNotes.md)。源码参考 [Generator.cs](https://github.com/microsoft/CsWinRT/blob/2.3.1.260716.1/src/Authoring/WinRT.SourceGenerator/Generator.cs)、[Helper.cs](https://github.com/microsoft/CsWinRT/blob/2.3.1.260716.1/src/Authoring/WinRT.SourceGenerator/Helper.cs)、[Authoring.targets](https://github.com/microsoft/CsWinRT/blob/2.3.1.260716.1/nuget/Microsoft.Windows.CsWinRT.Authoring.targets)。
@@ -101,7 +135,7 @@ Projection 以 ReferenceOutputAssembly=false 引用 Authoring 项目；生成的
 
 如果编译报 `SHSGAOT`，先根据诊断找到原始类型声明。Roslyn 的两个源生成器读取同一份输入声明，不能假定一个生成器会在同一次编译中看到另一个生成器刚生成的属性。WinRT AOT 所需的 opt-in 元数据应按诊断放在输入源码上。[源生成器验收指南](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered.SourceGeneration/blob/main/docs/developer-validation.md) 说明如何运行测试、检查生成文件和核对应用实际还原的版本。
 
-## 本地验收（当前未在 Windows 执行）
+## 本地验收步骤
 
 1. 在 SDK 根目录执行下面的命令，确认两个 WinMD、Projection 生成源码以及 IHutaoGamePathService 固定 IID。
 ```powershell
@@ -115,4 +149,4 @@ Get-ChildItem .\artifacts\metadata\*.winmd
 5. 去掉 manifest 的 game-path 后重新打包，GetService 应返回 null；使用 QI 取得接口后调用仍应拒绝。测试关闭阶段和后台线程调用、原始 HRESULT、重复调用、禁用重新启用。
 6. 检查 SDK pack 与仓库外模板，Authoring 实现 DLL 不应成为运行时依赖；验证 WinMD/IID 在不同构建和语言中一致。全部记录 Pass/Fail/NotRun，不能由生成器测试通过推断 Windows ABI 已通过。
 
-当前仅实现并提交第一项 C# First 真实业务服务与消费链路，其他胡桃业务能力尚未迁移；旧核心 IDL 保留。Windows build、AOT publish、四组合、主程序真实服务、负例与仓库外分发均 NotRun。
+[#427 的 Windows CI](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/actions/runs/46046916068) 已通过 Debug、Release 和主程序 Native AOT 打包。上面的手动测试还要分别记录插件实际运行结果，特别是正式宿主服务、仓库外项目和关闭阶段的负例。

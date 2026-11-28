@@ -2,7 +2,7 @@
 
 本指南针对 SDK 2.0 源码及本地预发布分发目录。适用于 x64 Windows，目标 .NET 11、Windows App SDK 2.6.6-experimental、CsWinRT 2.3.1、C++/WinRT 3.0.260818.1、Windows SDK 10.0.28000.0。实际版本以仓库 Directory.Packages.props 为准。不要独立升级 WinAppSDK 或改用其他架构来解决 ABI 问题。本文中的 2.0.0-preview.1 是本地构建版本示例，不表示包已公开发布。
 
-如果需要访问胡桃真实业务服务而不只是开发自己的 UI，请阅读 [C# First Authoring 与业务服务调用](PluginSDK2-Authoring.md)。当前新增 IHutaoGamePathService；C# SDK 和 C++ WinMD 均提供该接口。
+先完成原始模板的创建、发布和安装，然后用 [能力清单与动手教程](PluginSDK2-Cookbook.md) 添加页面、设置、命令和宿主服务调用。要了解插件能调用哪些宿主函数，见 [宿主服务与 Authoring](PluginSDK2-Authoring.md)。
 
 ## 0. 最短路径：先让你的第一个插件出现一个导航项
 
@@ -15,9 +15,9 @@
 3. C# 模板通过 NuGet 引用同版本的 SDK。设置包含 SDK 和 Projection 两个包的源，使用项目自带的 `NativeAot` 发布配置。C++ 模板把项目的 `HutaoNativeSdkRoot` 指向从同一个 NuGet 包解出的 `tools/native`，或完整分发中的 `native`。该目录应包含 `include` 和 `metadata`。两个 C++ 模板都需要 C++ 桌面开发工具和项目指定的 Windows SDK。命名模块版使用 VS 2026 18.7、v145 工具集及 C++/WinRT 3.0，在项目中生成并导入 `winrt.*` 模块。头文件版通过 `#include` 使用同版本的 WinRT 投影。
 4. 在项目目录运行 `Pack-Plugin.ps1`，用 `-SdkDirectory` 指向含 `PluginPack/PluginPack.exe` 的完整 SDK 分发目录。
 
-Visual Studio 会扫描用户模板目录，不需要安装 VSIX（Visual Studio 扩展）。NuGet 的项目依赖安装发生在项目创建之后，因此项目模板 ZIP 需要手动复制。
+Visual Studio 会扫描用户模板目录，不需要安装 VSIX（Visual Studio 扩展）。NuGet 的项目依赖安装发生在项目创建之后，因此首次安装需要放置模板 ZIP。之后每个项目都从「创建新项目」生成。
 
-### 复制源码模板
+### 可选：直接使用源码项目
 
 **C#：** 复制 templates/CSharpPlugin 到 C:\MyPlugin。在 Visual Studio 的 Tools → NuGet Package Manager → Package Manager Settings → Package Sources 添加 C:\HutaoSdk\nuget（保留 Windows App SDK 所需源）。打开 MyPlugin.csproj，右键项目 → Publish → NativeAot → Publish，输出 `publish/MyPlugin.dll` 和 `publish/MyPlugin.pri`。然后在项目目录运行：
 
@@ -52,7 +52,7 @@ NuGet 只负责给 C# 开发者分发编译所需的 SDK/投影。它不是运�
 
 ## 2. 工具链与获取 SDK
 
-在 Windows 安装 Visual Studio 2026、Desktop development with C++、C++ WinUI 开发组件、Windows SDK 10.0.28000.0、.NET 11 SDK、PowerShell 7。C# 也需要 C++ 链接工具才能完成 Native AOT 发布。打开 Developer PowerShell for VS 可确保 MSVC 工具可用。
+在 Windows 安装 Visual Studio 2026、Desktop development with C++、C++ WinUI 开发组件、Windows SDK 10.0.28000.0（当前 C++ 模板的目标）、.NET 11 SDK、PowerShell 7。主程序及 C# 契约构建按项目目标 SDK 选择 MIDL 工具，见 [Authoring](PluginSDK2-Authoring.md)。C# 也需要 C++ 链接工具才能完成 Native AOT 发布。打开 Developer PowerShell for VS 可确保 MSVC 工具可用。
 
 ### 从宿主仓库构建一份 SDK 分发
 
@@ -190,7 +190,7 @@ C++ 替换入口文件为 bin\Release\MyNativePlugin.dll，保持 staging 的相
 PrototypeHost 是正常的 WinUI 3 应用，可以从 SDK 分发目录直接启动，也可在仓库中设为启动项目。它不依赖 Snap Hutao 的数据库、登录、游戏服务或窗口结构；它链接正式宿主的会话、加载器、ABI context、设置存储源码。它允许测试包及显式信任的开发 DLL；正式主程序只接受 .hutao/.hutaodisabled 包。推荐测试打包后的真实 .hutao，避免缺少资源和依赖。
 
 ```powershell
-& C:\HutaoSdk\PrototypeHost\PrototypeHost.exe (Resolve-Path .\MyPlugin.hutao).Path
+& C:\HutaoSdk\PrototypeHost\PrototypeHost.exe (Resolve-Path .\artifacts\MyPlugin.hutao).Path
 ```
 
 命令行仅填入路径，不跳过确认。点击 Inspect and load，确认 ID/版本/哈希，选择下拉中的视图并测试。对于你自己的插件，在 Plugin command 下拉框选择已注册的任意命令，点击 Run command；仓库 TestPlugin 的 Exercise ABI 只是其中一个回归命令。正式插件管理页也可执行已注册的命令。使用 VS 调试器 Attach to Process；C++ 选择 Native，C# Native AOT 使用 Native 调试器和对应发布 PDB，普通 C# 托管调试器不能把 AOT DLL 当普通 IL 模块调试。PDB 单独保留，通常不打入用户包。

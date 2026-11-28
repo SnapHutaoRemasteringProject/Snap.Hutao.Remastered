@@ -54,7 +54,7 @@ pwsh -File .\build\Pack-Samples.ps1 -Configuration Debug
 | PKG-02 | 增加 managed DLL、错误架构、重复 ID、错误 hash | pack/verify/安装拒绝，扫描不执行 DLL |
 | SEC-01 | 拒绝信任、改包字节、管理员启动、异常退出 | 不加载未批准哈希；管理员无自动启用；running marker 触发恢复模式 |
 | SET-01 | 主程序设置页修改、Reset、重启 | 缓存与持久文件一致，插件页面刷新；模拟 IO 失败不假成功 |
-| UPDATE-01 | 安装 v1 测试包、暂存 v2、重启 Apply、启用 | 旧进程不替换，备份直到新版本成功；测试中途退出及 Roll back |
+| UPDATE-01 | 安装较低版本的 SDK 2.0 包、暂存同 ID 较高版本的 SDK 2.0 包、重启 Apply、启用 | 旧进程不替换，备份直到新版本成功；测试中途退出及 Roll back |
 | GAME-01 | 验证缺失能力、未声明路径、重复声明、错误 PE 与被修改的包 | 验证器拒绝，无游戏执行 |
 | GAME-02 | 在游戏允许的隔离环境验证已批准 active 包的原有 Island 启动扩展 | 仅声明的库进入当前启动流程；未批准、禁用、普通启动及 Resume 不加入；无兼容性保证（NotRun） |
 | NAV-01 | 多插件贡献、跨页面导航/返回、窗口重建 | 内置导航仍正常，插件项有唯一 ID，宿主 PluginHostPage 承载，离开后关闭 view |
@@ -65,28 +65,30 @@ pwsh -File .\build\Pack-Samples.ps1 -Configuration Debug
 | 插件产物 | JIT PrototypeHost | Native AOT PrototypeHost |
 |---|---|---|
 | C++ Core（程序式 UI、loose .xaml） | 正向运行 | 正向运行 |
-| C++ Compiled（XBF、x:Bind） | 正向实验 | 正向实验 |
+| C++ Compiled（XBF、x:Bind） | 正向运行 | 正向运行 |
 | C# Native AOT | 正向运行 | 正向运行 |
 | C# 普通 IL DLL（PublishAot=false，直接加载裸 DLL） | 用户确认失败，缺少入口 | 实测 EntryPointNotFoundException / Win32 127 |
 
-前六项应分别记录真实运行结果；编译期 XAML 仍是实验。后两项是诊断用例，不代表支持普通托管插件。PrototypeHost 的裸 DLL 调试入口不进行额外 PE 预检查，以观察 Windows 原生加载器 LoadLibraryExW 或 CsWin32 GetProcAddress 的实际错误。正式 .hutao 包仍要求原生 x64 DLL，保留原有 CorHeader 校验。使用以下命令构建独立的诊断样本，不覆盖 Native AOT 发布输出：
+前三种插件在两个宿主中的六个组合应分别记录运行结果。普通 IL DLL 一行用于诊断，正式包校验只接受原生入口。PrototypeHost 的裸 DLL 调试入口不进行额外 PE 预检查，以观察 Windows 原生加载器 LoadLibraryExW 或 CsWin32 GetProcAddress 的实际错误。正式 .hutao 包仍要求原生 x64 DLL，保留原有 CorHeader 校验。使用以下命令构建独立的诊断样本，不覆盖 Native AOT 发布输出：
 
 ```powershell
 dotnet build .\samples\CSharpAot\TestPlugin.Aot.csproj -c Release -p:Platform=x64 -p:PublishAot=false -p:SelfContained=false -o .\artifacts\managed-fixture
 pwsh -File .\build\Test-Packaging.ps1 -ManagedDll .\artifacts\managed-fixture\TestPlugin.Aot.dll
 ```
 
-测试脚本将普通托管 DLL 替换合法包入口并重新计算正确的 SHA256，再要求 verify 拒绝；因此失败不能被简单归因于哈希错误。随后分别启动 JIT/AOT PrototypeHost，手动填入该裸 DLL 完整路径（不要打包），Inspect and load，确认仅加载本地自己构建的可信样本。记录 LoadLibraryExW 是否成功；若失败，记录 Win32Exception.NativeErrorCode；若映射成功但没有 HutaoPluginCreate 导出，则记录 CsWin32 GetProcAddress 的 EntryPointNotFoundException。2026-11-27 用户报告两种宿主均不能加载普通 IL DLL；提供的 AOT 日志显示 LoadLibraryExW 成功，GetProcAddress(HutaoPluginCreate) 返回 ERROR_PROC_NOT_FOUND (127)，JIT 也报告失败但未提供完整栈。这证实普通 Build 不会生成原生导出，不恢复 ALC 托管加载器。每项记录 commit、SDK 版本、宿主路径、包 SHA256、Windows build、日志及 Pass/Fail/NotRun。正式 Snap Hutao 已接入 compiled 模式，仍需真实编译与运行验收。
+测试脚本将普通托管 DLL 替换合法包入口并重新计算正确的 SHA256，再要求 verify 拒绝；因此失败不能被简单归因于哈希错误。随后分别启动 JIT/AOT PrototypeHost，手动填入该裸 DLL 完整路径（不要打包），Inspect and load，确认仅加载本地自己构建的可信样本。记录 LoadLibraryExW 是否成功；若失败，记录 Win32Exception.NativeErrorCode；若映射成功但没有 HutaoPluginCreate 导出，则记录 CsWin32 GetProcAddress 的 EntryPointNotFoundException。2026-11-27 用户报告两种宿主均不能加载普通 IL DLL；提供的 AOT 日志显示 LoadLibraryExW 成功，GetProcAddress(HutaoPluginCreate) 返回 ERROR_PROC_NOT_FOUND (127)，JIT 也报告失败但未提供完整栈。这证实普通 Build 不会生成原生导出，不恢复 ALC 托管加载器。每项记录 commit、SDK 版本、宿主路径、包 SHA256、Windows build、日志及 Pass/Fail/NotRun。正式 Snap Hutao 已接入 compiled 模式，仍需插件运行验收。
 
-C++ compiled 是单独实验：重建 CppCompiled 并打包仅含 DLL + PRI 的新包，选择 C++ compiled (experimental)，确认 Generated InitializeComponent returned、[PluginPRI] Last embedded resource 为组件资源（不是 none）、x:Bind 文本和 Click；然后测试主题、嵌套控件、相同名称资源、多插件、两个发布宿主。标准模板的 App 生成的 AddOtherProvider 接入亦需验证。失败不影响 core 的程序式/loose 测试。正式应用现可安装启用 compiled；对 C# 重复相同步骤。额外用 `dumpbin /exports` 验证两个导出，用 `makepri dump` 检查两页的 XBF 都是 EmbeddedData，并在 Binding 页面验证计数和主题文字更新。
+单独运行编译型 XAML 用例：重建 CppCompiled 并打包仅含 DLL + PRI 的新包，选择 C++ compiled (experimental)，确认 Generated InitializeComponent returned、[PluginPRI] Last embedded resource 为组件资源（不是 none）、x:Bind 文本和 Click；然后测试主题、嵌套控件、相同名称资源、多插件、两个发布宿主。标准模板的 App 生成的 AddOtherProvider 接入亦需验证。失败不影响 core 的程序式/loose 测试。正式应用现可安装启用 compiled；对 C# 重复相同步骤。额外用 `dumpbin /exports` 验证两个导出，用 `makepri dump` 检查两页的 XBF 都是 EmbeddedData，并在 Binding 页面验证计数和主题文字更新。
 
 ## 3. 当前状态与发布门槛
 
 已报告的真实测试（旧 Debug harness）：两种 DLL 编译/发布与打包成功，两种插件加载 UI 成功；C++ compiled Page 在旧独立 XBF / 绝对 URI 方案中成功；新版 PRI-only 路径由用户确认成功（见下方 E22 证据）。2026-11-27 用户随后确认 C++ Core 已正常加载（拆分前的代码）。拆分后的三项目、标准扩展名与六正两负矩阵仍需重新验证。C# Exercise ABI 曾报 Expected UI STA，随后提交的同步上下文修复尚无完整回归证据。旧 JIT/AOT Publish 宿主启动均 FailFast，随后用户引入标准 WinUI 模板。
 
-本轮结构调整、主程序接入、三种核心 UI、Binding 示例、本地 SDK 分发、更新恢复与测试脚本是源码实现，**没有 Windows 执行环境中的新构建/运行结果**。不得把实现完成当作测试通过。正式合并/发布前必须运行上述测试；特别是标准 WinUI 生成的 metadata provider、资源发布、C# AOT Binding、主程序 DI 生成器、退出与更新故障注入。原始 Design.md 是目标规范，实际差异：更新显式重启应用、旧包先卸载保留数据再安装；正式主程序编译期 XAML 已开放源码路径，但运行未验收；未发布 NuGet；缺少真实 ABI 引用计数压力测试、全部事务故障注入及生产性能基线。需要后续真实 Windows 日志才能关掉这些门槛，不是隐藏的兼容承诺。
+[#427 的 Windows CI](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/actions/runs/46046916068) 通过了 Debug、Release 测试及主程序 Native AOT MSIX 打包。Windows 上点「创建新项目」生成三个仓库外插件工程、实际发布和安装，以及插件在正式宿主的四个语言/发布组合中的运行，应各自记录结果。优先检查编译期元数据、内嵌资源、C# AOT Binding 和关闭时回调清理。原始 Design.md 是目标规范，当前升级流程需要显式重启和应用暂存更新，旧包迁移先卸载并保留数据。
 
 ## 4. 主程序测试
+
+用 [动手教程](PluginSDK2-Cookbook.md) 的计数器包走一遍新建、编译、发布、设置值变更、对话框取消和确认、路径查询、关闭及重新启用。这样可以同时检查模板创建的项目和宿主 API。
 
 打开 src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx，按仓库现有 AOT/non-AOT 构建和 MSIX 发布流程。不要修改主程序 TFM、Windows App SDK、CI 发布配置规避插件问题。建议先使用独立 profile（仓库支持的 SNAP_HUTAO_PROFILE_ROOT，仅 unpackaged），避免真实用户 Plugins 目录。插件管理页安装两个 core .hutao 并执行上述用例；测试管理员确认、正常关闭、模拟崩溃、重启、更新与回滚、旧包列表和数据保留。正式主程序包含核心宿主源码，PrototypeHost 通过 Compile Link 编译这些文件；不依赖 Snap.Hutao.Plugin.Host.dll。
 
