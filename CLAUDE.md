@@ -427,6 +427,17 @@ the build fails with `CS9275`); write a normal constructor in that case.
   30 seconds; an initial download gets two minutes. Missing/invalid ETags trigger an unconditional
   refresh.
   `SettingKeys.MetadataBundlePath` is a developer override that skips the download.
+- **Proto startup uses the cached bundle when its game version matches.** The current game version is
+  computed from local time by `GenshinVersionSchedule` (release instants at 06:00 UTC+8; the table
+  records the non-42-day versions: 1.1 was 44 days, 2.7 62, 2.8 43, 3.1–3.3 35, and 6.x ended at
+  6.7 before 7.0). Only versions after the last table entry use the 42-day cadence, so a future
+  exception must be added to the table. When a fresh cached bundle's `MetadataBundle.version` equals
+  that version, `ProtoMetadataProvider` maps it immediately and runs the ETag check in the
+  background; a `200` download is decoded, swapped in and its derived cache cleared without
+  restarting. When the versions differ, the provider waits for the conditional request and loads
+  the resulting bundle even if it still does not match the computed version. A missing cache always
+  downloads. Background refreshes are silent (no `MetadataInitialization` activity updates) and are
+  serialized with the foreground refresh in `HttpMetadataBundleSource`.
 - Pages read through the `GetContextAsync` extensions
   (`Service/Metadata/ContextAbstraction/MetadataServiceContextExtension.cs`) and the
   `Service/Metadata/MetadataServiceImmutable*Extension.cs` projections; both go through
@@ -712,6 +723,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-11-29 | Proto metadata startup is now version-aware: `GenshinVersionSchedule` computes the current game version from local time (explicit non-42-day starts through 7.2, 42-day extrapolation afterwards). `ProtoMetadataProvider` maps a matching cached bundle immediately and refreshes its ETag in the background, reloading the bundle and clearing derived caches when a download arrives; a mismatched cached bundle waits for the check and is then loaded even if it still does not match. `HttpMetadataBundleSource` now exposes local lookup and a serialized `SynchronizeAsync` with optional activity reporting, and codec reads allow the background atomic replacement. |
 | 2026-11-29 | Inno Setup no longer bundles or installs the Visual C++ Redistributable: removed `VC_redist.x64.exe` (and its `IsVCInstalled`/`InitializeSetup` install flow) from `Installer/installer.iss`, deleted the tracked binary, and dropped the `VC Redist` download task from all three Cake scripts. |
 | 2026-11-29 | Fixed WikiAvatar namecard protobuf contract by matching producer and client inheritance layouts: `AvatarNameCard` inherits `NameDescription`, the base owns fields 1–2, and `ProtoInclude(100, AvatarNameCard)` carries subtype fields 3–4 in a nested message. Verified the producer-to-client bundle round trip for all four fields. Namecard `CachedImage`/`ItemIcon` use classic bindings backed by generated WinRT property accessors to avoid Native AOT connector casts. |
 | 2026-11-28 | Fixed the recurring Native AOT wiki grid crash (#389): the generated `WikiAvatarPage_obj4_Bindings.Connect` cast its bound custom `ItemIcon`, so avatar/weapon/monster grid templates now use classic bindings on `ItemIcon` and retain compiled bindings on framework elements. Added generated WinRT bindable-property accessors for the exact model properties those bindings read, avoiding reflection fallback. The three wiki `SettingsExpander` item templates also use classic bindings while keeping `SettingsCard` roots, avoiding both the custom-control connector cast and the `Grid`-root style exception; documented the rule in §5.3. |

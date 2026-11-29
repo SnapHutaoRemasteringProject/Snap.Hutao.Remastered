@@ -4,15 +4,27 @@
 namespace Snap.Hutao.Remastered.Service.Metadata.Provider.Proto;
 
 /// <summary>
-/// Ensures a local bundle file exists, conditionally refreshes it when supported by the source, and
-/// returns its path. A separate contract so a future git or snapshot source can replace HTTP without
-/// touching <see cref="ProtoMetadataProvider"/>.
+/// Locates and refreshes the local bundle file. A separate contract so a future git or snapshot
+/// source can replace HTTP without touching <see cref="ProtoMetadataProvider"/>.
 /// </summary>
 public interface IMetadataBundleSource
 {
     /// <summary>
-    /// Returns the local bundle path, or null when no usable bundle is available (no network and no
-    /// cached file). Never deletes the previous bundle on failure.
+    /// Whether <see cref="SynchronizeAsync"/> can observe a remote update. A developer override path
+    /// is a fixed local file, so it never starts a background refresh.
     /// </summary>
-    ValueTask<string?> EnsureLocalBundleAsync(CancellationToken token = default);
+    bool IsRemoteRefreshEnabled { get; }
+
+    /// <summary>
+    /// Returns the local bundle path without touching the network, or null when no usable file is
+    /// present. Expired cache entries are removed here.
+    /// </summary>
+    string? GetLocalBundlePath();
+
+    /// <summary>
+    /// Conditionally refreshes the local bundle and returns the usable path. A <c>304</c> or a failed
+    /// refresh keeps the previous file; null means no bundle is available (no network and no cached
+    /// file). Never deletes the previous bundle on failure.
+    /// </summary>
+    ValueTask<MetadataBundleSyncResult> SynchronizeAsync(bool reportActivity, CancellationToken token = default);
 }

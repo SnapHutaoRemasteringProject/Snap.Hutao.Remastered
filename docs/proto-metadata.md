@@ -2,8 +2,13 @@
 
 > 状态：**已实现（2026-11-22）**。`IMetadataProvider` / `IMetadataService` 两层、keyed Git/Proto provider、
 > `MetadataCache` 与 `ClearCache`、proto bundle 解码与 30 个类别适配器、HTTP bundle 源、选源/回退/切换/
-> 网络重试均已落地；**例外**：缓存的新鲜度/远端更新检测尚未实现（本地包存在即信任，见 §8.3）。
+> 网络重试均已落地；ETag 条件刷新与按游戏版本先行加载见 §8.2/§8.3。
 > 与本文设计的差异、验证结果和仍是 builder 侧的待办见 §15。
+>
+> **2026-11-29 更新**：proto 启动改为版本感知。`GenshinVersionSchedule` 由本地时间计算当前游戏版本
+> （已知版本使用 06:00 UTC+8 的实际起始时刻，显式记录非 42 天版本；表中最后一个版本之后按 42 天外推）。
+> 本地 bundle 版本与当前版本一致时立即加载并在后台做 ETag 检查；不一致时等待检查完成，即使新包仍不一致
+> 也加载；后台检测到 `200` 后解码、替换并清理派生缓存，无需重启。
 >
 > **2026-11-28 更新**：wire 契约已迁移到 `protobuf-net` 注解（§16）。`Proto/Generated`、protoc、
 > 30 个 Adapter 与 `MetadataConvert` 已删除；§7/§15 中关于生成代码和映射层的描述属于历史记录。
@@ -21,10 +26,10 @@
 > keyed 注册落在 `IMetadataProvider` 上，`IMetadataService` 负责创建、选源、`SwitchAsync`、清理广播
 > 与网络重试（§5）。
 >
-> **2026-11-22 更新（三）**：**缓存机制还没有完全实现好**——L2/L3 内存缓存与 `ClearCache` 已可用，但 L0
-> 磁盘 bundle 的"新鲜度"层仍是空的：本地包存在即直接信任，**当前无法侦测远程服务器的更新**，服务端发布
-> 新包不会到达已安装的客户端（除非删除本地包或使用开发覆盖路径）。后续计划用服务器返回的 **`ETag`** +
-> `If-None-Match` 条件请求判断是否更新（§8.3）。
+> **2026-11-22 更新（三，后续已实现，保留为历史记录）**：当时缓存机制还没有完全实现好——L2/L3 内存缓存与
+> `ClearCache` 已可用，但 L0 磁盘 bundle 的"新鲜度"层仍是空的：本地包存在即直接信任，**当时无法侦测远程
+> 服务器的更新**，服务端发布新包不会到达已安装的客户端（除非删除本地包或使用开发覆盖路径）。后续已用
+> **`ETag`** + `If-None-Match` 条件请求实现（§8.3），并在 2026-11-29 增加版本先行加载。
 >
 > 关联：`CODE_REVIEW.md#ENG-08`（`LegacyMetadataService` 死代码）、`CODE_REVIEW.md#ARCH-01`（避免新增 `IServiceProvider` 服务定位）、
 > `CLAUDE.md` §5.5（元数据初始化）、§5.9（Sentry span）、§6（parse-first / 事务式替换）。
@@ -45,9 +50,8 @@
 6. 二进制包已覆盖全部 30 个应用类别（schema 共 35 个 message 字段，5 个暂不消费）。
    仍缺的是**版本与分发契约**：`MetadataInfo` 没有 `schema_version`、没有清单文件、单语言包不在语言目录、
    缺失类别不致命（见 §10）。这些不阻塞映射层开发，但阻塞把 Proto 设为默认源。
-7. **缓存机制还没有完全实现好**：内存侧的 L2/L3 与 `ClearCache` 已可用，但磁盘侧没有新鲜度检查——
-   **当前无法侦测远程服务器的更新**。后续用服务器返回的 **`ETag`** 配 `If-None-Match` 条件请求判断
-   是否更新（`304` 复用本地包，`200` 才下载并原子替换），详见 §8.3。
+7. **缓存新鲜度与版本先行已实现**：ETag 条件请求判断远端更新（`304` 复用，`200` 原子替换）；
+   本地 bundle 版本与本地时间算出的当前版本一致时先加载、后台检查，不一致时等待检查后再加载，详见 §8.3。
 
 ## 1. 为什么要改（本机实测数据，7.2 版本）
 
@@ -56,7 +60,7 @@
 | 单语言文件数 | 158 个（CHS） | 1 个 |
 | 单语言体积 | 19.2 MiB（CHS） | 3.60 MiB（CHS） |
 | 全仓库工作树 | 349.9 MiB / 2,378 文件 | — |
-| 拉取方式 | 整仓 `git` shallow clone + fetch（含 `.git`，本机 388 MiB） | 单文件下载（约 3.6 MiB；条件请求/ETag 尚未实现，见 §8.3） |
+| 拉取方式 | 整仓 `git` shallow clone + fetch（含 `.git`，本机 388 MiB） | 单文件下载（约 3.6 MiB；ETag 条件请求见 §8.3） |
 | 解析方式 | 每个类别一次 `JsonSerializer` 反序列化 | 一次 protobuf 解析，类别按需映射 |
 | 分散文件 | `Avatar/` 目录 122 个文件 / 6.32 MiB，逐文件打开 | 无 |
 | 缓存失效 | 无（只能重启） | `ClearCache()` |
@@ -828,9 +832,9 @@ public sealed class MetadataCache
 | 调用时机 | ① 用户"重新加载元数据"命令（新增，见 §12 Phase 3）；② `SwitchAsync` 内部先清旧 provider；③ 成功替换 bundle 后（刷新流程）；④ 语言切换（当前靠 `AppInstance.Restart`，重启后天然干净；保留此调用以备将来取消重启） |
 | 不负责 | 删磁盘文件、重新下载、更新检测、改变来源 |
 
-**当前实现缺口**：`ClearCache` 只清内存里的已解析结果，**不**发网络请求、也不判断远端 bundle 是否更新。
-L0 磁盘 bundle 的新鲜度检查（ETag 条件请求）尚未实现（§8.3），因此它落地前 `ClearCache` 只会让下一轮
-重新解析**同一份**本地包，服务端的新数据仍然到不了客户端。
+**实现边界**：`ClearCache` 只清内存里的已解析结果，**不**发网络请求、也不判断远端 bundle 是否更新。
+L0 磁盘 bundle 的 ETag 检查在初始化流程中执行（§8.3）；后台下载到新包后由 provider 主动清空 L2/L3，
+因此 `ClearCache` 自身仍只影响下一次读取，不负责更新检测。
 
 管理者的 `ClearCache()` 广播给**所有已创建**的 provider（`created` 字典，来自
 `IMetadataProviderFactory`）：清理非活动源是幂等且廉价的操作，能避免"切到 Proto → 切回 Git"时
@@ -959,76 +963,61 @@ internal abstract class ProtoCategoryAdapter<TProto, TModel> : IProtoCategoryAda
 
 ### 8.2 `HttpMetadataBundleSource`
 
-实际分发（2026-11-22 起）：
+实际分发（2026-11-29 起）：
 
 ```
-GET {apiRoot}/static/metadata/GenshinMetadata.{locale}.hutaobin
-本地 {Data}/Metadata/{locale}/GenshinMetadata.hutaobin 存在 → 直接返回（不再下载）
-否则 GET 上述 URL
-  → 写 {path}.tmp（流式 + 进度）
-  → 尺寸上限 + 解码 + language 校验
-  → File.Move(tmp, path, overwrite: true)            ← 原子替换；校验失败删除 tmp
+本地 {Data}/Metadata/{locale}/GenshinMetadata.hutaobin 可用 →
+  ProtoMetadataProvider 读取 version：
+    与当前游戏版本一致 → 立即应用，后台发条件 GET
+    不一致             → 先发条件 GET，完成后应用（即使仍不一致）
+没有本地包 → 无条件 GET（2 分钟超时）
+条件 GET（30 秒超时）：
+  If-None-Match: {path}.etag
+  304 → 复用本地包
+  200 → 写 {path}.tmp（流式 + 进度）→ 尺寸上限 + 解码 + language 校验
+        → File.Move(tmp, path, overwrite: true)      ← 原子替换；校验失败删除 tmp
 ```
 
 约束：
 
-- **没有清单。** 生产者目前不输出 `GenshinMetadata.manifest.json`，因此客户端不做清单哈希/版本预检，也无法在"远端已更新"时自动刷新；本地包存在即优先使用。需要更新时删除本地包（或等 Phase 3 的"重新加载元数据"命令）。清单仍是 §10.1 的生产者待办；在清单落地之前，更新检测计划改用 ETag 条件请求（§8.3）。
+- **没有清单。** 生产者目前不输出 `GenshinMetadata.manifest.json`，客户端不做清单哈希/版本预检；
+  更新检测使用服务器 `ETag` 条件请求（§8.3）。清单仍是 §10.1 的生产者待办。
 - `{locale}` 是元数据 locale 名（`CHS`/`CHT`/`EN`/…），不是 language code；URL 由 `IInfrastructureMetadataEndpoints.MetadataBundle(locale)` 生成。
+- **版本门控只在 proto 源生效。** `GenshinVersionSchedule` 用本地时间计算当前版本；已知版本按 06:00 UTC+8 的实际起始时刻显式记录（1.1 为 44 天、2.7 为 62 天、2.8 为 43 天、3.1–3.3 各 35 天、6.x 在 6.7 结束），表中最后一个版本之后按 42 天外推。未来出现新的例外版本时必须更新该表。
 - **先校验后替换**：与 `CLAUDE.md` §6 "parse-first、事务式替换" 同一规则。不能用"先覆盖再校验"，否则一次网络抖动会让用户失去可用的旧包。
-- 超时：`HttpClient.Timeout = InfiniteTimeSpan` 是全局策略，下载自带 `CancellationTokenSource.CancelAfter`（120 s）并链接 `ShutdownToken`。
-- 进度：通过计数流回调 `BackgroundActivityOptions.MetadataInitialization`（`MainView.xaml` 唯一绑定的元数据活动）设置 `HasProgress` / `IsIndeterminate` / `ProgressValue`，描述显示下载百分比。
+- 超时：`HttpClient.Timeout = InfiniteTimeSpan` 是全局策略，下载自带 `CancellationTokenSource.CancelAfter`（首次 120 s、缓存刷新 30 s）并链接 `ShutdownToken`。
+- 进度：前台刷新通过计数流回调 `BackgroundActivityOptions.MetadataInitialization` 设置 `HasProgress` / `IsIndeterminate` / `ProgressValue`；后台刷新不更新该活动，避免启动完成后再次打扰用户。
 - 失败时**不清空**已有 bundle：没有网络但本地有旧包时，Proto 源仍可初始化（离线可用）。
 - 只在 `Auto`/`Proto` 下调用；`Git` 模式完全不碰网络下载。
-- 开发联调：读取本地设置 `Snap::Hutao::Metadata::BundlePath`（绝对路径）时跳过下载，直接从该文件解码；该开关不暴露 UI。
+- 开发联调：读取本地设置 `Snap::Hutao::Metadata::BundlePath`（绝对路径）时跳过下载与后台刷新，直接从该文件解码；该开关不暴露 UI。
 
-### 8.3 缓存新鲜度与远端更新检测（尚未实现，计划用 ETag）
+### 8.3 缓存新鲜度与远端更新（已实现 ETag + 版本先行）
 
-**结论：缓存机制还没有完全实现好。** 已经实现的是"已解析结果"的缓存（L1/L2/L3 与 `ClearCache` 广播），
-缺的是 **L0 磁盘层的"新鲜度"判定**——本地 bundle 存在就直接信任，此后不再询问服务器，
-因此**当前无法侦测远程服务器的更新**。
+| 层 | 现状 |
+|---|---|
+| L0 磁盘 bundle | 本地包存在时不再直接信任：版本匹配则先应用、再后台条件 GET；版本不匹配则等待条件 GET。`304` 复用，`200` 原子替换。缓存按最后一次成功校验/下载计 7 天，过期包与 ETag 被删除且不用于离线回退。 |
+| L0 磁盘 JSON 树（Git 源） | `GitRepositoryService` 每次初始化 clone/fetch，能发现远端更新（整仓拉取，见 §1）。 |
+| L1 `LanguageMetadata` | 进程内保留；后台收到 `200` 后重新解码并替换，`ClearCache` 本身不释放（§15.2 第 7 条）。 |
+| L2/L3 `MetadataCache` | 前缀 + 代际 + 键跟踪；后台替换新 bundle 后清空，下一次读取映射新数据。 |
 
-| 层 | 现状 | 缺口 |
-|---|---|---|
-| L0 磁盘 bundle | 下载"先校验后原子替换"；`File.Exists` 命中即返回 | **没有新鲜度检查**：`EnsureLocalBundleAsync` 在本地包存在时直接返回，不发任何请求，服务端发布新包无从得知 |
-| L0 磁盘 JSON 树（Git 源） | `GitRepositoryService` 每次初始化 clone/fetch，能发现远端更新 | 代价是整仓拉取（§1），不是 bundle 方案想要的路径 |
-| L1 `LanguageMetadata` | 进程内保留，`ClearCache` 不释放（§15.2 第 7 条） | 与 L0 同生共死：磁盘包不变就不会重新解码，天然无法带来新数据 |
-| L2/L3 `MetadataCache` | 前缀 + 代际 + 键跟踪，`ClearCache` 可清 | 只能清"已解析结果"，不能判断"上游是否有新数据" |
+行为规则：
 
-实际行为：**首次启动下载一次，此后一直使用本地包**。服务端发布新 bundle（新游戏版本、类别修复）时，
-已安装的客户端不会察觉；只有删除 `{Data}/Metadata/{locale}/GenshinMetadata.hutaobin`、使用
-`SettingKeys.MetadataBundlePath` 开发覆盖，或等 Phase 3"重新加载元数据"命令（在无清单/无 ETag 时同样只能
-**无条件全量重下**）才会更新。这不是缓存策略调优问题，而是"更新检测"这一整块还没写。
+1. **版本匹配（快路径）**：本地 bundle 的 `version` 与本地时间算出的当前版本一致 → `ProtoMetadataProvider`
+   立即解码并发布 `LanguageMetadata`，页面不再等待网络；随后后台执行 ETag 条件请求。
+2. **后台更新可用**：条件请求返回 `200` → 下载、尺寸/解码/language 校验、原子替换；provider 重新解码、
+   换入新 `LanguageMetadata` 与 `BundleInfo`，并清空 L2/L3。无需重启，也无需重新进入页面。
+3. **版本不匹配（慢路径）**：本地包存在但版本不同 → 不先发布旧数据；等待条件请求完成后再应用结果。
+   如果新包仍与当前版本不同（例如元数据晚于游戏更新发布），仍然加载该可用包，避免页面无数据。
+4. **无本地包**：无条件下载（2 分钟超时）；失败则回退 Git（按 §9 矩阵）。
+5. `304` 只刷新 ETag 文件时间；不重新解码、不清缓存。ETag 缺失/无效时执行无条件刷新。
+6. 后台刷新与前台刷新通过 `HttpMetadataBundleSource` 的 `AsyncLock` 串行化；`ResetAsync` 清空路径后，
+   在途的后台结果会被丢弃，不会复活已切换的 provider。
+7. 结果校验：`304` 之后仍确认本地文件可读；ETag 只作"是否变化"的提示，**不能**替代解码与 language 校验
+   （AES-CBC 无认证，§7.2）。
 
-**后续方案：服务器返回的 `ETag` + `If-None-Match`**
+验收重点：版本表在 1.1/2.7/2.8/3.1–3.3 与 6.7→7.0 边界的取值；快路径不等待网络；后台 `200` 后
+`BundleInfo.Version` 与 `Cache` 均切换到新包；慢路径在 `304` 与离线时仍加载旧包；override 路径不触发后台刷新。
 
-1. 下载成功后把响应头 `ETag`（连同 `Last-Modified`、locale、大小、`XxHash64`、下载时间）保存到
-   `{BundlePath}.state.json`（PascalCase JSON；先写 `.tmp` 再 `File.Move(overwrite: true)`，与 bundle
-   本身同一套原子替换规则）。state 与 bundle 必须成对更新，避免"包新 state 旧"。
-2. `EnsureLocalBundleAsync` 的"本地包存在"分支不再直接返回，改为发**条件 GET**：
-   `If-None-Match: <etag>`（有 `Last-Modified` 时同时带 `If-Modified-Since`）。
-   用 GET 而不是 HEAD：未变化时服务器回 `304`（响应体几乎为空），变化时直接回 `200` + 新包正文，
-   省掉一次往返。
-3. 按状态码分支：
-   - `304 Not Modified` → 继续用本地包，只刷新 state 里的"上次检查时间"。
-   - `200 OK` → 走现有下载/校验路径，成功原子替换 bundle 后同步替换 state。
-   - `412 Precondition Failed`、或响应缺 `ETag` → 退回无条件下载（服务端没配 ETag 时仍必须能更新）。
-   - 其他失败（离线、5xx、超时）→ 保留本地包并静默降级，维持"离线可用"契约（§8.2）。
-4. 触发时机与频率：只在初始化时检查一次，**不随页面加载重复请求**；同一进程最多检查一次；两次检查之间设
-   最短间隔（建议 6–24 h，具体值待定），避免每次启动都打 CDN。`ClearCache` 不触发检查（§6.4）。
-5. 不检查的情况：`MetadataBundlePath` 开发覆盖路径（直接读指定文件，不发请求），以及本地包缺失
-   （此时本来就必须无条件下载）。
-6. 结果校验：`304` 之后仍要确认本地文件存在且可解码，失败则改走无条件下载；ETag 只作"是否变化"的提示，
-   **不能**替代解码与 language 校验（AES-CBC 无认证，§7.2）。
-7. 可行性：`HttpMetadataBundleSource` 已用 `HttpRequestMessageBuilder` + `HttpClient` 直连，请求头可写
-   （`builder.SetHeader(...)`）、响应头可读（`response.Headers.ETag`），`RetryHttpHandler` 对 `GET` 幂等
-   重试，不需要新基础设施；也**不能依赖 HTTP 缓存层**——当前 `HttpClient` 未配任何响应缓存，`304` 语义
-   必须自己处理。
-8. 为什么现在没做：分发侧还没有清单与 `schema_version`（§10.1），ETag 属于同一条"分发契约"待办；
-   在确认服务端会稳定返回并保留 ETag 之前，客户端写条件请求只会退化为"每次全量重下"，没有收益。
-
-实现时的验收：假 `HttpMessageHandler` 覆盖 `200`（新包）/ `304` / `412` / 无 `ETag` / 离线五种情况；
-`304` 不写 bundle、只写 state；`200` 与 state 成对原子替换；离线保留旧包且不报错；
-`ClearCache` 不碰 L0（§6.4）。
 
 ## 9. 源选择与失败矩阵
 
@@ -1313,7 +1302,7 @@ WinUI 类型的模型（`Avatar`、`Weapon` 等）的完整映射只能靠平价
 | `Grpc.Tools` 构建依赖 | 新增原生 protoc 与构建时间 | 版本集中管理；CI 缓存 NuGet；失败时回退到提交生成 `.cs` |
 | 双源行为漂移 | 同一页面两源数据不一致 | 平价校验；以 JSON 源为基准，Proto 修复对齐 |
 | 设置项默认 `Auto` | 发布端尚未就绪时首启回退一次 | 回退只在无本地包时发生；提示一次性；可在设置中固定 Git |
-| **无远端更新检测（缓存缺口）** | 服务端发布的元数据修复/新版本到不了已安装客户端：本地包被永久信任，除非删除文件或手动刷新 | 现状如此（§8.3）；后续用 `ETag` + `If-None-Match` 条件请求，`304` 复用、`200` 替换 |
+| **远端更新检测** | 服务端发布新包时客户端需及时切换；后台下载失败不应影响已加载数据 | 已实现（§8.3）：版本匹配快路径 + 后台 ETag 条件请求；`304` 复用、`200` 原子替换并清理派生缓存，失败保留旧包 |
 
 未决问题：
 
@@ -1324,8 +1313,8 @@ WinUI 类型的模型（`Avatar`、`Weapon` 等）的完整映射只能靠平价
 5. 平价校验是否长期保留在 Debug（建议保留，成本低、收益高）。
 6. 是否允许将来新增更多 provider（内置快照、HTTP 元数据……）：工厂 + keyed 注册已经支持，
    但 `MetadataSourceKind`、设置文案与 `AvailableSources` 展示需要同步扩展，不打算做成插件点。
-7. ETag 检查的触发点与最短间隔（建议启动时一次、进程内一次、间隔 6–24 h），以及分发端能否稳定返回并
-   保留 `ETag` / `Last-Modified`——需要与 metadata 发布流程一起确认（§8.3）。
+7. 分发端能否稳定返回并保留 `ETag`（决定条件请求是否退化为全量下载）；以及新版本长度再次偏离 42 天时，
+   必须同步更新 `GenshinVersionSchedule` 的版本表（§8.2/§8.3）。
 
 ## 15. 实现记录（2026-11-22）
 
@@ -1368,7 +1357,7 @@ WinUI 类型的模型（`Avatar`、`Weapon` 等）的完整映射只能靠平价
    `WhenWritingNull` 省略的属性是 `null`。少数 builder 显式写 `""` 的属性（如
    `MainQuest.UnlockDescription`）在 proto 源会变成 `null`，消费方均按 `IsNullOrEmpty` 处理，行为一致。
 5. **`MetadataBundleInfo.SchemaVersion` 固定为 `0`。** bundle 本身没有 `schema_version` 字段，生产者也没有清单；客户端只在下载后解码校验，不做版本预检（§10.1 仍是 builder 待办）。
-6. **分发使用 static 目录，没有模板与清单。** `GET {apiRoot}/static/metadata/GenshinMetadata.{locale}.hutaobin`；本地包存在即优先使用，因此**当前无法侦测远端更新**：需要删除本地包、走开发覆盖路径或等 Phase 3 的刷新命令（见 §8.2）。缓存新鲜度这一层尚未实现，后续用服务器返回的 `ETag` + `If-None-Match` 判断是否更新（§8.3）。
+6. **分发使用 static 目录，没有模板与清单。** `GET {apiRoot}/static/metadata/GenshinMetadata.{locale}.hutaobin`；本地包存在时按本地时间算出的游戏版本决定快路径或慢路径，并用 `ETag` + `If-None-Match` 检测远端更新（§8.2/§8.3）。
 7. **L1 保留、映射移出调用线程。** 不再在"全部类别映射一次"后释放 `LanguageMetadata`，`ClearCache` 也只清 L2/L3；类别映射通过 `Task.Run` 在后台执行，并由 `MetadataCache.GetOrCreateAsync` 按 key 去重，页面加载不再在 UI 线程同步映射大类。
 8. **平价校验没有内置到 Debug 启动路径。** 本次用一次性外部工具完成（见 15.4）；如果长期保留，应把
    它做成 Debug-only 命令，而不是每次启动都跑。
@@ -1405,13 +1394,10 @@ dotnet test  src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "Full
 
 **客户端侧（见 §8.3）**：
 
-- **缓存机制还没有完全实现好**：L2/L3 内存缓存与 `ClearCache` 已可用，但 L0 磁盘 bundle 没有新鲜度检查，
-  **当前无法侦测远程服务器的更新**。后续用服务器返回的 `ETag` + `If-None-Match` 条件请求判断是否更新
-  （`304` 复用本地包，`200` 才下载并成对原子替换 state，`412`/无 `ETag` 退化为无条件下载）；
-  前提是分发端稳定返回 ETag。
+- ETag 条件刷新与按游戏版本先行加载已在 2026-11-29 实现（§8.3）：版本匹配时先加载、后台检查；
+  版本不匹配时等待检查后再加载；后台 `200` 会重新解码并清理派生缓存。
 - 设置页 UI（"重新加载元数据"命令、来源下拉框）未实现，`SwitchAsync` / `ActiveSource` /
-  `AvailableSources` / `ClearCache` 目前只有服务代码与测试调用方（§15.1 已注明）。即使命令上线，
-  在 ETag/清单落地前它也只能无条件全量重下。
+  `AvailableSources` / `ClearCache` 目前只有服务代码与测试调用方（§15.1 已注明）。
 
 **builder 侧（见 §10）**：`schema_version`、清单文件、单语言包写入语言目录、缺失类别致命、schema 分发方式。
 这些不阻塞客户端；但 Proto 成为默认源之前必须补上版本与清单，否则发布端与客户端的字段错位无法被发现。
@@ -1492,6 +1478,7 @@ Proto/                                  (新：vendored schema，§10.5)
 
 | 日期 | 变更 |
 |---|---|
+| 2026-11-29 | 增加版本感知的 proto 启动：新增 `GenshinVersionSchedule`（显式记录 1.0–7.2 的 06:00 UTC+8 起始时刻与非 42 天版本，之后按 42 天外推）、`MetadataBundleSyncResult` 与 `IMetadataBundleSource.GetLocalBundlePath` / `SynchronizeAsync`；版本匹配时先加载并后台 ETag 检查，不匹配时等待检查后再加载；后台 `200` 重新解码、换入并清理派生缓存；前台/后台刷新串行化，后台不更新活动进度；codec 读取允许原子替换。同步改写 §8.2/§8.3、TL;DR 第 7 条与风险/未决项。 |
 | 2026-11-22（三） | 记录缓存机制尚未完全实现：L2/L3 与 `ClearCache` 已可用，L0 磁盘 bundle 无新鲜度检查，**当前无法侦测远程服务器的更新**；新增 §8.3（现状表、实际行为、后续 `ETag` + `If-None-Match` 条件请求方案、触发频率、兼容与验收），同步更新状态行、TL;DR 第 7 条、§6.4（修正"释放 L1"表述并补缺口说明）、§8.2、§15.2 第 6 条与 §15.5（拆出客户端侧待办）。 |
 | 2026-11-22（二） | 按"服务管理 provider"重新分层：新增 `IMetadataProvider` / `IMetadataProviderFactory`，原 `IGit/IProtoMetadataService` 改为 `IGit/IProtoMetadataProvider`，`GitMetadataService` / `ProtoMetadataService` 改为 `GitMetadataProvider` / `ProtoMetadataProvider`，`MetadataServiceBase` 改为 `MetadataProviderBase`；keyed 注册移到 `IMetadataProvider`；`IMetadataService` 增加 `SwitchAsync` / `ActiveSource` / `AvailableSources`，provider 不再持有 TCS；`ClearCache` 广播给所有已创建 provider；同步更新数据流、DI、契约、实施与验收。 |
 | 2026-11-22（一） | 同步 builder `cb1eb30`：曲线类别（`89ddba9`）已补齐，`LanguageMetadata` 变为 35 个字段、应用覆盖 30/30；新增 `GrowCurvePoint` 与三个曲线类别映射、`MetadataCategory.ProtoName`（`BydMaterial` ↔ `BeyondItem`，对应 `ProtoBuilder.LegacyJsonFileNames`）；更新包体积（CHS 3.60 MiB、15 语言 3.60–4.73 MiB、合并 59.7 MiB）与 JSON 树实测（19.2 MiB / 349.9 MiB）；§10.2 标记完成，`schema_version`、清单、语言目录、缺失类别致命仍待做；实施计划与验收改为 30 个适配器。 |
