@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using CommunityToolkit.WinUI.Behaviors;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Windows.System;
@@ -32,6 +33,9 @@ internal sealed partial class EmailInlineCompletionBehavior : BehaviorBase<TextB
         "snaphutaorp.org",
     ];
 
+    private string previousText = string.Empty;
+    private int previousSelectionStart;
+    private int previousSelectionLength;
     private bool isDeleteKeyDown;
     private bool suppressTextChanged;
 
@@ -42,11 +46,15 @@ internal sealed partial class EmailInlineCompletionBehavior : BehaviorBase<TextB
             return false;
         }
 
+        previousText = AssociatedObject.Text ?? string.Empty;
+        previousSelectionStart = AssociatedObject.SelectionStart;
+        previousSelectionLength = AssociatedObject.SelectionLength;
         isDeleteKeyDown = false;
         suppressTextChanged = false;
         AssociatedObject.PreviewKeyDown += OnPreviewKeyDown;
         AssociatedObject.PreviewKeyUp += OnPreviewKeyUp;
         AssociatedObject.TextChanged += OnTextChanged;
+        AssociatedObject.SelectionChanged += OnSelectionChanged;
         return true;
     }
 
@@ -55,6 +63,7 @@ internal sealed partial class EmailInlineCompletionBehavior : BehaviorBase<TextB
         AssociatedObject.PreviewKeyDown -= OnPreviewKeyDown;
         AssociatedObject.PreviewKeyUp -= OnPreviewKeyUp;
         AssociatedObject.TextChanged -= OnTextChanged;
+        AssociatedObject.SelectionChanged -= OnSelectionChanged;
         return base.Uninitialize();
     }
 
@@ -79,6 +88,25 @@ internal sealed partial class EmailInlineCompletionBehavior : BehaviorBase<TextB
         }
     }
 
+    // The selection a user edit starts from only exists before the edit, and SelectionChanged
+    // also reports the collapsed selection the edit leaves behind. Record it only while the
+    // text still matches the last edit, so the selection of an edit already in flight survives.
+    private void OnSelectionChanged(object sender, RoutedEventArgs args)
+    {
+        if (suppressTextChanged)
+        {
+            return;
+        }
+
+        if (!string.Equals(AssociatedObject.Text ?? string.Empty, previousText, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        previousSelectionStart = AssociatedObject.SelectionStart;
+        previousSelectionLength = AssociatedObject.SelectionLength;
+    }
+
     private void OnTextChanged(object sender, TextChangedEventArgs args)
     {
         if (suppressTextChanged)
@@ -88,22 +116,18 @@ internal sealed partial class EmailInlineCompletionBehavior : BehaviorBase<TextB
 
         string text = AssociatedObject.Text ?? string.Empty;
 
-        // Backspace/Delete must never complete again: deleting one character of a
-        // domain leaves another prefix of a known domain (abc@qq.com -> abc@qq.co) and
-        // the completion would immediately replace the deleted character. Only a real
+        // Backspace/Delete must never complete again: deleting one character of a domain
+        // leaves another prefix of a known domain (abc@qq.com -> abc@qq.co) and the
+        // completion would immediately replace the deleted character. Only a real
         // Backspace/Delete key may suppress the completion; a shorter text is not enough
-        // to tell deletion apart from typing over the selected completion (typing "q"
-        // over the selected "q.com" also produces the shorter text "abc@q").
-        bool isDeleting = isDeleteKeyDown;
+        // to tell deletion apart from typing over the selected completion (typing "q" over
+        // the selected "q.com" also produces the shorter text "abc@qq").
+        bool isDeleting = isDeleteKeyDown || IsDeletion(text);
         isDeleteKeyDown = false;
 
-        if (isDeleting)
+        if (isDeleting || GetSuggestion(text) is not { } suggestion)
         {
-            return;
-        }
-
-        if (GetSuggestion(text) is not { } suggestion)
-        {
+            RememberState(text);
             return;
         }
 
@@ -118,6 +142,47 @@ internal sealed partial class EmailInlineCompletionBehavior : BehaviorBase<TextB
         {
             suppressTextChanged = false;
         }
+
+        previousText = suggestion;
+        previousSelectionStart = text.Length;
+        previousSelectionLength = suggestion.Length - text.Length;
+    }
+
+    // Cut, context menu Undo, drag moves and the touch keyboard never raise a
+    // Backspace/Delete key event, so the edit itself has to show that it only removed text.
+    // Typing over the selected completion replaces the selection with at least one character,
+    // which is the only editing operation that legitimately shortens the text.
+    private bool IsDeletion(string text)
+    {
+        if (text.Length > previousText.Length)
+        {
+            return false;
+        }
+
+        int start = Math.Clamp(previousSelectionStart, 0, previousText.Length);
+        int removedLength = Math.Clamp(previousSelectionLength, 0, previousText.Length - start);
+        int tailLength = previousText.Length - start - removedLength;
+
+        // The number of characters that stand where the selection used to be; zero means the
+        // selection was deleted, and a negative value means even more text disappeared.
+        int insertedLength = text.Length - start - tailLength;
+        if (insertedLength <= 0)
+        {
+            return true;
+        }
+
+        // A stale selection position (the caret moved without changing the text) does not
+        // describe this edit; treat anything that does not fit it as a deletion so deleted
+        // text is never completed again.
+        return !text.AsSpan().StartsWith(previousText.AsSpan(0, start), StringComparison.Ordinal)
+            || !text.AsSpan(start + insertedLength).SequenceEqual(previousText.AsSpan(start + removedLength));
+    }
+
+    private void RememberState(string text)
+    {
+        previousText = text;
+        previousSelectionStart = AssociatedObject.SelectionStart;
+        previousSelectionLength = AssociatedObject.SelectionLength;
     }
 
     private static string? GetSuggestion(string text)
