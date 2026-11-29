@@ -54,6 +54,7 @@ public sealed partial class TestViewModel : Abstraction.ViewModel
     private readonly ITaskContext taskContext;
     private readonly IMessenger messenger;
     private readonly IMetadataService metadataService;
+    private readonly IToastNotificationService toastNotificationService;
     private string metadataBundlePath = LocalSetting.Get(SettingKeys.MetadataBundlePath, string.Empty);
 
     [GeneratedConstructor]
@@ -370,6 +371,14 @@ public sealed partial class TestViewModel : Abstraction.ViewModel
             Title = "Lorem ipsum dolor sit amet",
             Message = "Consectetur adipiscing elit. Nullam nec purus nec elit ultricies tincidunt. Donec nec sapien nec elit ultricies tincidunt. Donec nec sapien nec elit ultricies tincidunt.",
         });
+    }
+
+    [Command("SendToastNotificationCommand")]
+    private void SendToastNotification()
+    {
+        SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateUI("Send toast notification", "TestViewModel.Command"));
+
+        toastNotificationService.ShowText("Lorem ipsum dolor sit amet");
     }
 
     [Command("CheckPathBelongsToSSDCommand")]
