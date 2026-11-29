@@ -6,6 +6,7 @@
 namespace Snap.Hutao.Remastered.Model.Metadata.Avatar;
 
 [ProtoContract]
+[WinRT.GeneratedBindableCustomProperty([nameof(Icon), nameof(PicturePrefix)], [])]
 public sealed partial class AvatarNameCard : NameDescription
 {
     [ProtoMember(3)]

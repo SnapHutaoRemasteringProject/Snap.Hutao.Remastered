@@ -865,7 +865,7 @@
                                                                     Margin="0,0,0,0"
                                                                     HorizontalAlignment="Right"
                                                                     VerticalAlignment="Center"
-                                                                    Source="{x:Bind ViewModel.Avatars.CurrentItem.NameCard.PicturePrefix, Converter={StaticResource AvatarNameCardPicAlphaConverter}, Mode=OneWay}"
+                                                                    Source="{Binding PicturePrefix, Converter={StaticResource AvatarNameCardPicAlphaConverter}, Mode=OneWay}"
                                                                     Stretch="Uniform"/>
                                                                 <Grid
                                                                     Grid.Column="0"
@@ -887,8 +887,10 @@
                                                                 </Grid>
                                                             </Grid>
 
-                                                            <Border Grid.Row="1" CornerRadius="{ThemeResource OverlayCornerRadius}">
-                                                                <shuxci:CachedImage Source="{x:Bind ViewModel.Avatars.CurrentItem.NameCard.PicturePrefix, Converter={StaticResource AvatarNameCardPicConverter}, Mode=OneWay}" Stretch="Uniform"/>
+                                                            <Border
+                                                                Grid.Row="1"
+                                                                CornerRadius="{ThemeResource OverlayCornerRadius}">
+                                                                <shuxci:CachedImage Source="{Binding PicturePrefix, Converter={StaticResource AvatarNameCardPicConverter}, Mode=OneWay}" Stretch="Uniform"/>
                                                             </Border>
 
                                                             <Grid
@@ -908,7 +910,7 @@
                                                                     Width="80"
                                                                     Height="80"
                                                                     VerticalAlignment="Top"
-                                                                    Icon="{x:Bind ViewModel.Avatars.CurrentItem.NameCard.Icon, Converter={StaticResource AvatarNameCardIconConverter}, Mode=OneWay}"
+                                                                    Icon="{Binding Icon, Converter={StaticResource AvatarNameCardIconConverter}, Mode=OneWay}"
                                                                     Quality="QUALITY_PURPLE"/>
 
 

@@ -335,15 +335,15 @@ the build fails with `CS9275`); write a normal constructor in that case.
   `PasswordBox` and `SearchBox` glass types hide the native thumb or paint an inner control, so
   those sites declare `MaterialSwap.Native` and `MaterialSwap.Glass` children. Keep event handlers
   and code-behind name matching (`ReferenceEquals(sender, X)` pairs) on both instances.
-- **Native AOT `DataTemplate` connectors must not cast custom controls** — `{x:Bind}` generates
-  connector casts for each bound element, and a cast to an application control can fail with
-  `E_NOINTERFACE` (issue #389). In wiki item templates, use classic `{Binding}` for properties
-  bound on custom controls; the source type must expose those properties through
-  `GeneratedBindableCustomProperty` or `IBindableCustomPropertyImplementation`, never the
-  reflection-only fallback. **`SettingsExpander.ItemTemplate` must root at `SettingsCard`** because
-  the control applies its `SettingsCard` style to the realized item root in `ElementPrepared`. A
-  `Grid` root (including the old #389 workaround) throws `COMException 0x800F1000`, surfaced as a
-  XAML stowed exception `0xc000027b`; use `{Binding}` rather than a wrapper there.
+- **Native AOT XAML connectors must not cast custom controls** — `{x:Bind}` generates connector
+  casts for each bound element, and a cast to an application control can fail with `E_NOINTERFACE`
+  (issue #389). In wiki views, use classic `{Binding}` for properties bound on custom controls; the
+  source type must expose those properties through `GeneratedBindableCustomProperty` or
+  `IBindableCustomPropertyImplementation`, never the reflection-only fallback. **`SettingsExpander.ItemTemplate`
+  must root at `SettingsCard`** because the control applies its `SettingsCard` style to the realized
+  item root in `ElementPrepared`. A `Grid` root (including the old #389 workaround) throws
+  `COMException 0x800F1000`, surfaced as a XAML stowed exception `0xc000027b`; use `{Binding}` rather
+  than a wrapper there.
 - **Templates shared by `Skill` and `ProudSkill` bind through `ISkillNameIcon`** — after the
   protobuf migration these are unrelated types (`ProudSkill` no longer derives from `Skill`), so a
   header template used by both the skill and talent pivots must use
@@ -444,7 +444,11 @@ the build fails with `CS9275`); write a normal constructor in that case.
   its own output models with the same field numbers. The application references `protobuf-net.Core`
   (compile-time `[ProtoModel]`; `PBN9001` is in `NoWarn`) and writes the bundle from the same model.
   Identifier/level/count fields are `uint32`; the producer narrows every `double` to `float`. See
-  [`docs/proto-metadata.md`](docs/proto-metadata.md) §16 for the migration record.
+  [`docs/proto-metadata.md`](docs/proto-metadata.md) §16 for the migration record. `ProtoInclude`
+  encodes a subtype as a nested message under the include field number; it does not flatten derived
+  members into the base message. Thus the namecard contract is fields 1–2 on `NameDescription`, plus
+  a field-100 submessage containing `AvatarNameCard` fields 3–4. Producer and consumer must use that
+  same shape.
 - **Absent repeated fields deserialize as `default`, not empty** — protobuf-net does not touch a
   member when its repeated field is missing, so every non-nullable collection property in the
   metadata models (`ImmutableArray<T>`, `ImmutableHashSet<T>`, `HashSet<T>`, …) must carry an
@@ -708,6 +712,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-11-29 | Fixed WikiAvatar namecard protobuf contract by matching producer and client inheritance layouts: `AvatarNameCard` inherits `NameDescription`, the base owns fields 1–2, and `ProtoInclude(100, AvatarNameCard)` carries subtype fields 3–4 in a nested message. Verified the producer-to-client bundle round trip for all four fields. Namecard `CachedImage`/`ItemIcon` use classic bindings backed by generated WinRT property accessors to avoid Native AOT connector casts. |
 | 2026-11-28 | Fixed the recurring Native AOT wiki grid crash (#389): the generated `WikiAvatarPage_obj4_Bindings.Connect` cast its bound custom `ItemIcon`, so avatar/weapon/monster grid templates now use classic bindings on `ItemIcon` and retain compiled bindings on framework elements. Added generated WinRT bindable-property accessors for the exact model properties those bindings read, avoiding reflection fallback. The three wiki `SettingsExpander` item templates also use classic bindings while keeping `SettingsCard` roots, avoiding both the custom-control connector cast and the `Grid`-root style exception; documented the rule in §5.3. |
 | 2026-11-28 | Proto metadata bundle now refreshes with Cloudflare ETag validation (`If-None-Match` / `304`), persists the ETag beside the atomically validated bundle, expires cache entries after 7 days since successful validation/download, retains unexpired cache on refresh failures, and limits cached refreshes to 30 seconds. |
 | 2026-11-22 | Split metadata into `IMetadataProvider` (keyed Git/Proto providers) and the `IMetadataService` manager, added the proto bundle source (codec, HTTP bundle source, 30 category adapters, `MetadataCache` with generation-based `ClearCache`, source switching/fallback/network retry), vendored the `uint32` schema with committed generated C#, and deleted `LegacyMetadataService`; §5.5 rewritten, §8 #11 updated. |
