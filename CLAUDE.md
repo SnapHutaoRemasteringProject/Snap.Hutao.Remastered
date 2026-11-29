@@ -127,7 +127,7 @@ for the immutable installation/writable cache rules and CI variables.
 .github/                       Issue templates, 8 workflows (alpha/canary/publish/signpath/…), dependabot.yml,
                                copilot-instructions.md
 res/                           Assets and misc resources
-Installer/                     Inno Setup installer (installer.iss, ChineseSimplified.isl, VC_redist)
+Installer/                     Inno Setup installer (installer.iss, ChineseSimplified.isl)
 publish/                       Last published Setup exe
 tools/                         Vendored cake/NuGet tooling used by the cake scripts
 *.cake                         build / build-installer / publish / publish_signpath scripts
@@ -712,6 +712,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-11-29 | Inno Setup no longer bundles or installs the Visual C++ Redistributable: removed `VC_redist.x64.exe` (and its `IsVCInstalled`/`InitializeSetup` install flow) from `Installer/installer.iss`, deleted the tracked binary, and dropped the `VC Redist` download task from all three Cake scripts. |
 | 2026-11-29 | Fixed WikiAvatar namecard protobuf contract by matching producer and client inheritance layouts: `AvatarNameCard` inherits `NameDescription`, the base owns fields 1–2, and `ProtoInclude(100, AvatarNameCard)` carries subtype fields 3–4 in a nested message. Verified the producer-to-client bundle round trip for all four fields. Namecard `CachedImage`/`ItemIcon` use classic bindings backed by generated WinRT property accessors to avoid Native AOT connector casts. |
 | 2026-11-28 | Fixed the recurring Native AOT wiki grid crash (#389): the generated `WikiAvatarPage_obj4_Bindings.Connect` cast its bound custom `ItemIcon`, so avatar/weapon/monster grid templates now use classic bindings on `ItemIcon` and retain compiled bindings on framework elements. Added generated WinRT bindable-property accessors for the exact model properties those bindings read, avoiding reflection fallback. The three wiki `SettingsExpander` item templates also use classic bindings while keeping `SettingsCard` roots, avoiding both the custom-control connector cast and the `Grid`-root style exception; documented the rule in §5.3. |
 | 2026-11-28 | Proto metadata bundle now refreshes with Cloudflare ETag validation (`If-None-Match` / `304`), persists the ETag beside the atomically validated bundle, expires cache entries after 7 days since successful validation/download, retains unexpired cache on refresh failures, and limits cached refreshes to 30 seconds. |

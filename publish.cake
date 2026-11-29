@@ -215,21 +215,6 @@ Task("Prepare installer output")
     CopyDirectory(binPath, publishDir);
 });
 
-Task("VC Redist")
-    .Does(() =>
-{
-    var vcRedist = System.IO.Path.Combine(repoDir, "Installer", "VC_redist.x64.exe");
-    if (System.IO.File.Exists(vcRedist))
-    {
-        Information("VC_redist.x64.exe already exists.");
-        return;
-    }
-
-    Information("Downloading VC_redist.x64.exe...");
-    DownloadFile("https://aka.ms/vs/17/release/vc_redist.x64.exe", vcRedist);
-    Information("Downloaded VC_redist.x64.exe");
-});
-
 Task("Export code signing certificate")
     .WithCriteria(GitHubActions.IsRunningOnGitHubActions)
     .Does(() =>
@@ -267,7 +252,6 @@ Task("Export code signing certificate")
 
 Task("Compile installer")
     .IsDependentOn("Prepare installer output")
-    .IsDependentOn("VC Redist")
     .IsDependentOn("Export code signing certificate")
     .Does(() =>
 {
