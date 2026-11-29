@@ -12,6 +12,9 @@ public enum PipePacketCommand : byte
     RequestElevationStatus = 11,
     ResponseElevationStatus = 12,
 
+    ShowToast = 30,
+    ShutdownToastHost = 31,
+
     BetterGenshinImpactToSnapHutaoRequest = 20,
     BetterGenshinImpactToSnapHutaoResponse = 21,
     SnapHutaoToBetterGenshinImpactRequest = 22,

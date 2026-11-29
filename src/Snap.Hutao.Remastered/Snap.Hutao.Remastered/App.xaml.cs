@@ -8,6 +8,7 @@ using Snap.Hutao.Remastered.Core;
 using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Core.IO;
 using Snap.Hutao.Remastered.Core.LifeCycle;
+using Snap.Hutao.Remastered.Core.LifeCycle.Startup;
 using Snap.Hutao.Remastered.Core.Logging;
 using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Factory.Process;
@@ -112,7 +113,18 @@ public sealed partial class App : Application
                 // correctly identifies packaged app-notification activations.
                 AppNotificationManager.Default.NotificationInvoked += activation.NotificationInvoked;
                 AppNotificationManager.Default.Register();
-                activationArgs = HutaoActivationArguments.FromAppActivationArguments(AppInstance.GetCurrent().GetActivatedEventArgs());
+
+                try
+                {
+                    activationArgs = HutaoActivationArguments.FromAppActivationArguments(AppInstance.GetCurrent().GetActivatedEventArgs());
+                }
+                catch (Exception ex)
+                {
+                    // The AppInstance state is unreachable when another instance owns it at a
+                    // different integrity level. The command line still carries the activation.
+                    SentrySdk.CaptureException(ex);
+                    activationArgs = HutaoActivationArguments.FromCommandLine(Environment.GetCommandLineArgs().Skip(1).ToArray());
+                }
             }
             else
             {
@@ -129,8 +141,11 @@ public sealed partial class App : Application
                         string iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "Logo.ico");
                         Uri iconUri = new(iconPath);
 
-                        AppNotificationManager.Default.Register(displayName, iconUri);
+                        // Subscribe before Register: the SDK only registers its COM activator for
+                        // in-process delivery (REGCLS_MULTIPLEUSE) when handlers already exist.
+                        // Registering first makes every click launch a new process instead.
                         AppNotificationManager.Default.NotificationInvoked += activation.NotificationInvoked;
+                        AppNotificationManager.Default.Register(displayName, iconUri);
                     }
                     catch
                     {
@@ -163,7 +178,7 @@ public sealed partial class App : Application
             // Schedule first activation before draining any redirections which arrived
             // while DI and the XAML dispatcher were starting.
             activation.ActivateAndInitialize(activationArgs);
-            Bootstrap.SetActivationHandler(activation);
+            StartupActivation.SetHandler(activation);
         }
         catch (Exception ex)
         {

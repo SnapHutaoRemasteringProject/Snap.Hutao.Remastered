@@ -2,9 +2,8 @@
 // Licensed under the MIT license.
 
 using Microsoft.Windows.AppNotifications;
-using Snap.Hutao.Remastered.Core;
+using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess.Model;
-using System.Diagnostics;
 
 namespace Snap.Hutao.Remastered.Service.Notification;
 
@@ -13,16 +12,19 @@ public sealed partial class ToastNotificationService : IToastNotificationService
 {
     public void Show(string rawXml, bool suppressDisplay = false)
     {
-        if (HutaoRuntime.IsProcessElevated)
+        if (Environment.IsPrivilegedProcess)
         {
-            Task.Run(() => LaunchToastHelper(rawXml, suppressDisplay)).SafeForget();
+            // The app notification API is unavailable to elevated processes, so a persistent
+            // unelevated host shows the toast and forwards its activation back to us.
+            ToastNotificationHostClient.Show(new ToastNotificationRequest(rawXml, suppressDisplay));
+            return;
         }
-        else
+
+        AppNotification notification = new(rawXml)
         {
-            AppNotification notification = new(rawXml);
-            notification.SuppressDisplay = suppressDisplay;
-            AppNotificationManager.Default.Show(notification);
-        }
+            SuppressDisplay = suppressDisplay,
+        };
+        AppNotificationManager.Default.Show(notification);
     }
 
     public void ShowText(string text)
@@ -30,34 +32,5 @@ public sealed partial class ToastNotificationService : IToastNotificationService
         string encoded = System.Net.WebUtility.HtmlEncode(text);
         string rawXml = $"""<toast><visual><binding template="ToastGeneric"><text>{encoded}</text></binding></visual></toast>""";
         Show(rawXml);
-    }
-
-    private static void LaunchToastHelper(string rawXml, bool suppressDisplay)
-    {
-        string? exePath = Environment.ProcessPath;
-        if (string.IsNullOrEmpty(exePath))
-        {
-            return;
-        }
-
-        try
-        {
-            ToastNotificationRequest request = new(rawXml, suppressDisplay);
-            using ToastNotificationPipeServer pipeServer = new();
-
-            // Launch helper via explorer.exe so it runs non-elevated
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = "explorer.exe",
-                Arguments = $"\"{exePath}\"",
-                UseShellExecute = true,
-            });
-
-            pipeServer.TrySendRequest(request);
-        }
-        catch
-        {
-            // Fire-and-forget: silently ignore if helper fails
-        }
     }
 }

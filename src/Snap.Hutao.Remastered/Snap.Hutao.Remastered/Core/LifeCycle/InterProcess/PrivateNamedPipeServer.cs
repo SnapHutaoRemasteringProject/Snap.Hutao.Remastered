@@ -39,18 +39,59 @@ public sealed partial class PrivateNamedPipeServer : IDisposable
 
     private static NamedPipeServerStream CreatePipeServerStream()
     {
-        PipeSecurity pipeSecurity = new();
-        pipeSecurity.AddAccessRule(new(SecurityIdentifiers.Everyone, PipeAccessRights.FullControl, AccessControlType.Allow));
+        // The pipe has to serve a non-elevated launch that redirects to an elevated instance.
+        // A default descriptor is labeled with the creating process' integrity level, and the
+        // mandatory no-write-up policy then denies that non-elevated client, so label the pipe
+        // medium and keep the DACL open to Everyone. Lowering the label at creation time needs
+        // SE_SECURITY_NAME, which only the elevated process holds.
+        using (SeSecurityPrivilegeScope? privilege = Environment.IsPrivilegedProcess ? SeSecurityPrivilegeScope.TryEnable() : null)
+        {
+            try
+            {
+                return NamedPipeServerStreamAcl.Create(
+                    PrivateNamedPipe.PrivateName,
+                    PipeDirection.InOut,
+                    NamedPipeServerStream.MaxAllowedServerInstances,
+                    PipeTransmissionMode.Byte,
+                    PipeOptions.Asynchronous | PipeOptions.WriteThrough,
+                    0,
+                    0,
+                    CreatePipeSecurity(shared: privilege is not null));
+            }
+            catch (Exception ex) when (privilege is not null)
+            {
+                // The label could not be applied; keep the pipe usable within one integrity
+                // level instead of failing startup.
+                SentrySdk.CaptureException(ex);
+                return NamedPipeServerStreamAcl.Create(
+                    PrivateNamedPipe.PrivateName,
+                    PipeDirection.InOut,
+                    NamedPipeServerStream.MaxAllowedServerInstances,
+                    PipeTransmissionMode.Byte,
+                    PipeOptions.Asynchronous | PipeOptions.WriteThrough,
+                    0,
+                    0,
+                    CreatePipeSecurity(shared: false));
+            }
+        }
+    }
 
-        return NamedPipeServerStreamAcl.Create(
-            PrivateNamedPipe.PrivateName,
-            PipeDirection.InOut,
-            NamedPipeServerStream.MaxAllowedServerInstances,
-            PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous | PipeOptions.WriteThrough,
-            0,
-            0,
-            pipeSecurity);
+    private static PipeSecurity CreatePipeSecurity(bool shared)
+    {
+        PipeSecurity pipeSecurity = new();
+
+        if (shared)
+        {
+            // Everyone full control, object labeled medium: any process of the signed-in user at
+            // the default integrity level can connect and write, including a non-elevated launch.
+            pipeSecurity.SetSecurityDescriptorSddlForm("D:(A;;FA;;;WD)S:(ML;;NW;;;ME)");
+        }
+        else
+        {
+            pipeSecurity.AddAccessRule(new(SecurityIdentifiers.Everyone, PipeAccessRights.FullControl, AccessControlType.Allow));
+        }
+
+        return pipeSecurity;
     }
 
     private async ValueTask RunAsync()
