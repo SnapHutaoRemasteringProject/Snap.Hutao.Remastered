@@ -15,5 +15,5 @@ public sealed partial class LevelDescription : ObservableObject
     public string FormattedLevel { get => SH.FormatModelWeaponAffix(Level + 1); }
 
     [ProtoMember(2)]
-    public string Description { get; init => SetProperty(ref field, value); }
+    public string Description { get; init => SetProperty(ref field, value); } = default!;
 }

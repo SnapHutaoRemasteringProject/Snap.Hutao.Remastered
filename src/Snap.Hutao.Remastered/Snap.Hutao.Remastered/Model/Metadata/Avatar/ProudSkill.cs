@@ -17,16 +17,16 @@ public sealed partial class ProudSkill : ObservableObject, ITypedCalculableSourc
     public SkillId Id { get; init => SetProperty(ref field, value); }
 
     [ProtoMember(4)]
-    public string Name { get; init => SetProperty(ref field, value); }
+    public string Name { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(5)]
-    public string Description { get; init => SetProperty(ref field, value); }
+    public string Description { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(6)]
     public string? SpecialDescription { get; init => SetProperty(ref field, value); }
 
     [ProtoMember(8)]
-    public string Icon { get; init => SetProperty(ref field, value); }
+    public string Icon { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(1)]
     public SkillGroupId GroupId { get; init; }

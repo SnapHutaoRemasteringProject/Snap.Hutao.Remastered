@@ -21,10 +21,10 @@ public partial class DisplayItem : ObservableObject, IDefaultIdentity<MaterialId
     public ItemType ItemType { get; init => SetProperty(ref field, value); }
 
     [ProtoMember(8)]
-    public string Icon { get; init => SetProperty(ref field, value); }
+    public string Icon { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(5)]
-    public string Name { get; init => SetProperty(ref field, value); }
+    public string Name { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(3)]
     public uint Rank { get; init => SetProperty(ref field, value); }

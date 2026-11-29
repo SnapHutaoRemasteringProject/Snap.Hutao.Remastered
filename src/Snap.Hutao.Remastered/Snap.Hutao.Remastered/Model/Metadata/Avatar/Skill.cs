@@ -13,16 +13,16 @@ public partial class Skill : ObservableObject, ISkillNameIcon
     public SkillId Id { get; init => SetProperty(ref field, value); }
 
     [ProtoMember(2)]
-    public string Name { get; init => SetProperty(ref field, value); }
+    public string Name { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(3)]
-    public string Description { get; init => SetProperty(ref field, value); }
+    public string Description { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(4)]
     public string? SpecialDescription { get; init => SetProperty(ref field, value); }
 
     [ProtoMember(5)]
-    public string Icon { get; init => SetProperty(ref field, value); }
+    public string Icon { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(6)]
     public ExtraLevelInfo? ExtraLevel { get; init => SetProperty(ref field, value); }

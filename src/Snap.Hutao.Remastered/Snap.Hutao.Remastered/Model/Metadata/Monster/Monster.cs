@@ -35,7 +35,7 @@ public sealed partial class Monster : ObservableObject, IPropertyValuesProvider
     public string? Description { get; init => SetProperty(ref field, value); }
 
     [ProtoMember(7)]
-    public string Icon { get; init => SetProperty(ref field, value); }
+    public string Icon { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(8)]
     public MonsterType Type { get; init => SetProperty(ref field, value); }
