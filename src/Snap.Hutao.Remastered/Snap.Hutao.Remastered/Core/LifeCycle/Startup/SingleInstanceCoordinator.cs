@@ -6,6 +6,7 @@ using Microsoft.Windows.AppNotifications;
 using Snap.Hutao.Remastered.Core.Diagnostics;
 using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 using Snap.Hutao.Remastered.Core.Logging;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Win32Handle = global::Windows.Win32.Foundation.HANDLE;
 using Win32PInvoke = global::Windows.Win32.PInvoke;
@@ -88,12 +89,15 @@ internal sealed class SingleInstanceCoordinator : IDisposable
         State = SingleInstanceState.Secondary;
     }
 
-    /// <summary>Claims the key again after an elevated restart did not actually start.</summary>
-    public void TryReclaimOwnership()
+    /// <summary>
+    /// Resolves the instance again after an elevated restart did not actually start. Returns
+    /// true when this process owns the key and must run the application; false when another
+    /// launch claimed the released key and the activation was handed to it (or that instance
+    /// is unreachable).
+    /// </summary>
+    public bool TryReclaimOwnership(string[] args)
     {
-        State = ProbeKey(out keyInstance) is InstanceKeyProbe.Owner
-            ? SingleInstanceState.Owner
-            : SingleInstanceState.Secondary;
+        return Resolve(args);
     }
 
     public void Dispose()
@@ -101,13 +105,13 @@ internal sealed class SingleInstanceCoordinator : IDisposable
         ReleaseOwnership();
     }
 
-    private void Resolve(string[] args)
+    private bool Resolve(string[] args)
     {
         InstanceKeyProbe probe = ProbeKey(out keyInstance);
         if (probe is InstanceKeyProbe.Owner)
         {
             State = SingleInstanceState.Owner;
-            return;
+            return true;
         }
 
         // An explicitly elevated restart must replace the unelevated owner. Ask the existing
@@ -119,7 +123,7 @@ internal sealed class SingleInstanceCoordinator : IDisposable
             if (probe is InstanceKeyProbe.Owner)
             {
                 State = SingleInstanceState.Owner;
-                return;
+                return true;
             }
         }
 
@@ -128,13 +132,13 @@ internal sealed class SingleInstanceCoordinator : IDisposable
 
         if (TryHandOffActivation(args, redirect, out bool inaccessible))
         {
-            return;
+            return IsOwner;
         }
 
         if (inaccessible)
         {
             State = SingleInstanceState.ExistingInstanceUnreachable;
-            return;
+            return false;
         }
 
         // An owner exists but its activation channel is not serving yet. This is normal for the
@@ -143,12 +147,17 @@ internal sealed class SingleInstanceCoordinator : IDisposable
         // database. Wait for the channel - or for the owner to exit - instead.
         if (probe is not InstanceKeyProbe.Unavailable && TryWaitForOwner(args, redirect))
         {
-            return;
+            return IsOwner;
         }
 
-        State = probe is InstanceKeyProbe.Unavailable
-            ? SingleInstanceState.Secondary
-            : SingleInstanceState.ExistingInstanceUnreachable;
+        if (probe is InstanceKeyProbe.Unavailable)
+        {
+            State = SingleInstanceState.Secondary;
+            return true;
+        }
+
+        State = SingleInstanceState.ExistingInstanceUnreachable;
+        return false;
     }
 
     /// <summary>One redirect attempt; false means the caller must decide whether to wait.</summary>
@@ -300,10 +309,13 @@ internal sealed class SingleInstanceCoordinator : IDisposable
         }
 
         // Main is STA. Block with a COM-aware wait rather than synchronously waiting on a
-        // WinRT async operation on the STA, which can deadlock. The wait is bounded: a target
-        // that dies between queueing and consuming the request would otherwise leave this
-        // process running forever with no window.
-        using ManualResetEvent completed = new(false);
+        // WinRT async operation on the STA, which can deadlock. The wait is bounded so a
+        // crashed target cannot leave this process running forever with no window.
+        ManualResetEvent completed = new(false);
+
+        // The worker and the waiter both use the event; the last one to finish disposes it.
+        // Disposing it at the end of this method would race with a still-running worker.
+        int references = 2;
         bool redirected = false;
 
         _ = Task.Run(async () =>
@@ -311,7 +323,7 @@ internal sealed class SingleInstanceCoordinator : IDisposable
             try
             {
                 await target.RedirectActivationToAsync(activatedArgs);
-                redirected = true;
+                Volatile.Write(ref redirected, true);
             }
             catch (Exception ex)
             {
@@ -320,17 +332,56 @@ internal sealed class SingleInstanceCoordinator : IDisposable
             finally
             {
                 completed.Set();
+                if (Interlocked.Decrement(ref references) is 0)
+                {
+                    completed.Dispose();
+                }
             }
         });
 
         Win32Handle eventHandle = new(completed.SafeWaitHandle.DangerousGetHandle());
         int hr = Win32PInvoke.CoWaitForMultipleHandles(0, RedirectActivationTimeoutMilliseconds, [eventHandle], out _).Value;
-        if (hr < 0)
+        if (Interlocked.Decrement(ref references) is 0)
         {
-            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError($"Activation redirect failed: 0x{hr:X8}", "Application"));
-            return false;
+            completed.Dispose();
         }
 
-        return redirected;
+        if (hr < 0)
+        {
+            if (!IsOwnerAlive(target))
+            {
+                // The pending redirect can no longer be delivered; the caller may use the pipe.
+                SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError($"Activation redirect failed: 0x{hr:X8}", "Application"));
+                return false;
+            }
+
+            // The owner is alive but slow. The redirect may still be delivered, so do not send
+            // the same activation over the pipe as well: that would handle it twice. Treat the
+            // handoff as delivered.
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateInfo($"Activation redirect did not complete in time: 0x{hr:X8}", "Application"));
+            return true;
+        }
+
+        return Volatile.Read(ref redirected);
+    }
+
+    private static bool IsOwnerAlive(AppInstance target)
+    {
+        try
+        {
+            using Process process = Process.GetProcessById((int)target.ProcessId);
+            return !process.HasExited;
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or Win32Exception)
+        {
+            // The owner may be inaccessible; assume it is alive so the activation is not
+            // delivered a second time over another channel.
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateInfo($"Could not inspect the owner process: {ex.GetType().Name}", "Application"));
+            return true;
+        }
     }
 }

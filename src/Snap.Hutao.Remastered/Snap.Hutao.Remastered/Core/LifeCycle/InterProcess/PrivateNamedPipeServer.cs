@@ -6,7 +6,7 @@ using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess.Model;
 using Snap.Hutao.Remastered.Core.Security.Principal;
 using System.IO;
 using System.IO.Pipes;
-using System.Security.AccessControl;
+using System.Security.Principal;
 
 namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 
@@ -42,8 +42,8 @@ public sealed partial class PrivateNamedPipeServer : IDisposable
         // The pipe has to serve a non-elevated launch that redirects to an elevated instance.
         // A default descriptor is labeled with the creating process' integrity level, and the
         // mandatory no-write-up policy then denies that non-elevated client, so label the pipe
-        // medium and keep the DACL open to Everyone. Lowering the label at creation time needs
-        // SE_SECURITY_NAME, which only the elevated process holds.
+        // medium and grant its DACL to the current user. Lowering the label at creation time
+        // needs SE_SECURITY_NAME, which only the elevated process holds.
         using (SeSecurityPrivilegeScope? privilege = Environment.IsPrivilegedProcess ? SeSecurityPrivilegeScope.TryEnable() : null)
         {
             try
@@ -80,16 +80,13 @@ public sealed partial class PrivateNamedPipeServer : IDisposable
     {
         PipeSecurity pipeSecurity = new();
 
-        if (shared)
-        {
-            // Everyone full control, object labeled medium: any process of the signed-in user at
-            // the default integrity level can connect and write, including a non-elevated launch.
-            pipeSecurity.SetSecurityDescriptorSddlForm("D:(A;;FA;;;WD)S:(ML;;NW;;;ME)");
-        }
-        else
-        {
-            pipeSecurity.AddAccessRule(new(SecurityIdentifiers.Everyone, PipeAccessRights.FullControl, AccessControlType.Allow));
-        }
+        // Only processes of the signed-in account may talk to this pipe. Elevation keeps the
+        // same user SID, so a non-elevated launch can still reach an elevated instance, while
+        // another local user can no longer write to it.
+        string userSid = SecurityIdentifiers.CurrentUser.Value;
+        pipeSecurity.SetSecurityDescriptorSddlForm(shared
+            ? $"D:(A;;FA;;;{userSid})S:(ML;;NW;;;ME)"
+            : $"D:(A;;FA;;;{userSid})");
 
         return pipeSecurity;
     }
@@ -152,14 +149,49 @@ public sealed partial class PrivateNamedPipeServer : IDisposable
                     break;
 
                 case (PipePacketType.SessionTermination, _):
+                {
+                    bool exitRequested = header.Command is PipePacketCommand.Exit && IsTrustedExitClient(serverStream);
                     serverStream.Disconnect();
-                    if (header.Command is PipePacketCommand.Exit)
+                    if (exitRequested)
                     {
                         messageDispatcher.ExitApplication();
                     }
 
                     return;
+                }
             }
+        }
+    }
+
+    private static bool IsTrustedExitClient(NamedPipeServerStream serverStream)
+    {
+        // An elevated instance is never replaced over the pipe: only an unelevated owner
+        // yields to an elevated launch, so a request to exit an elevated process is never
+        // legitimate.
+        if (Environment.IsPrivilegedProcess)
+        {
+            return false;
+        }
+
+        try
+        {
+            // Impersonation is based on data already read from the pipe, so this is valid
+            // after the packet header above. Compare the client SID, not a user name.
+            SecurityIdentifier currentUser = SecurityIdentifiers.CurrentUser;
+            bool trusted = false;
+            serverStream.RunAsClient(() =>
+            {
+                using WindowsIdentity client = WindowsIdentity.GetCurrent();
+                trusted = client.User is { } clientSid && currentUser.Equals(clientSid);
+            });
+
+            return trusted;
+        }
+        catch (Exception ex)
+        {
+            // Without the client's identity the request is not trusted.
+            SentrySdk.CaptureException(ex);
+            return false;
         }
     }
 }

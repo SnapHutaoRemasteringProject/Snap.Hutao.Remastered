@@ -79,7 +79,25 @@ public static partial class Bootstrap
                     return;
                 }
 
-                instance.TryReclaimOwnership();
+                if (!instance.TryReclaimOwnership(args))
+                {
+                    // Another launch claimed the released key while the elevation prompt was
+                    // open. The activation has been handed to it, or it is unreachable.
+                    if (instance.State is SingleInstanceState.ExistingInstanceUnreachable)
+                    {
+                        StartupPreconditions.ShowExistingInstanceUnreachable();
+                    }
+
+                    SentrySdk.Flush();
+                    return;
+                }
+
+                if (instance.IsOwner)
+                {
+                    // The key was reclaimed after the restart failed; subscriptions made before
+                    // the release must be restored if this process was not the owner initially.
+                    StartupActivation.Attach();
+                }
             }
 
             StartupPreconditions.ConfigureProcessEnvironment();

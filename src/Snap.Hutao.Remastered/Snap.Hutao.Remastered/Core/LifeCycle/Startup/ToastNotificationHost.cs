@@ -148,8 +148,10 @@ internal static class ToastNotificationHost
 
     private static NamedPipeServerStream CreateServer(string pipeName)
     {
+        // Only the signed-in user may send a toast or stop the host; the elevated app connects
+        // with the same user SID.
         PipeSecurity pipeSecurity = new();
-        pipeSecurity.AddAccessRule(new(SecurityIdentifiers.Everyone, PipeAccessRights.FullControl, AccessControlType.Allow));
+        pipeSecurity.AddAccessRule(new(SecurityIdentifiers.CurrentUser, PipeAccessRights.FullControl, AccessControlType.Allow));
 
         return NamedPipeServerStreamAcl.Create(
             pipeName,

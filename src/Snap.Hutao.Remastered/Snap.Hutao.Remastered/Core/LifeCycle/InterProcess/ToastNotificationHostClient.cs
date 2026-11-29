@@ -32,32 +32,9 @@ internal static class ToastNotificationHostClient
     {
         string pipeName = PrivateNamedPipe.ToastHostNameFor(Environment.ProcessId);
 
-        if (TrySend(pipeName, request))
-        {
-            return;
-        }
-
-        lock (SyncRoot)
-        {
-            if (TrySend(pipeName, request))
-            {
-                return;
-            }
-
-            if (!hostStarted)
-            {
-                if (!TryStartHost())
-                {
-                    return;
-                }
-
-                hostStarted = true;
-            }
-        }
-
-        // The host may still be registering; wait off the caller's thread so the UI never
-        // blocks on it.
-        _ = Task.Run(() => WaitAndSend(pipeName, request));
+        // Pipe connects and host startup can each wait for hundreds of milliseconds. Queue the
+        // whole exchange so a caller on the UI thread never blocks on a missing host.
+        _ = Task.Run(() => ShowCore(pipeName, request));
     }
 
     public static void TryShutdown()
@@ -71,34 +48,102 @@ internal static class ToastNotificationHostClient
             clientStream.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.SessionTermination, PipePacketCommand.ShutdownToastHost);
             clientStream.Flush();
         }
-        catch
+        catch (TimeoutException)
         {
-            // The host is already gone; nothing to clean up.
+            // The host is not running; nothing to clean up.
+        }
+        catch (Exception ex)
+        {
+            // The host exited while the shutdown was written, or the pipe is not ours.
+            SentrySdk.CaptureException(ex);
         }
 
         TryDeleteShortcut(GetShortcutPath());
     }
 
-    private static void WaitAndSend(string pipeName, ToastNotificationRequest request)
+    private static void ShowCore(string pipeName, ToastNotificationRequest request)
     {
-        DateTime deadline = DateTime.UtcNow.AddMilliseconds(HostStartTimeoutMilliseconds);
-        while (DateTime.UtcNow < deadline)
+        try
         {
             if (TrySend(pipeName, request))
             {
                 return;
             }
 
+            lock (SyncRoot)
+            {
+                if (TrySend(pipeName, request))
+                {
+                    return;
+                }
+
+                if (!hostStarted)
+                {
+                    if (!TryStartHost())
+                    {
+                        return;
+                    }
+
+                    hostStarted = true;
+                }
+            }
+
+            // The host may still be registering; wait for it here, off the caller's thread.
+            WaitAndSend(pipeName, request);
+        }
+        catch (Exception ex)
+        {
+            // The work runs in the background, so an unhandled exception would be unobserved.
+            SentrySdk.CaptureException(ex);
+        }
+    }
+
+    private static void WaitAndSend(string pipeName, ToastNotificationRequest request)
+    {
+        if (TryWaitAndSend(pipeName, request))
+        {
+            return;
+        }
+
+        // The host started earlier has exited (or never came up). Start a replacement and
+        // resend this notification instead of dropping it and waiting for a later one.
+        lock (SyncRoot)
+        {
+            hostStarted = false;
+            if (!TryStartHost())
+            {
+                SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError("Toast host could not be restarted", "Application"));
+                return;
+            }
+
+            hostStarted = true;
+        }
+
+        if (!TryWaitAndSend(pipeName, request))
+        {
+            lock (SyncRoot)
+            {
+                hostStarted = false;
+            }
+
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError("Toast host did not accept the notification", "Application"));
+        }
+    }
+
+    private static bool TryWaitAndSend(string pipeName, ToastNotificationRequest request)
+    {
+        DateTime deadline = DateTime.UtcNow.AddMilliseconds(HostStartTimeoutMilliseconds);
+        while (DateTime.UtcNow < deadline)
+        {
+            if (TrySend(pipeName, request))
+            {
+                return true;
+            }
+
             Thread.Sleep(HostStartRetryDelayMilliseconds);
         }
 
-        lock (SyncRoot)
-        {
-            // Let a later toast start a fresh host; this one did not come up.
-            hostStarted = false;
-        }
-
-        SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError("Toast host did not accept the notification", "Application"));
+        return false;
     }
 
     private static bool TrySend(string pipeName, ToastNotificationRequest request)
@@ -171,9 +216,14 @@ internal static class ToastNotificationHostClient
         {
             File.Delete(path);
         }
-        catch
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // The host also deletes the shortcut once it starts.
+            // Cleanup stays best effort: the host also deletes the shortcut once it starts.
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError($"Toast host shortcut could not be deleted: {ex.GetType().Name}", "Application"));
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
         }
     }
 }
