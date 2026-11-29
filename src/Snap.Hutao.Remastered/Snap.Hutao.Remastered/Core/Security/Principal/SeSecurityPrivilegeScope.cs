@@ -2,6 +2,9 @@
 // Licensed under the MIT license.
 
 using System.Runtime.InteropServices;
+using Windows.Win32;
+using Windows.Win32.Foundation;
+using Windows.Win32.Security;
 
 namespace Snap.Hutao.Remastered.Core.Security.Principal;
 
@@ -11,19 +14,15 @@ namespace Snap.Hutao.Remastered.Core.Security.Principal;
 /// non-elevated launch can connect to an elevated instance - requires the privilege, and an
 /// elevated token holds it without enabling it.
 /// </summary>
-internal sealed unsafe partial class SeSecurityPrivilegeScope : IDisposable
+internal sealed unsafe class SeSecurityPrivilegeScope : IDisposable
 {
     private const string PrivilegeName = "SeSecurityPrivilege";
-    private const uint TokenAdjustPrivileges = 0x0020;
-    private const uint TokenQuery = 0x0008;
-    private const uint SePrivilegeEnabled = 0x0002;
-    private const int ErrorNotAllAssigned = 1300;
 
-    private nint tokenHandle;
-    private Luid luid;
+    private HANDLE tokenHandle;
+    private LUID luid;
     private bool wasEnabled;
 
-    private SeSecurityPrivilegeScope(nint tokenHandle, Luid luid, bool wasEnabled)
+    private SeSecurityPrivilegeScope(HANDLE tokenHandle, LUID luid, bool wasEnabled)
     {
         this.tokenHandle = tokenHandle;
         this.luid = luid;
@@ -32,94 +31,54 @@ internal sealed unsafe partial class SeSecurityPrivilegeScope : IDisposable
 
     public static SeSecurityPrivilegeScope? TryEnable()
     {
-        Luid privilege;
+        LUID privilege;
         fixed (char* name = PrivilegeName)
         {
-            if (LookupPrivilegeValueW(null, name, out privilege) is 0)
+            if (!PInvoke.LookupPrivilegeValue(default, name, &privilege))
             {
                 return null;
             }
         }
 
-        if (OpenProcessToken(GetCurrentProcess(), TokenAdjustPrivileges | TokenQuery, out nint token) is 0)
+        if (!PInvoke.OpenProcessToken(PInvoke.GetCurrentProcess(), TOKEN_ACCESS_MASK.TOKEN_ADJUST_PRIVILEGES | TOKEN_ACCESS_MASK.TOKEN_QUERY, out HANDLE token))
         {
             return null;
         }
 
-        TokenPrivileges state = new()
-        {
-            PrivilegeCount = 1,
-            Privileges = new() { Luid = privilege, Attributes = SePrivilegeEnabled },
-        };
+        TOKEN_PRIVILEGES state = default;
+        state.PrivilegeCount = 1;
+        state.Privileges.e0 = new() { Luid = privilege, Attributes = TOKEN_PRIVILEGES_ATTRIBUTES.SE_PRIVILEGE_ENABLED };
 
-        TokenPrivileges previous = default;
-        if (AdjustTokenPrivileges(token, 0, ref state, (uint)sizeof(TokenPrivileges), ref previous, out _) is 0
-            || Marshal.GetLastPInvokeError() is ErrorNotAllAssigned)
+        TOKEN_PRIVILEGES previous = default;
+        if (!PInvoke.AdjustTokenPrivileges(token, false, &state, (uint)sizeof(TOKEN_PRIVILEGES), &previous, null)
+            || Marshal.GetLastPInvokeError() is (int)WIN32_ERROR.ERROR_NOT_ALL_ASSIGNED)
         {
-            _ = CloseHandle(token);
+            _ = PInvoke.CloseHandle(token);
             return null;
         }
 
-        bool wasEnabled = previous.PrivilegeCount > 0 && (previous.Privileges.Attributes & SePrivilegeEnabled) is not 0;
+        bool wasEnabled = previous.PrivilegeCount > 0
+            && (previous.Privileges.e0.Attributes & TOKEN_PRIVILEGES_ATTRIBUTES.SE_PRIVILEGE_ENABLED) is not 0;
         return new(token, privilege, wasEnabled);
     }
 
     public void Dispose()
     {
-        if (tokenHandle is 0)
+        if (tokenHandle.IsNull)
         {
             return;
         }
 
         if (!wasEnabled)
         {
-            TokenPrivileges state = new()
-            {
-                PrivilegeCount = 1,
-                Privileges = new() { Luid = luid, Attributes = 0 },
-            };
+            TOKEN_PRIVILEGES state = default;
+            state.PrivilegeCount = 1;
+            state.Privileges.e0 = new() { Luid = luid, Attributes = 0 };
 
-            TokenPrivileges previous = default;
-            _ = AdjustTokenPrivileges(tokenHandle, 0, ref state, (uint)sizeof(TokenPrivileges), ref previous, out _);
+            _ = PInvoke.AdjustTokenPrivileges(tokenHandle, false, &state, (uint)sizeof(TOKEN_PRIVILEGES), null, null);
         }
 
-        _ = CloseHandle(tokenHandle);
-        tokenHandle = 0;
-    }
-
-    [LibraryImport("advapi32.dll", EntryPoint = "LookupPrivilegeValueW", SetLastError = true)]
-    private static partial int LookupPrivilegeValueW(char* systemName, char* name, out Luid luid);
-
-    [LibraryImport("advapi32.dll", SetLastError = true)]
-    private static partial int OpenProcessToken(nint processHandle, uint desiredAccess, out nint tokenHandle);
-
-    [LibraryImport("advapi32.dll", SetLastError = true)]
-    private static partial int AdjustTokenPrivileges(nint tokenHandle, int disableAllPrivileges, ref TokenPrivileges newState, uint bufferLength, ref TokenPrivileges previousState, out uint returnLength);
-
-    [LibraryImport("kernel32.dll")]
-    private static partial nint GetCurrentProcess();
-
-    [LibraryImport("kernel32.dll", SetLastError = true)]
-    private static partial int CloseHandle(nint handle);
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct Luid
-    {
-        public uint LowPart;
-        public uint HighPart;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct LuidAndAttributes
-    {
-        public Luid Luid;
-        public uint Attributes;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct TokenPrivileges
-    {
-        public uint PrivilegeCount;
-        public LuidAndAttributes Privileges;
+        _ = PInvoke.CloseHandle(tokenHandle);
+        tokenHandle = default;
     }
 }

@@ -8,7 +8,8 @@ using Snap.Hutao.Remastered.Core.Logging;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
-using System.Runtime.InteropServices;
+using Windows.Win32;
+using Windows.Win32.System.Com;
 
 namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 
@@ -16,13 +17,12 @@ namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 /// Elevated-instance side of <see cref="ToastNotificationHost"/>: starts the unelevated host
 /// on demand and sends toast payloads to it.
 /// </summary>
-internal static partial class ToastNotificationHostClient
+internal static class ToastNotificationHostClient
 {
     private const int ConnectTimeoutMilliseconds = 250;
     private const int HostStartTimeoutMilliseconds = 5000;
     private const int HostStartRetryDelayMilliseconds = 100;
     private const int ShutdownConnectTimeoutMilliseconds = 500;
-    private const uint CoInitMultithreaded = 0;
 
     private static readonly object SyncRoot = new();
     private static bool hostStarted;
@@ -132,7 +132,7 @@ internal static partial class ToastNotificationHostClient
             // Creating the shortcut is a COM operation; a caller that is not the UI thread may
             // not have an apartment yet. Every result is usable: S_OK/S_FALSE initialize it, and
             // RPC_E_CHANGED_MODE means the thread is already initialized as another apartment.
-            _ = CoInitializeEx(0, CoInitMultithreaded);
+            _ = PInvoke.CoInitializeEx(COINIT.COINIT_MULTITHREADED);
 
             // Explorer does not forward extra arguments to the executable it opens, so the host
             // arguments are baked into a temporary shortcut and Explorer opens that instead.
@@ -176,7 +176,4 @@ internal static partial class ToastNotificationHostClient
             // The host also deletes the shortcut once it starts.
         }
     }
-
-    [LibraryImport("ole32.dll")]
-    private static partial int CoInitializeEx(nint pvReserved, uint dwCoInit);
 }
