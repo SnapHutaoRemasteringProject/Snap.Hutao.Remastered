@@ -3131,11 +3131,38 @@
   <data name="ViewPageHutaoPassportNewUserNameHint" xml:space="preserve">
     <value>请输入新邮箱</value>
   </data>
+  <data name="ViewPageHutaoPassportPasswordGenerateAction" xml:space="preserve">
+    <value>生成密码</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordHideAction" xml:space="preserve">
+    <value>隐藏密码</value>
+  </data>
   <data name="ViewPageHutaoPassportPasswordHint" xml:space="preserve">
     <value>请输入密码</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordRequirementHint" xml:space="preserve">
     <value>至少需要 8 个字符</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordRevealAction" xml:space="preserve">
+    <value>显示密码</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthNormal" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthNotEnoughHint" xml:space="preserve">
+    <value>密码强度不足，请使用包含大小写字母、数字或符号的更长密码</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthStrong" xml:space="preserve">
+    <value>强</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthVeryStrong" xml:space="preserve">
+    <value>非常强</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthVeryWeak" xml:space="preserve">
+    <value>非常弱</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthWeak" xml:space="preserve">
+    <value>弱</value>
   </data>
   <data name="ViewPageHutaoPassportRedeemCodeHint" xml:space="preserve">
     <value>请输入兑换码</value>

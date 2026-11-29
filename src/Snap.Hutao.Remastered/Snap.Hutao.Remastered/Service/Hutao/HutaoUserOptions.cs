@@ -296,9 +296,19 @@ public sealed partial class HutaoUserOptions : ObservableObject
 
             infoEvent.Reset();
 
-            if (await GetAccessTokenAsync(token).ConfigureAwait(false) is { } accessToken)
+            try
             {
-                await PrivateRefreshUserInfoAsync(accessToken, token).ConfigureAwait(false);
+                if (await GetAccessTokenAsync(token).ConfigureAwait(false) is { } accessToken)
+                {
+                    await PrivateRefreshUserInfoAsync(accessToken, token).ConfigureAwait(false);
+                }
+            }
+            finally
+            {
+                // GetAccessTokenAsync can fail to refresh while the token is expired, in
+                // which case no user info request runs and the reset event would stay
+                // unsignaled, hanging every WaitUserInfoInitializationAsync caller.
+                infoEvent.Set();
             }
         }
     }
@@ -404,39 +414,46 @@ public sealed partial class HutaoUserOptions : ObservableObject
         {
             using (IServiceScope scope = serviceProvider.CreateScope())
             {
-                await taskContext.SwitchToBackgroundAsync();
-                HutaoPassportClient passportClient = scope.ServiceProvider.GetRequiredService<HutaoPassportClient>();
-                Response<UserInfo> userInfoResponse = await passportClient.GetUserInfoAsync(accessToken, token).ConfigureAwait(false);
-
-                UserInfo? userInfo;
                 try
                 {
-                    if (!ResponseValidator.TryValidate(userInfoResponse, scope.ServiceProvider, out userInfo))
+                    await taskContext.SwitchToBackgroundAsync();
+                    HutaoPassportClient passportClient = scope.ServiceProvider.GetRequiredService<HutaoPassportClient>();
+                    Response<UserInfo> userInfoResponse = await passportClient.GetUserInfoAsync(accessToken, token).ConfigureAwait(false);
+
+                    if (!ResponseValidator.TryValidate(userInfoResponse, scope.ServiceProvider, out UserInfo? userInfo))
                     {
-                        infoEvent.Set();
+                        // The persisted session is no longer accepted by the server. Clear the
+                        // local login state so the UI stops presenting an expired login as valid.
+                        if (((KnownReturnCode)userInfoResponse.ReturnCode).IsAuthenticationFailure())
+                        {
+                            await LogoutOrUnregisterAsync().ConfigureAwait(false);
+                        }
+
                         return;
                     }
+
+                    await taskContext.SwitchToMainThreadAsync();
+                    IsDeveloper = userInfo.IsLicensedDeveloper;
+                    IsMaintainer = userInfo.IsMaintainer;
+
+                    IsHutaoCloudAllowed = IsDeveloper || userInfo.GachaLogExpireAt > DateTimeOffset.Now;
+                    CloudExpireAt = userInfo.GachaLogExpireAt > DateTimeOffset.Now
+                        ? $"{userInfo.GachaLogExpireAt:yyyy.MM.dd HH:mm:ss}"
+                        : SH.ViewServiceHutaoUserCloudNotAllowedDescription;
+
+                    IsHutaoCdnAllowed = IsDeveloper || userInfo.CdnExpireAt > DateTimeOffset.Now;
+                    CdnExpireAt = userInfo.CdnExpireAt > DateTimeOffset.Now
+                        ? $"{userInfo.CdnExpireAt:yyyy.MM.dd HH:mm:ss}"
+                        : SH.ViewServiceHutaoUserCdnNotAllowedDescription;
                 }
                 catch (ObjectDisposedException)
                 {
                     return;
                 }
-
-                await taskContext.SwitchToMainThreadAsync();
-                IsDeveloper = userInfo.IsLicensedDeveloper;
-                IsMaintainer = userInfo.IsMaintainer;
-
-                IsHutaoCloudAllowed = IsDeveloper || userInfo.GachaLogExpireAt > DateTimeOffset.Now;
-                CloudExpireAt = userInfo.GachaLogExpireAt > DateTimeOffset.Now
-                    ? $"{userInfo.GachaLogExpireAt:yyyy.MM.dd HH:mm:ss}"
-                    : SH.ViewServiceHutaoUserCloudNotAllowedDescription;
-
-                IsHutaoCdnAllowed = IsDeveloper || userInfo.CdnExpireAt > DateTimeOffset.Now;
-                CdnExpireAt = userInfo.CdnExpireAt > DateTimeOffset.Now
-                    ? $"{userInfo.CdnExpireAt:yyyy.MM.dd HH:mm:ss}"
-                    : SH.ViewServiceHutaoUserCdnNotAllowedDescription;
-
-                infoEvent.Set();
+                finally
+                {
+                    infoEvent.Set();
+                }
             }
         }
     }
@@ -475,7 +492,7 @@ public sealed partial class HutaoUserOptions : ObservableObject
         public AuthTokenExpiration(TokenSet tokenSet)
         {
             AccessToken = tokenSet.AccessToken;
-            ExpireAt = DateTimeOffset.Now + TimeSpan.FromSeconds(tokenSet.ExpiresIn);
+            ExpireAt = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(tokenSet.ExpiresIn);
         }
     }
 }
