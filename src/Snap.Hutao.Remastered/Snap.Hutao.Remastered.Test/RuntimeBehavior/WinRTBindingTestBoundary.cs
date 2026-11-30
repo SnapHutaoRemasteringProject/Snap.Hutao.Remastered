@@ -3,13 +3,4 @@
 namespace WinRT;
 
 [AttributeUsage(AttributeTargets.Class)]
-internal sealed class GeneratedBindableCustomPropertyAttribute : Attribute
-{
-    public GeneratedBindableCustomPropertyAttribute()
-    {
-    }
-
-    public GeneratedBindableCustomPropertyAttribute(string[] propertyNames, Type[] indexerTypes)
-    {
-    }
-}
+internal sealed class GeneratedBindableCustomPropertyAttribute : Attribute;
