@@ -6498,6 +6498,9 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   <data name="ServiceUpdateMsixDeploymentTitle" xml:space="preserve">
     <value>正在部署胡桃更新</value>
   </data>
+  <data name="ServiceUpdateMsixAwaitingDeploymentResult" xml:space="preserve">
+    <value>正在等待 Windows 确认部署完成…</value>
+  </data>
   <data name="ServiceUpdateMsixWindowsDeploymentTitle" xml:space="preserve">
     <value>Windows 正在后台更新胡桃</value>
   </data>
