@@ -31,6 +31,7 @@ public sealed partial class ProtoMetadataProvider : MetadataProviderBase, IProto
     private LanguageMetadata? language;
     private MetadataBundleInfo? bundleInfo;
     private volatile string bundleFilePath = string.Empty;
+    private int refreshRunning;
 
     [GeneratedConstructor(CallBaseConstructor = true)]
     public partial ProtoMetadataProvider(IServiceProvider serviceProvider);
@@ -87,9 +88,10 @@ public sealed partial class ProtoMetadataProvider : MetadataProviderBase, IProto
 
     public override void ClearCache()
     {
-        // Keep the parsed LanguageMetadata: the local bundle file does not change while the process
-        // runs, so re-decoding on every clear only adds latency. A replaced bundle is picked up by
-        // restarting the app (or by the future metadata reload command).
+        // Keep the parsed LanguageMetadata: a manual clear only drops derived category arrays and
+        // projections, so re-decoding the unchanged bundle would add latency. A bundle replaced by
+        // the background refresh is applied by RefreshBundleAsync, which clears these derived
+        // entries itself.
         base.ClearCache();
     }
 
@@ -97,17 +99,73 @@ public sealed partial class ProtoMetadataProvider : MetadataProviderBase, IProto
     {
         ProtoCategoryTable.EnsureCoverage();
 
-        string? path = await bundleSource.EnsureLocalBundleAsync(token).ConfigureAwait(false);
-        if (path is null)
+        string? localPath = bundleSource.GetLocalBundlePath();
+        MetadataBundle? localBundle = null;
+        if (localPath is not null)
+        {
+            localBundle = await ReadOrDeleteCorruptBundleAsync(localPath, token).ConfigureAwait(false);
+            if (localBundle is not null && IsCurrentGameVersion(localBundle))
+            {
+                // The cached bundle already belongs to the running version: make every category
+                // available immediately and let the ETag check happen in the background.
+                if (await TryApplyBundleAsync(localBundle, localPath, token).ConfigureAwait(false))
+                {
+                    StartBackgroundRefresh(localPath);
+                    return true;
+                }
+            }
+        }
+
+        // The cached bundle is missing or belongs to another version. Do not decode it into the
+        // active provider yet; wait for the conditional request so a new bundle is used exactly once.
+        MetadataBundleSyncResult result = await bundleSource.SynchronizeAsync(true, token).ConfigureAwait(false);
+        if (result.Path is null)
         {
             Logger.LogWarning("No metadata bundle is available locally or remotely");
             return false;
         }
 
         MetadataBundle bundle;
+        if (!result.Downloaded && localBundle is not null && string.Equals(result.Path, localPath, StringComparison.Ordinal))
+        {
+            bundle = localBundle;
+        }
+        else
+        {
+            MetadataBundle? read = await ReadOrDeleteCorruptBundleAsync(result.Path, token).ConfigureAwait(false);
+            if (read is null)
+            {
+                return false;
+            }
+
+            bundle = read;
+        }
+
+        // Even when the refreshed bundle still does not match the computed version (for example the
+        // metadata was published later than the game update), the usable file must be loaded.
+        return await TryApplyBundleAsync(bundle, result.Path, token).ConfigureAwait(false);
+    }
+
+    protected override async ValueTask ResetCoreAsync(CancellationToken token)
+    {
+        using (await languageLock.LockAsync().ConfigureAwait(false))
+        {
+            language = null;
+            bundleInfo = null;
+            bundleFilePath = string.Empty;
+        }
+    }
+
+    private static bool IsSameVersion(Version bundleVersion, Version currentVersion)
+    {
+        return bundleVersion.Major == currentVersion.Major && bundleVersion.Minor == currentVersion.Minor;
+    }
+
+    private async ValueTask<MetadataBundle?> ReadOrDeleteCorruptBundleAsync(string path, CancellationToken token)
+    {
         try
         {
-            bundle = await Task.Run(() => MetadataBundleCodec.Read<MetadataBundle>(path, MetadataProtoModel.Instance, token), token).ConfigureAwait(false);
+            return await Task.Run(() => MetadataBundleCodec.Read<MetadataBundle>(path, MetadataProtoModel.Instance, token), token).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {
@@ -119,35 +177,131 @@ public sealed partial class ProtoMetadataProvider : MetadataProviderBase, IProto
             // a fresh copy instead of failing forever. An override path is never deleted.
             Logger.LogWarning(exception, "Metadata bundle could not be decoded");
             TryDeleteCorruptBundle(path);
-            return false;
+            return null;
         }
+    }
 
+    private async ValueTask<bool> TryApplyBundleAsync(MetadataBundle bundle, string path, CancellationToken token)
+    {
         LanguageMetadata? languageMetadata = ValidateBundle(bundle);
         if (languageMetadata is null)
         {
             return false;
         }
 
-        bundleFilePath = path;
-        language = languageMetadata;
-        bundleInfo = await CreateBundleInfoAsync(bundle, path, token).ConfigureAwait(false);
+        MetadataBundleInfo info = await CreateBundleInfoAsync(bundle, path, token).ConfigureAwait(false);
+        using (await languageLock.LockAsync().ConfigureAwait(false))
+        {
+            bundleFilePath = path;
+            language = languageMetadata;
+            bundleInfo = info;
+        }
 
         Logger.LogInformation(
             "Metadata bundle {Version} ({Language}) initialized from {Size} bytes",
-            bundleInfo.Version,
-            bundleInfo.Language,
-            bundleInfo.Size);
+            info.Version,
+            info.Language,
+            info.Size);
 
         return true;
     }
 
-    protected override async ValueTask ResetCoreAsync(CancellationToken token)
+    private bool IsCurrentGameVersion(MetadataBundle bundle)
     {
-        using (await languageLock.LockAsync().ConfigureAwait(false))
+        Version currentVersion = GenshinVersionSchedule.GetCurrentVersion(DateTimeOffset.Now);
+        if (bundle.Version is not { Major: > 0 } bundleVersion)
         {
-            language = null;
-            bundleInfo = null;
-            bundleFilePath = string.Empty;
+            return false;
+        }
+
+        Version bundleGameVersion = new(bundleVersion.Major, bundleVersion.Minor);
+        if (IsSameVersion(bundleGameVersion, currentVersion))
+        {
+            return true;
+        }
+
+        Logger.LogInformation(
+            "Cached metadata bundle version {BundleVersion} does not match current game version {CurrentVersion}; waiting for the remote check",
+            bundleGameVersion,
+            currentVersion);
+
+        return false;
+    }
+
+    private void StartBackgroundRefresh(string initializedPath)
+    {
+        if (!bundleSource.IsRemoteRefreshEnabled)
+        {
+            return;
+        }
+
+        if (Interlocked.CompareExchange(ref refreshRunning, 1, 0) is not 0)
+        {
+            return;
+        }
+
+        RefreshBundleAsync(initializedPath).SafeForget();
+    }
+
+    private async Task RefreshBundleAsync(string initializedPath)
+    {
+        try
+        {
+            MetadataBundleSyncResult result = await bundleSource.SynchronizeAsync(false, XamlApplicationLifetime.ShutdownToken).ConfigureAwait(false);
+            if (result.Path is null || !result.Downloaded)
+            {
+                return;
+            }
+
+            MetadataBundle? bundle = await ReadOrDeleteCorruptBundleAsync(result.Path, XamlApplicationLifetime.ShutdownToken).ConfigureAwait(false);
+            if (bundle is null)
+            {
+                return;
+            }
+
+            LanguageMetadata? languageMetadata = ValidateBundle(bundle);
+            if (languageMetadata is null)
+            {
+                return;
+            }
+
+            MetadataBundleInfo info = await CreateBundleInfoAsync(bundle, result.Path, XamlApplicationLifetime.ShutdownToken).ConfigureAwait(false);
+
+            using (await languageLock.LockAsync().ConfigureAwait(false))
+            {
+                // ResetAsync clears the path; do not resurrect a provider that is no longer in use.
+                if (language is null || !string.Equals(bundleFilePath, initializedPath, StringComparison.Ordinal))
+                {
+                    return;
+                }
+
+                bundleFilePath = result.Path;
+                language = languageMetadata;
+                bundleInfo = info;
+            }
+
+            // Derived category arrays and projections were built from the previous file; clearing
+            // them makes the next read map the new bundle instead of returning stale data.
+            ClearCache();
+
+            Logger.LogInformation(
+                "Metadata bundle {Version} ({Language}) reloaded from {Size} bytes after a background refresh",
+                info.Version,
+                info.Language,
+                info.Size);
+        }
+        catch (OperationCanceledException)
+        {
+            // Application shutdown or the caller canceled the refresh; the cached bundle stays usable.
+        }
+        catch (Exception exception)
+        {
+            // A failed background refresh must never break already usable metadata.
+            Logger.LogWarning(exception, "Metadata bundle background refresh failed");
+        }
+        finally
+        {
+            Volatile.Write(ref refreshRunning, 0);
         }
     }
 

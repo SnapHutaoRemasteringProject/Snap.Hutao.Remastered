@@ -66,6 +66,13 @@ internal sealed class SingleInstanceCoordinator : IDisposable
         Unavailable,
     }
 
+    private enum ActivationRedirectResult
+    {
+        Failed,
+        Redirected,
+        Unconfirmed,
+    }
+
     public SingleInstanceState State { get; private set; } = SingleInstanceState.Secondary;
 
     public bool IsOwner => State is SingleInstanceState.Owner;
@@ -165,11 +172,21 @@ internal sealed class SingleInstanceCoordinator : IDisposable
     {
         inaccessible = false;
 
-        if (keyInstance is not null && TryRedirectActivation(keyInstance))
+        if (keyInstance is { } target)
         {
-            State = SingleInstanceState.Redirected;
-            redirect.SetData("startup.redirected", true);
-            return true;
+            switch (TryRedirectActivation(target))
+            {
+                case ActivationRedirectResult.Redirected:
+                    State = SingleInstanceState.Redirected;
+                    redirect.SetData("startup.redirected", true);
+                    return true;
+
+                case ActivationRedirectResult.Unconfirmed:
+                    // The SDK redirect may still arrive. Avoid sending it twice and report
+                    // that this launch could not confirm delivery.
+                    inaccessible = true;
+                    return false;
+            }
         }
 
         switch (PrivateNamedPipeClient.TryRedirectActivation(args))
@@ -279,7 +296,7 @@ internal sealed class SingleInstanceCoordinator : IDisposable
         }
     }
 
-    private static bool TryRedirectActivation(AppInstance target)
+    private static ActivationRedirectResult TryRedirectActivation(AppInstance target)
     {
         AppActivationArguments activatedArgs;
         try
@@ -305,7 +322,7 @@ internal sealed class SingleInstanceCoordinator : IDisposable
         catch (Exception ex)
         {
             SentrySdk.CaptureException(ex);
-            return false;
+            return ActivationRedirectResult.Failed;
         }
 
         // Main is STA. Block with a COM-aware wait rather than synchronously waiting on a
@@ -352,17 +369,15 @@ internal sealed class SingleInstanceCoordinator : IDisposable
             {
                 // The pending redirect can no longer be delivered; the caller may use the pipe.
                 SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError($"Activation redirect failed: 0x{hr:X8}", "Application"));
-                return false;
+                return ActivationRedirectResult.Failed;
             }
 
-            // The owner is alive but slow. The redirect may still be delivered, so do not send
-            // the same activation over the pipe as well: that would handle it twice. Treat the
-            // handoff as delivered.
+            // The operation can finish later, even though this wait did not confirm it.
             SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateInfo($"Activation redirect did not complete in time: 0x{hr:X8}", "Application"));
-            return true;
+            return ActivationRedirectResult.Unconfirmed;
         }
 
-        return Volatile.Read(ref redirected);
+        return Volatile.Read(ref redirected) ? ActivationRedirectResult.Redirected : ActivationRedirectResult.Failed;
     }
 
     private static bool IsOwnerAlive(AppInstance target)

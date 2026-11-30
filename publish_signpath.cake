@@ -145,7 +145,6 @@ var signedZipDir = Argument<string>("signedZipDir", null);
 Task("PackageFromSigned")
     .IsDependentOn("Extract signed zip")
     .IsDependentOn("Prepare installer output")
-    .IsDependentOn("VC Redist")
     .IsDependentOn("Compile installer")
     .IsDependentOn("Build MSIX")
     .IsDependentOn("Sign MSIX");
@@ -191,24 +190,8 @@ Task("Prepare installer output")
     Information("Installer publish directory prepared.");
 });
 
-Task("VC Redist")
-    .Does(() =>
-{
-    var vcRedist = System.IO.Path.Combine(repoDir, "Installer", "VC_redist.x64.exe");
-    if (System.IO.File.Exists(vcRedist))
-    {
-        Information("VC_redist.x64.exe already exists.");
-        return;
-    }
-
-    Information("Downloading VC_redist.x64.exe...");
-    DownloadFile("https://aka.ms/vs/17/release/vc_redist.x64.exe", vcRedist);
-    Information("Downloaded VC_redist.x64.exe");
-});
-
 Task("Compile installer")
     .IsDependentOn("Prepare installer output")
-    .IsDependentOn("VC Redist")
     .Does(() =>
 {
     var iscc = Context.Tools.Resolve("iscc.exe")?.FullPath;

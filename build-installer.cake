@@ -42,10 +42,6 @@ string installerOutputDir
 {
     get => System.IO.Path.Combine(repoDir, "publish");
 }
-string vcRedistPath
-{
-    get => System.IO.Path.Combine(repoDir, "Installer", "VC_redist.x64.exe");
-}
 string issFile
 {
     get => System.IO.Path.Combine(repoDir, "Installer", "installer.iss");
@@ -118,7 +114,6 @@ Task("Build")
     .IsDependentOn("Copy files")
     .IsDependentOn("Remove unused files")
     .IsDependentOn("Prepare installer output")
-    .IsDependentOn("VC Redist")
     .IsDependentOn("Compile installer")
     .IsDependentOn("Sign installer");
 
@@ -221,29 +216,6 @@ Task("Prepare installer output")
     CopyDirectory(binPath, installerPublishDir);
 });
 
-Task("VC Redist")
-    .Does(() =>
-{
-    if (!System.IO.File.Exists(vcRedistPath))
-    {
-        Information("Downloading VC_redist.x64.exe...");
-        try
-        {
-            DownloadFile("https://aka.ms/vs/17/release/vc_redist.x64.exe", vcRedistPath);
-            Information("Downloaded successfully.");
-        }
-        catch (Exception ex)
-        {
-            Information($"Failed to download VC_redist.x64.exe: {ex.Message}");
-            Information("The installer may not include the VC++ runtime.");
-        }
-    }
-    else
-    {
-        Information("VC_redist.x64.exe already present, skipping download.");
-    }
-});
-
 Task("Export code signing certificate")
     .Does(() =>
 {
@@ -286,7 +258,6 @@ Task("Export code signing certificate")
 
 Task("Compile installer")
     .IsDependentOn("Prepare installer output")
-    .IsDependentOn("VC Redist")
     .IsDependentOn("Export code signing certificate")
     .Does(() =>
 {

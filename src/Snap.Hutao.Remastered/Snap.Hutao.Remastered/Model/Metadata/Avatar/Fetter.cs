@@ -10,8 +10,8 @@ namespace Snap.Hutao.Remastered.Model.Metadata.Avatar;
 public sealed partial class Fetter : ObservableObject
 {
     [ProtoMember(1)]
-    public string Title { get; init => SetProperty(ref field, value); }
+    public string Title { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(2)]
-    public string Context { get; init => SetProperty(ref field, value); }
+    public string Context { get; init => SetProperty(ref field, value); } = default!;
 }

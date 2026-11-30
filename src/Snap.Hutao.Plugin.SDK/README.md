@@ -1,5 +1,7 @@
 # Snap Hutao Plugin SDK 2.0
 
+**All Multi-language versions are also served in the [official documentation site](https://snaphutaorp.org/development/PluginSDK2-API)**
+
 SDK 2.0 是 Snap Hutao Remastered 的进程内 WinRT 原生插件开发工具。C++/WinRT 与 C# Native AOT 插件使用同一套 WinMD、同一个 DLL 入口和同一种 .hutao 格式。插件不引用主程序实现程序集。
 
 ## 架构：从插件源码到运行
@@ -79,7 +81,7 @@ pwsh -File .\build\Pack-Samples.ps1 -Configuration Debug
 
 生成 JIT/AOT 测试宿主：右键 PrototypeHost → Publish，分别选择 JitRelease / NativeAot。完整流程及已报告结果见 [测试指南](../../docs/PluginSDK2-Testing.md)。
 
-Generate-Contracts.ps1 是 MSBuild 自动调用的内部实现，作者无需运行；Test-Packaging.ps1 是维护者回归测试；Build-Sdk.ps1 是 SDK 分发打包，不是插件日常开发步骤。旧 Build-Samples.ps1 已移除。
+Generate-Contracts.ps1 是 MSBuild 自动调用的内部实现，作者无需运行；Test-Packaging.ps1 是维护者回归测试；Build-Sdk.ps1 是 SDK 分发打包，不是插件日常开发步骤
 
 本地生成 SDK（不上传 NuGet）：
 
@@ -88,8 +90,5 @@ pwsh -File .\build\Build-Sdk.ps1 -Version 2.0.0-preview.1 -IncludePrototypeHost
 ```
 
 输出 `artifacts\sdk\2.0.0-preview.1`；开发者可以只使用该分发目录，不需要引用 Snap Hutao 主工程。NuGet.org 发布需要独立的发布决策与验收。
-
-**验证状态**：2026-11-27 用户确认拆分前的 C++ Core 已正常加载；新目录和独立示例仍需重新构建验收。旧 Debug 测试中两种原生插件均已加载并显示 UI，2026-11-27 用户确认新版内嵌 PRI 路径成功：命中 Files/TestPlugin.Native/PluginPage.xbf，生成 InitializeComponent 返回、两次 Click 和 Exercise ABI 成功；主程序 Native AOT 打包已通过 Windows CI，正式宿主插件运行仍需验收；C# 后续异步修复、标准模板 Release/AOT、Binding、新正式宿主及本地 SDK 分发尚需真实 Windows 验收。未经过验收的功能不能视作已经发布。详见测试矩阵。
-
 
 `Snap.Hutao.Plugin.SDK.nupkg` 的 `tools/VisualStudio/` 含三个项目模板 ZIP。将 ZIP 放进 Visual Studio 用户项目模板目录，就可以在「创建新项目」中选择 C# Native AOT、C++/WinRT 头文件版或 C++/WinRT 3.0 命名模块版。安装步骤和所需工具见 [开发者上手](../../docs/PluginSDK2-GettingStarted.md)。

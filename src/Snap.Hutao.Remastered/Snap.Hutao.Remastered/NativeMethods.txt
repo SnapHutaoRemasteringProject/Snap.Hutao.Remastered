@@ -12,7 +12,9 @@ LocalFree
 LookupPrivilegeValueW
 OpenProcess
 OpenProcessToken
+RegisterApplicationRestart
 TerminateProcess
+UnregisterApplicationRestart
 WIN32_ERROR
 WindowsCreateString
 WindowsDeleteString

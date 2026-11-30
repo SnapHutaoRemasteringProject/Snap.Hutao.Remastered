@@ -8,6 +8,7 @@ using Snap.Hutao.Remastered.Core.Logging;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Security.Principal;
 using Windows.Win32;
 using Windows.Win32.System.Com;
 
@@ -43,7 +44,7 @@ internal static class ToastNotificationHostClient
 
         try
         {
-            using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.Out, PipeOptions.WriteThrough);
+            using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.Out, PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             clientStream.Connect(ShutdownConnectTimeoutMilliseconds);
             clientStream.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.SessionTermination, PipePacketCommand.ShutdownToastHost);
             clientStream.Flush();
@@ -150,7 +151,7 @@ internal static class ToastNotificationHostClient
     {
         try
         {
-            using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.InOut, PipeOptions.WriteThrough);
+            using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.InOut, PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             clientStream.Connect(ConnectTimeoutMilliseconds);
             clientStream.WritePacketWithJsonContent(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.ShowToast, request);
             clientStream.Flush();
@@ -185,7 +186,7 @@ internal static class ToastNotificationHostClient
             TryDeleteShortcut(shortcutPath);
             FileSystem.CreateLink(
                 exePath,
-                $"{ToastNotificationHost.CommandLineSwitch} {Environment.ProcessId} \"{PrivateNamedPipe.PrivateName}\" \"{shortcutPath}\"",
+                $"{ToastNotificationHost.CommandLineSwitch} {Environment.ProcessId}",
                 Path.Combine(AppContext.BaseDirectory, "Assets", "Logo.ico"),
                 shortcutPath);
 
@@ -207,7 +208,7 @@ internal static class ToastNotificationHostClient
 
     private static string GetShortcutPath()
     {
-        return Path.Combine(Path.GetTempPath(), $"SnapHutaoToastHost.{Environment.ProcessId}.lnk");
+        return ToastNotificationHost.GetShortcutPath(Environment.ProcessId);
     }
 
     private static void TryDeleteShortcut(string path)

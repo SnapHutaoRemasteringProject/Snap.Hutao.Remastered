@@ -35,8 +35,6 @@ internal static class ToastNotificationHost
 {
     public const string CommandLineSwitch = "--toast-host";
 
-    private static string privatePipeName = string.Empty;
-
     /// <summary>Returns true when this process was started as the notification host.</summary>
     public static bool TryRun(string[] args)
     {
@@ -46,29 +44,22 @@ internal static class ToastNotificationHost
             return false;
         }
 
-        if (index + 2 >= args.Length
+        if (Environment.IsPrivilegedProcess || index + 1 >= args.Length
             || !int.TryParse(args[index + 1], out int appProcessId)
-            || appProcessId <= 0)
+            || appProcessId <= 0
+            || !IsApplicationProcess(appProcessId))
         {
-            // Not a valid host invocation; continue as a normal application launch.
-            return false;
-        }
-
-        if (!IsApplicationProcess(appProcessId))
-        {
-            // A host invocation that does not belong to this application instance.
             return true;
         }
 
-        privatePipeName = args[index + 2];
-
-        if (index + 3 < args.Length)
-        {
-            DeleteLaunchShortcut(args[index + 3]);
-        }
-
+        DeleteLaunchShortcut(GetShortcutPath(appProcessId));
         Run(appProcessId);
         return true;
+    }
+
+    internal static string GetShortcutPath(int processId)
+    {
+        return Path.Combine(Path.GetTempPath(), $"SnapHutaoToastHost.{processId}.lnk");
     }
 
     private static void DeleteLaunchShortcut(string path)
@@ -243,7 +234,7 @@ internal static class ToastNotificationHost
             AppNotificationActivatedUserInput = userInput,
         };
 
-        string pipeName = privatePipeName;
+        string pipeName = PrivateNamedPipe.PrivateName;
         _ = Task.Run(() => PrivateNamedPipeClient.TrySendActivation(pipeName, activation));
     }
 

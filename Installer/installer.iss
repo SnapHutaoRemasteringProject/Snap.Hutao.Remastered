@@ -72,7 +72,6 @@ Source: "{#PublishDir}\*"; DestDir: "{app}"; Excludes: "BundledImages\*"; Flags:
 #ifdef IncludeBundledImages
 Source: "{#PublishDir}\BundledImages\*"; DestDir: "{app}\BundledImages"; Flags: ignoreversion recursesubdirs createallsubdirs
 #endif
-Source: "VC_redist.x64.exe"; DestDir: "{tmp}"; Flags: ignoreversion deleteafterinstall; Check: not IsVCInstalled
 #ifdef CodeSigningCertificatePath
 Source: "{#CodeSigningCertificatePath}"; DestDir: "{tmp}"; DestName: "{#CodeSigningCertificateFileName}"; Flags: ignoreversion deleteafterinstall
 #endif
@@ -108,27 +107,6 @@ const
   CodeSigningCertificateFileName = '{#CodeSigningCertificateFileName}';
   CertificateTrustMarkerKey = 'Software\SnapHutaoRemasteringProject\Snap.Hutao.Remastered';
   CertificateTrustMarkerValue = 'InstallerCreatedTrustedPeopleThumbprint';
-
-function IsVCInstalled: Boolean;
-var
-  Key: string;
-  Names: TArrayOfString;
-  I: Integer;
-begin
-  Result := False;
-  Key := 'SOFTWARE\Microsoft\VisualStudio\VC\Runtimes\AMD64';
-  if RegGetSubkeyNames(HKEY_LOCAL_MACHINE, Key, Names) then
-  begin
-    for I := 0 to GetArrayLength(Names) - 1 do
-    begin
-      if Names[I] >= 'v14.0' then
-      begin
-        Result := True;
-        Exit;
-      end;
-    end;
-  end;
-end;
 
 #ifdef CodeSigningCertificatePath
 function CertificateExistsInTrustedPeople: Boolean;
@@ -259,35 +237,6 @@ begin
         if DelTree(DataDir, True, True, True) then
         begin
           Log('Successfully deleted: ' + DataDir);
-        end;
-      end;
-    end;
-  end;
-end;
-
-function InitializeSetup: Boolean;
-var
-  ResultCode: Integer;
-  VcRedistPath: string;
-begin
-  Result := True;
-
-  if not IsVCInstalled then
-  begin
-    VcRedistPath := ExpandConstant('{tmp}\VC_redist.x64.exe');
-    if FileExists(VcRedistPath) then
-    begin
-      if MsgBox(
-        'Visual C++ 运行时库未安装。是否立即安装？（必须安装才能运行此程序）' + #13#10 +
-        'Visual C++ Redistributable is required. Install now?',
-        mbConfirmation, MB_YESNO) = IDYES then
-      begin
-        if not Exec(VcRedistPath, '/install /quiet /norestart', '', SW_SHOW,
-          ewWaitUntilTerminated, ResultCode) then
-        begin
-          MsgBox('VC++ Redistributable 安装失败。请手动安装。' + #13#10 +
-            'Failed to install VC++ Redistributable. Please install manually.',
-            mbError, MB_OK);
         end;
       end;
     end;

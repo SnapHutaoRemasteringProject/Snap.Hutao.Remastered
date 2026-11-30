@@ -25,7 +25,8 @@ internal static class MetadataBundleCodec
 
     public static T Read<T>(string path, TypeModel model, CancellationToken token = default)
     {
-        using FileStream stream = File.OpenRead(path);
+        // FileShare.Delete lets a background refresh replace the file while this read is in flight.
+        using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         return Read<T>(stream, model, token);
     }
 

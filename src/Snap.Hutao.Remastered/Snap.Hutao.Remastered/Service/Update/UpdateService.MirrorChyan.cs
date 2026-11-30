@@ -12,7 +12,7 @@ namespace Snap.Hutao.Remastered.Service.Update;
 
 public sealed partial class UpdateService
 {
-    private static async Task InstallMirrorMsixAsync(string cdk, bool isAlpha, Version? offeredVersion, IProgress<DeploymentProgress> progress, CancellationToken token)
+    private static async Task<DeploymentResult> InstallMirrorMsixAsync(string cdk, bool isAlpha, Version? offeredVersion, IProgress<DeploymentProgress> progress, CancellationToken token)
     {
         if (string.IsNullOrWhiteSpace(cdk))
         {
@@ -32,7 +32,7 @@ public sealed partial class UpdateService
 
         // Give Windows the remote MSIX so it can reuse unchanged package blocks.
         PackageManager packageManager = new();
-        await packageManager.UpdatePackageAsync(packageUri, [], DeploymentOptions.ForceApplicationShutdown).AsTask(progress).ConfigureAwait(false);
+        return await packageManager.UpdatePackageAsync(packageUri, [], DeploymentOptions.ForceApplicationShutdown).AsTask(progress).ConfigureAwait(false);
     }
 
     private static async ValueTask<Version?> TryGetMirrorAlphaVersionAsync(CancellationToken token)

@@ -7,6 +7,7 @@ using Snap.Hutao.Remastered.Core.Logging;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Security.Principal;
 
 namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 
@@ -52,14 +53,16 @@ internal static class PrivateNamedPipeClient
 
         try
         {
-            using NamedPipeClientStream clientStream = new(".", PrivateNamedPipe.PrivateName, PipeDirection.InOut, PipeOptions.WriteThrough);
+            using NamedPipeClientStream clientStream = new(".", PrivateNamedPipe.PrivateName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             clientStream.Connect(ConnectTimeoutMilliseconds);
             span.SetData("pipe.connected", true);
 
             clientStream.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.RequestElevationStatus);
             clientStream.Flush();
 
-            clientStream.ReadPacket(out PipePacketHeader header, out ElevationStatusResponse? response);
+            using CancellationTokenSource statusTimeout = new(TimeSpan.FromSeconds(2));
+            (PipePacketHeader header, ElevationStatusResponse? response) = clientStream
+                .ReadPacketAsync<ElevationStatusResponse>(4096, statusTimeout.Token).AsTask().GetAwaiter().GetResult();
             if (header.Type is not PipePacketType.Response
                 || header.Command is not PipePacketCommand.ResponseElevationStatus
                 || response is null)
@@ -117,7 +120,7 @@ internal static class PrivateNamedPipeClient
         {
             try
             {
-                using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.InOut, PipeOptions.WriteThrough);
+                using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
                 clientStream.Connect(ConnectTimeoutMilliseconds);
                 clientStream.WritePacketWithJsonContent(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.RedirectActivation, args);
                 clientStream.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.SessionTermination, PipePacketCommand.None);

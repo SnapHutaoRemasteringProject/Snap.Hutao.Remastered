@@ -6,8 +6,11 @@ using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess.BetterGenshinImpact;
 using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess.BetterGenshinImpact.Cultivation;
 using Snap.Hutao.Remastered.Core.Text.Json;
 using System.Buffers;
+using System.IO;
 using System.IO.Hashing;
 using System.IO.Pipes;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 
@@ -37,6 +40,32 @@ public static class PipeStreamExtension
             {
                 data = stream.ReadJsonContent<TData>(in header);
             }
+        }
+
+        public async ValueTask<(PipePacketHeader Header, TData? Data)> ReadPacketAsync<TData>(int maxContentLength, CancellationToken token)
+            where TData : class
+        {
+            byte[] headerBytes = new byte[Unsafe.SizeOf<PipePacketHeader>()];
+            await stream.ReadExactlyAsync(headerBytes, token).ConfigureAwait(false);
+            PipePacketHeader header = MemoryMarshal.Read<PipePacketHeader>(headerBytes);
+            if (header.ContentType is not PipePacketContentType.Json)
+            {
+                return (header, null);
+            }
+
+            if (header.ContentLength <= 0 || header.ContentLength > maxContentLength)
+            {
+                throw new InvalidDataException("Invalid pipe packet content length");
+            }
+
+            byte[] content = new byte[header.ContentLength];
+            await stream.ReadExactlyAsync(content, token).ConfigureAwait(false);
+            if (XxHash64.HashToUInt64(content) != header.Checksum)
+            {
+                throw new InvalidDataException("Invalid pipe packet content hash");
+            }
+
+            return (header, JsonSerialize.Deserialize<TData>(content, JsonOptions.Default));
         }
 
         public unsafe void ReadPacket(out PipePacketHeader header)

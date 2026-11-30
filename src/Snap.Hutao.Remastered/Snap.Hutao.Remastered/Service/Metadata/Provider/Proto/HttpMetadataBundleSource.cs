@@ -39,17 +39,20 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
     private readonly ITaskContext taskContext;
     private readonly ILogger<HttpMetadataBundleSource> logger;
     private readonly HttpClient httpClient;
+    private readonly AsyncLock syncLock = new();
 
     [GeneratedConstructor]
     public partial HttpMetadataBundleSource(IServiceProvider serviceProvider, HttpClient httpClient);
 
-    public async ValueTask<string?> EnsureLocalBundleAsync(CancellationToken token = default)
+    public bool IsRemoteRefreshEnabled
     {
-        using SentrySpanScope span = SentrySpanScope.StartOperation("metadata.bundle.ensure", "metadata");
+        get => bundleOptions.OverrideBundlePath is null;
+    }
 
+    public string? GetLocalBundlePath()
+    {
         if (bundleOptions.OverrideBundlePath is { } overridePath)
         {
-            span.SetData("metadata.bundle.override", true);
             if (File.Exists(overridePath))
             {
                 return overridePath;
@@ -61,24 +64,50 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
 
         string bundlePath = bundleOptions.BundlePath;
         RemoveExpiredCache(bundlePath);
-        bool hasFreshCachedBundle = IsCacheFresh(bundlePath);
-        using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token, XamlApplicationLifetime.ShutdownToken);
-        timeout.CancelAfter(
-            hasFreshCachedBundle
-                ? MetadataBundleConstants.CachedBundleRefreshTimeout
-                : MetadataBundleConstants.DownloadTimeout);
+        return File.Exists(bundlePath) ? bundlePath : null;
+    }
 
-        Uri bundleUri = BuildUri(hutaoEndpointsFactory.Create().MetadataBundle(cultureOptions.LocaleName));
-        BundleDownloadResult result = await TryDownloadAsync(bundleUri, bundlePath, timeout.Token, token).ConfigureAwait(false);
-        if (result.Path is not null)
+    public async ValueTask<MetadataBundleSyncResult> SynchronizeAsync(bool reportActivity, CancellationToken token = default)
+    {
+        using SentrySpanScope span = SentrySpanScope.StartOperation("metadata.bundle.synchronize", "metadata");
+
+        // A background refresh can overlap a provider reset/reinitialization; serialize both the
+        // conditional request and the atomic file replacement.
+        using (await syncLock.LockAsync().ConfigureAwait(false))
         {
-            span.SetData("metadata.bundle.downloaded", result.Downloaded);
-            return result.Path;
-        }
+            if (bundleOptions.OverrideBundlePath is { } overridePath)
+            {
+                span.SetData("metadata.bundle.override", true);
+                if (File.Exists(overridePath))
+                {
+                    return new(overridePath, false);
+                }
 
-        span.SetData("metadata.bundle.downloaded", false);
-        RemoveExpiredCache(bundlePath);
-        return IsCacheFresh(bundlePath) ? bundlePath : null;
+                logger.LogWarning("Metadata bundle override path does not exist");
+                return default;
+            }
+
+            string bundlePath = bundleOptions.BundlePath;
+            RemoveExpiredCache(bundlePath);
+            bool hasFreshCachedBundle = IsCacheFresh(bundlePath);
+            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token, XamlApplicationLifetime.ShutdownToken);
+            timeout.CancelAfter(
+                hasFreshCachedBundle
+                    ? MetadataBundleConstants.CachedBundleRefreshTimeout
+                    : MetadataBundleConstants.DownloadTimeout);
+
+            Uri bundleUri = BuildUri(hutaoEndpointsFactory.Create().MetadataBundle(cultureOptions.LocaleName));
+            BundleDownloadResult result = await TryDownloadAsync(bundleUri, bundlePath, timeout.Token, token, reportActivity).ConfigureAwait(false);
+            if (result.Path is not null)
+            {
+                span.SetData("metadata.bundle.downloaded", result.Downloaded);
+                return new(result.Path, result.Downloaded);
+            }
+
+            span.SetData("metadata.bundle.downloaded", false);
+            RemoveExpiredCache(bundlePath);
+            return IsCacheFresh(bundlePath) ? new(bundlePath, false) : default;
+        }
     }
 
     private static Uri BuildUri(string url)
@@ -93,11 +122,28 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
         string destination,
         CancellationToken token,
         CancellationToken callerToken,
+        bool reportActivity,
         bool allowConditionalRequest = true)
     {
         string temp = $"{destination}{MetadataBundleConstants.TempFileSuffix}";
         string etagPath = $"{destination}{MetadataBundleConstants.ETagFileSuffix}";
         BackgroundActivityTask activity = backgroundActivityOptions.MetadataInitialization;
+
+        void Report(string description, bool isCompletedSuccessfully, bool isFaulted, bool hasProgress, bool isIndeterminate)
+        {
+            if (reportActivity)
+            {
+                activity.Update(taskContext, description, isCompletedSuccessfully, isFaulted, hasProgress, isIndeterminate);
+            }
+        }
+
+        void ReportProgress(string description, bool isCompletedSuccessfully, bool isFaulted, bool hasProgress, bool isIndeterminate, double progressValue)
+        {
+            if (reportActivity)
+            {
+                activity.Update(taskContext, description, isCompletedSuccessfully, isFaulted, hasProgress, isIndeterminate, progressValue);
+            }
+        }
 
         try
         {
@@ -124,22 +170,21 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
                 if (allowConditionalRequest)
                 {
                     logger.LogWarning("Metadata bundle server returned 304 without a usable local bundle; retrying unconditionally");
-                    return await TryDownloadAsync(uri, destination, token, callerToken, allowConditionalRequest: false).ConfigureAwait(false);
+                    return await TryDownloadAsync(uri, destination, token, callerToken, reportActivity, allowConditionalRequest: false).ConfigureAwait(false);
                 }
             }
 
             if (!response.IsSuccessStatusCode)
             {
                 logger.LogWarning("Metadata bundle download failed with status {StatusCode}", (int)response.StatusCode);
-                activity.Update(taskContext, SH.ServiceMetadataBundleDownloadFailed, false, false, false, false);
+                Report(SH.ServiceMetadataBundleDownloadFailed, false, false, false, false);
                 return default;
             }
 
             long total = response.Content.Headers.ContentLength ?? 0;
             Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
 
-            activity.Update(
-                taskContext,
+            ReportProgress(
                 total > 0
                     ? SH.FormatServiceMetadataBundleDownloading(0, FormatSize(0), FormatSize(total))
                     : SH.FormatServiceMetadataBundleDownloadingIndeterminate(FormatSize(0)),
@@ -166,7 +211,7 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
                         {
                             logger.LogWarning("Metadata bundle exceeds the maximum accepted size");
                             TryDelete(temp);
-                            activity.Update(taskContext, SH.ServiceMetadataBundleInvalid, false, false, false, false);
+                            Report(SH.ServiceMetadataBundleInvalid, false, false, false, false);
                             return default;
                         }
 
@@ -178,8 +223,7 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
                             if (percent != lastPercent)
                             {
                                 lastPercent = percent;
-                                activity.Update(
-                                    taskContext,
+                                ReportProgress(
                                     SH.FormatServiceMetadataBundleDownloading(percent, FormatSize(copied), FormatSize(total)),
                                     false,
                                     false,
@@ -195,8 +239,7 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
                             if (chunk != lastUnknownChunk)
                             {
                                 lastUnknownChunk = chunk;
-                                activity.Update(
-                                    taskContext,
+                                ReportProgress(
                                     SH.FormatServiceMetadataBundleDownloadingIndeterminate(FormatSize(copied)),
                                     false,
                                     false,
@@ -213,11 +256,11 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
                 }
             }
 
-            activity.Update(taskContext, SH.ServiceMetadataBundleValidating, false, false, true, true);
+            Report(SH.ServiceMetadataBundleValidating, false, false, true, true);
             if (!ValidateDownloadedBundle(temp, copied, token))
             {
                 TryDelete(temp);
-                activity.Update(taskContext, SH.ServiceMetadataBundleInvalid, false, false, false, false);
+                Report(SH.ServiceMetadataBundleInvalid, false, false, false, false);
                 return default;
             }
 
@@ -234,14 +277,14 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
                 await WriteETagAsync(etagPath, responseETag, token).ConfigureAwait(false);
             }
 
-            activity.Update(taskContext, SH.ServiceMetadataDecoding, false, false, true, true);
+            Report(SH.ServiceMetadataDecoding, false, false, true, true);
             return new(destination, true);
         }
         catch (OperationCanceledException) when (!callerToken.IsCancellationRequested && !XamlApplicationLifetime.ShutdownToken.IsCancellationRequested)
         {
             logger.LogWarning("Metadata bundle download timed out");
             TryDelete(temp);
-            activity.Update(taskContext, SH.ServiceMetadataBundleDownloadFailed, false, false, false, false);
+            Report(SH.ServiceMetadataBundleDownloadFailed, false, false, false, false);
             return default;
         }
         catch (OperationCanceledException)
@@ -253,7 +296,7 @@ public sealed partial class HttpMetadataBundleSource : IMetadataBundleSource
         {
             logger.LogWarning(exception, "Metadata bundle download failed");
             TryDelete(temp);
-            activity.Update(taskContext, SH.ServiceMetadataBundleDownloadFailed, false, false, false, false);
+            Report(SH.ServiceMetadataBundleDownloadFailed, false, false, false, false);
             return default;
         }
     }

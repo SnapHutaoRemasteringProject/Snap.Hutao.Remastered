@@ -67,8 +67,9 @@ You can download the latest version installer from GitHub Releases page to insta
 
 SDK 2.0 已合入开发分支。插件开发者可从 [SDK 文档入口](src/Snap.Hutao.Plugin.SDK/README.md) 开始，了解 [架构](docs/PluginSDK2-Architecture.md)、[开发流程](docs/PluginSDK2-GettingStarted.md)、[能力清单与动手教程](docs/PluginSDK2-Cookbook.md)、[v1 → v2 迁移](docs/PluginSDK2-Migration.md)、[XAML 开发指南](docs/PluginSDK2-Xaml.md)、[API](docs/PluginSDK2-API.md) 和 [开发技术记录](docs/PluginSDK2-EngineeringNotes.md)。
 
-SDK 2.0 is undergoing Windows validation. Start with the [SDK documentation](src/Snap.Hutao.Plugin.SDK/README.md) for the architecture, C# and C++ development workflow, API reference and engineering notes. This does not announce a public SDK release.
+SDK 2.0 is undergoing Windows validation. Start with the [SDK documentation](https://snaphutaorp.org/development/PluginSDK2-API) for the architecture, C# and C++ development workflow, API reference and engineering notes. This does not announce a public SDK release.
 
+**All Multi-language versions are also served in the [official documentation site](https://snaphutaorp.org/development/PluginSDK2-API)**
 ---
 
 ## 🌍 本地化翻译 / Localization
@@ -103,9 +104,6 @@ Snap Hutao Remastered uses [Crowdin](https://translate.snaphutaorp.org/) as a cl
 **官网：**  
 https://snaphutaorp.org/
 
-**备胎：**  
-https://snap.hutaorp.org/  
-
 **元数据仓库：**  
 https://github.com/SnapHutaoRemasteringProject/Snap.Metadata  
 
@@ -134,9 +132,7 @@ https://api.snaphutaorp.org/
 
 ## 捐赠者 / Sponsors
 
-### [<img src="https://avatars.githubusercontent.com/u/34448643" alt="SignPath" width="48" /> Code signing provided by SignPath](https://signpath.org)
-
-Free code signing is provided by [SignPath.io](https://about.signpath.io), and the certificate is provided by [SignPath Foundation](https://signpath.org).
+None
 
 ---
 

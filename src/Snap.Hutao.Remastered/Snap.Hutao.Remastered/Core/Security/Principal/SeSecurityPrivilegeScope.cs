@@ -20,13 +20,13 @@ internal sealed unsafe class SeSecurityPrivilegeScope : IDisposable
 
     private HANDLE tokenHandle;
     private LUID luid;
-    private bool wasEnabled;
+    private bool changed;
 
-    private SeSecurityPrivilegeScope(HANDLE tokenHandle, LUID luid, bool wasEnabled)
+    private SeSecurityPrivilegeScope(HANDLE tokenHandle, LUID luid, bool changed)
     {
         this.tokenHandle = tokenHandle;
         this.luid = luid;
-        this.wasEnabled = wasEnabled;
+        this.changed = changed;
     }
 
     public static SeSecurityPrivilegeScope? TryEnable()
@@ -57,9 +57,8 @@ internal sealed unsafe class SeSecurityPrivilegeScope : IDisposable
             return null;
         }
 
-        bool wasEnabled = previous.PrivilegeCount > 0
-            && (previous.Privileges.e0.Attributes & TOKEN_PRIVILEGES_ATTRIBUTES.SE_PRIVILEGE_ENABLED) is not 0;
-        return new(token, privilege, wasEnabled);
+        // PreviousState contains only privileges whose attributes actually changed.
+        return new(token, privilege, previous.PrivilegeCount > 0);
     }
 
     public void Dispose()
@@ -69,7 +68,7 @@ internal sealed unsafe class SeSecurityPrivilegeScope : IDisposable
             return;
         }
 
-        if (!wasEnabled)
+        if (changed)
         {
             TOKEN_PRIVILEGES state = default;
             state.PrivilegeCount = 1;

@@ -14,10 +14,10 @@ public sealed partial class Costume : ObservableObject, IPropertyValuesProvider
     public CostumeId Id { get; init => SetProperty(ref field, value); }
 
     [ProtoMember(2)]
-    public string Name { get; init => SetProperty(ref field, value); }
+    public string Name { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(3)]
-    public string Description { get; init => SetProperty(ref field, value); }
+    public string Description { get; init => SetProperty(ref field, value); } = default!;
 
     [ProtoMember(4)]
     public bool IsDefault { get; init => SetProperty(ref field, value); }
