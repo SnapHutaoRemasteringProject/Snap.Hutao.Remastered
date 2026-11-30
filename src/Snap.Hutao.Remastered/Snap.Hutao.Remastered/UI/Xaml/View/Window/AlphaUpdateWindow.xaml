@@ -155,9 +155,6 @@
                     OpenPaneLength="200"
                     SupportsExpansion="True"
                     Visibility="Collapsed">
-                    <dev:SidebarView.Resources>
-                        <ResourceDictionary Source="ms-appx:///UI/Xaml/View/Window/AlphaUpdateSidebarResources.xaml"/>
-                    </dev:SidebarView.Resources>
                     <dev:DiffView
                         x:Name="Diff"
                         Margin="8,0,0,0"
