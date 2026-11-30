@@ -86,8 +86,8 @@ public sealed partial class PrivateNamedPipeServer : IDisposable
         // another local user can no longer write to it.
         string userSid = SecurityIdentifiers.CurrentUser.Value;
         pipeSecurity.SetSecurityDescriptorSddlForm(shared
-            ? $"D:(A;;FA;;;{userSid})S:(ML;;NW;;;ME)"
-            : $"D:(A;;FA;;;{userSid})");
+            ? $"O:{userSid}D:(A;;FA;;;{userSid})S:(ML;;NW;;;ME)"
+            : $"O:{userSid}D:(A;;FA;;;{userSid})");
 
         return pipeSecurity;
     }

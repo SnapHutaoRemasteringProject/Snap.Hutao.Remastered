@@ -42,6 +42,11 @@ internal static class ElevationInstanceHandoff
             using NamedPipeClientStream pipe = new(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             pipe.Connect(2000);
             connected = true;
+            if (pipeName == PrivateNamedPipe.ActivationName)
+            {
+                PrivateNamedPipe.VerifyCurrentUserServer(pipe);
+            }
+
             pipe.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.RequestElevationStatus);
             pipe.Flush();
 

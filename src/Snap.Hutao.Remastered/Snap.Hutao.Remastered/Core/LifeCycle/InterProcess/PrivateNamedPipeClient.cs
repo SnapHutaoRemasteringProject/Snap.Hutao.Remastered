@@ -59,6 +59,7 @@ internal static class PrivateNamedPipeClient
         {
             using NamedPipeClientStream clientStream = new(".", PrivateNamedPipe.ActivationName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             clientStream.Connect(ConnectTimeoutMilliseconds);
+            PrivateNamedPipe.VerifyCurrentUserServer(clientStream);
             span.SetData("pipe.connected", true);
 
             clientStream.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.RequestElevationStatus);
@@ -135,6 +136,7 @@ internal static class PrivateNamedPipeClient
             {
                 using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
                 clientStream.Connect(ConnectTimeoutMilliseconds);
+                PrivateNamedPipe.VerifyCurrentUserServer(clientStream);
                 return SendActivation(clientStream, args);
             }
             catch (TimeoutException)

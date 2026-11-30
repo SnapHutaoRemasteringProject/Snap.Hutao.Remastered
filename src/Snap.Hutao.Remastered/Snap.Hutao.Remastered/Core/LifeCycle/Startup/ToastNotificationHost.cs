@@ -146,6 +146,7 @@ internal static class ToastNotificationHost
         // Only the signed-in user may send a toast or stop the host; the elevated app connects
         // with the same user SID.
         PipeSecurity pipeSecurity = new();
+        pipeSecurity.SetOwner(SecurityIdentifiers.CurrentUser);
         pipeSecurity.AddAccessRule(new(SecurityIdentifiers.CurrentUser, PipeAccessRights.FullControl, AccessControlType.Allow));
 
         return NamedPipeServerStreamAcl.Create(

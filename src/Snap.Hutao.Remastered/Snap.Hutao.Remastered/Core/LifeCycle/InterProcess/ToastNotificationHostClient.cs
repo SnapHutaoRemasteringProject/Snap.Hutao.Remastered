@@ -46,6 +46,7 @@ internal static class ToastNotificationHostClient
         {
             using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.Out, PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             clientStream.Connect(ShutdownConnectTimeoutMilliseconds);
+            PrivateNamedPipe.VerifyCurrentUserServer(clientStream);
             clientStream.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.SessionTermination, PipePacketCommand.ShutdownToastHost);
             clientStream.Flush();
         }
@@ -153,6 +154,7 @@ internal static class ToastNotificationHostClient
         {
             using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.InOut, PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             clientStream.Connect(ConnectTimeoutMilliseconds);
+            PrivateNamedPipe.VerifyCurrentUserServer(clientStream);
             clientStream.WritePacketWithJsonContent(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.ShowToast, request);
             clientStream.Flush();
             return true;
