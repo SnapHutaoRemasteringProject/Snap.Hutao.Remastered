@@ -95,9 +95,15 @@ internal sealed partial class TileRefreshRunner : ITileRefreshRunner
         // 磁贴 XML 只读 entry 的 DailyNote，不触碰任何 UI 集合。
         TileUpdateResult published = dailyNoteTileService.UpdatePrimaryTile(entries);
         span.SetData("daily_note.tile_refresh.published", published.Outcome.ToString());
-        return published.Succeeded
+        if (!published.Succeeded)
+        {
+            return new(TileRefreshOutcome.PublishFailed, published.Failure);
+        }
+
+        // Keep the available tile content, but let the task report stale accounts.
+        return refreshed == entries.Length
             ? new(TileRefreshOutcome.Succeeded)
-            : new(TileRefreshOutcome.PublishFailed, published.Failure);
+            : new(verificationRequired ? TileRefreshOutcome.VerificationRequired : TileRefreshOutcome.RefreshFailed, failure);
     }
 
     private async ValueTask<TileRefreshOutcome> TryRefreshEntryAsync(IServiceProvider scopeProvider, DailyNoteEntry entry, CancellationToken token)

@@ -35,8 +35,9 @@ internal static class TileRefreshActivation
     /// <summary>
     /// 执行一次无 UI 刷新，调用方随后应立即退出进程。
     /// </summary>
-    public static void RunHeadless()
+    public static void RunHeadless(string[] args)
     {
+        string resultFileName = GetResultFileName(args);
         int exitCode = 1;
         string? detail = null;
 
@@ -46,7 +47,7 @@ internal static class TileRefreshActivation
             {
                 // 主实例在运行：它自己的定时任务已负责刷新，这里再跑只会争抢 SQLite 写锁。
                 // 对计划任务而言这是成功（无事可做不是错误）。
-                WriteResult(0, "skipped: main instance running");
+                WriteResult(resultFileName, 0, "skipped: main instance running");
                 return;
             }
 
@@ -83,12 +84,12 @@ internal static class TileRefreshActivation
         {
             // 容器初始化或刷新未预期地抛出：记录下来，让计划的退出码反映失败。
             exitCode = 3;
-            WriteResult(exitCode, ex.ToString());
+            WriteResult(resultFileName, exitCode, ex.ToString());
             Environment.ExitCode = exitCode;
             return;
         }
 
-        WriteResult(exitCode, detail);
+        WriteResult(resultFileName, exitCode, detail);
         Environment.ExitCode = exitCode;
     }
 
@@ -117,11 +118,19 @@ internal static class TileRefreshActivation
         return true;
     }
 
-    private static void WriteResult(int exitCode, string? detail = null)
+    private static string GetResultFileName(string[] args)
+    {
+        int index = Array.FindIndex(args, static arg => string.Equals(arg, Argument, StringComparison.OrdinalIgnoreCase));
+        return index >= 0 && index + 1 < args.Length && Guid.TryParseExact(args[index + 1], "N", out Guid runId)
+            ? $"TileRefresh.{runId:N}.last"
+            : ResultFileName;
+    }
+
+    private static void WriteResult(string resultFileName, int exitCode, string? detail)
     {
         try
         {
-            string path = Path.Combine(HutaoRuntime.LocalFolderDirectory, ResultFileName);
+            string path = Path.Combine(HutaoRuntime.LocalFolderDirectory, resultFileName);
             string content = exitCode.ToString(CultureInfo.InvariantCulture);
             if (detail is not null)
             {

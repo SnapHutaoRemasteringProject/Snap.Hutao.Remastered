@@ -59,7 +59,7 @@ public static partial class Bootstrap
         // refresh and exit. Must run before the instance key is claimed.
         if (TileRefreshActivation.IsRequested(args))
         {
-            TileRefreshActivation.RunHeadless();
+            TileRefreshActivation.RunHeadless(args);
             SentrySdk.Flush();
             return;
         }

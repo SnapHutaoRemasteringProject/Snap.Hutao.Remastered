@@ -12,8 +12,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# 必须与 TileRefreshActivation.ResultFileName 一致：被激活的进程把刷新结果写在这里。
-$resultFileName = 'TileRefresh.last'
+# 每次激活对应自己的结果文件，避免读到迟到的上一次结果。
+$runId = [Guid]::NewGuid().ToString('N')
+$resultPath = Join-Path $PSScriptRoot "TileRefresh.$runId.last"
+$activationArguments = "$Arguments $runId"
 
 $source = @'
 using System;
@@ -101,9 +103,7 @@ if (-not ('HutaoAppActivator' -as [type]))
 
 function Read-RefreshResult
 {
-    # 被激活的进程无法把退出码回传给调用方，因此它把结果写进本脚本旁的
-    # TileRefresh.last（首行是结果码）。缺失说明进程没能正常收尾。
-    $resultPath = Join-Path $PSScriptRoot $resultFileName
+    # 结果文件的首行是本次激活的退出码。
     if (-not (Test-Path -LiteralPath $resultPath))
     {
         return $null
@@ -119,16 +119,9 @@ function Read-RefreshResult
     return $null
 }
 
-# 上一次的结果不能当作这一次的结论。
-$staleResult = Join-Path $PSScriptRoot $resultFileName
-if (Test-Path -LiteralPath $staleResult)
-{
-    Remove-Item -LiteralPath $staleResult -Force -ErrorAction SilentlyContinue
-}
-
 try
 {
-    $processId = [HutaoAppActivator]::Activate($Aumid, $Arguments)
+    $processId = [HutaoAppActivator]::Activate($Aumid, $activationArguments)
 }
 catch
 {
@@ -136,7 +129,7 @@ catch
     Start-Sleep -Seconds 3
     try
     {
-        $processId = [HutaoAppActivator]::Activate($Aumid, $Arguments)
+        $processId = [HutaoAppActivator]::Activate($Aumid, $activationArguments)
     }
     catch
     {
@@ -152,24 +145,25 @@ catch
     }
 }
 
-# 等被激活的进程收尾：内部超时 2 分钟，这里留出余量。
+# 激活可能返回已运行的主进程。只等待本次的结果文件，并在目标进程退出时提前结束。
 $target = Get-Process -Id $processId -ErrorAction SilentlyContinue
-if ($target)
+$timer = [Diagnostics.Stopwatch]::StartNew()
+$result = Read-RefreshResult
+while ($null -eq $result -and $target -and -not $target.HasExited -and $timer.Elapsed.TotalSeconds -lt 150)
 {
-    try
-    {
-        $target | Wait-Process -Timeout 150 -ErrorAction Stop
-    }
-    catch
-    {
-        # 等不到就按超时处理，交由下面的结果判定。
-    }
+    Start-Sleep -Milliseconds 250
+    $result = Read-RefreshResult
 }
 
-$result = Read-RefreshResult
+# Exit 与最后一次文件读取可能交错，再读取一次已写完的结果。
 if ($null -eq $result)
 {
-    # 进程没写出结果：当作刷新失败，避免把异常当成成功。
+    $result = Read-RefreshResult
+}
+
+Remove-Item -LiteralPath $resultPath -Force -ErrorAction SilentlyContinue
+if ($null -eq $result)
+{
     exit 6
 }
 
