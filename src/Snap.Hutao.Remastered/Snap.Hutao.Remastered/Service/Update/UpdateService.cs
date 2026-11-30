@@ -347,8 +347,29 @@ public sealed partial class UpdateService : IUpdateService
             return packageManager.RequestAddPackageByAppInstallerFileAsync(
                 descriptorUri,
                 AddPackageByAppInstallerOptions.ForceTargetAppShutdown,
-                packageManager.GetDefaultPackageVolume()).AsTask(progress);
+                RequireSystemPackageVolume(packageManager)).AsTask(progress);
         });
+    }
+
+    private static PackageVolume RequireSystemPackageVolume(PackageManager packageManager)
+    {
+        // The restriction applies to the MSIX being deployed, regardless of
+        // whether deployment starts from a packaged or unpackaged process.
+        // https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/issues/24
+        PackageVolume systemVolume = packageManager.FindPackageVolumes().FirstOrDefault(static volume => volume.IsSystemVolume && !volume.IsOffline)
+            ?? throw new InvalidOperationException(SH.ServiceUpdateSystemPackageVolumeUnavailable);
+
+        // An in-place update cannot move an existing package between volumes.
+        if (RuntimeEnvironment.IsPackaged
+            && !string.Equals(
+                Path.GetPathRoot(Package.Current.InstalledLocation.Path),
+                Path.GetPathRoot(systemVolume.PackageStorePath),
+                StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException(SH.ServiceUpdateMovePackageToSystemVolume);
+        }
+
+        return systemVolume;
     }
 
     private async ValueTask LaunchUnpackagedUpdaterAsync(DownloadSourceKind downloadSource)

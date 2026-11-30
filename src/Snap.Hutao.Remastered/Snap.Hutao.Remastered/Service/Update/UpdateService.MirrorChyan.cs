@@ -19,6 +19,9 @@ public sealed partial class UpdateService
             throw new InvalidDataException(SH.ServiceUpdateMirrorChyanPackageUnavailable);
         }
 
+        PackageManager packageManager = new();
+        // UpdatePackageAsync uses the existing package volume and cannot take a target volume.
+        RequireSystemPackageVolume(packageManager);
         MirrorChyanMsixPackage package = await GetMirrorMsixPackageAsync(cdk.Trim(), isAlpha, token).ConfigureAwait(false);
         if ((isAlpha && (package.Version is not { } version || version <= HutaoRuntime.Version || (offeredVersion is not null && version < offeredVersion)))
             || !Uri.TryCreate(package.Url, UriKind.Absolute, out Uri? packageUri)
@@ -31,7 +34,6 @@ public sealed partial class UpdateService
         token.ThrowIfCancellationRequested();
 
         // Give Windows the remote MSIX so it can reuse unchanged package blocks.
-        PackageManager packageManager = new();
         return await packageManager.UpdatePackageAsync(packageUri, [], DeploymentOptions.ForceApplicationShutdown).AsTask(progress).ConfigureAwait(false);
     }
 

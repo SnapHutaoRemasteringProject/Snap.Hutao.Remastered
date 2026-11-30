@@ -17,6 +17,8 @@
 
 解包版检查到更新时，会提供「安装 MSIX 打包版（推荐）」选项。选择官方源或 Mirror 酱仍可继续用 EXE 更新原安装。正式版与 Alpha 打包版可走各自的官方 `.appinstaller` 更新，也可在选择 Mirror 酱并输入 CDK 后，将该频道返回的临时 MSIX 地址交给 Windows 部署。Windows 可以复用未变化的包块。Alpha 在官方源未报告更新时也会查询 Mirror 酱，若新版只在 Mirror 酱可用，下载来源只提供 Mirror 酱。Canary 使用自己的官方更新地址。Mirror 酱使用 `SnapHutaoRemastered` 和 `SnapHutaoRemastered_msix` 两个资源 ID。 [Microsoft MSIX 差分更新说明](https://learn.microsoft.com/en-us/windows/msix/desktop/managing-your-msix-deployment-update)
 
+胡桃发起 MSIX 安装和更新时要求使用 Windows 系统卷，通常是 C 盘。已装在非系统盘的打包版需要先通过 Windows 移动到系统盘，再从应用内更新。双击下载的 `.msix` 或 `.appinstaller` 时，安装卷由 Windows 设置决定。 [MSIX 安装卷说明](https://learn.microsoft.com/en-us/windows/msix/package/package-volumes)
+
 ## CI 和 R2
 
 - Publish 校验并上传已签名的 MSIX、标准 EXE 和可选缓存 EXE。标准 EXE 和独立 MSIX 同步到 R2 桶根，供旧版更新器及直接下载使用。
