@@ -146,10 +146,9 @@ catch
 }
 
 # 激活可能返回已运行的主进程。只等待本次的结果文件，并在目标进程退出时提前结束。
-$target = Get-Process -Id $processId -ErrorAction SilentlyContinue
 $timer = [Diagnostics.Stopwatch]::StartNew()
 $result = Read-RefreshResult
-while ($null -eq $result -and $target -and -not $target.HasExited -and $timer.Elapsed.TotalSeconds -lt 150)
+while ($null -eq $result -and $timer.Elapsed.TotalSeconds -lt 150 -and (Get-Process -Id $processId -ErrorAction SilentlyContinue))
 {
     Start-Sleep -Milliseconds 250
     $result = Read-RefreshResult
