@@ -22,6 +22,9 @@ internal enum PrivatePipeActivationResult
     /// </summary>
     Inaccessible,
 
+    /// <summary>The request was sent but the owner did not confirm the handoff.</summary>
+    Unconfirmed,
+
     /// <summary>The activation was handed to the running instance; this process must exit.</summary>
     Redirected,
 
@@ -50,10 +53,11 @@ internal static class PrivateNamedPipeClient
 
         using SentrySpanScope span = SentrySpanScope.StartOperation("pipe.redirect_activation", "app.activation");
         span.SetData("activation.kind", hutaoArgs.Kind.ToString());
+        bool activationSent = false;
 
         try
         {
-            using NamedPipeClientStream clientStream = new(".", PrivateNamedPipe.PrivateName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
+            using NamedPipeClientStream clientStream = new(".", PrivateNamedPipe.ActivationName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             clientStream.Connect(ConnectTimeoutMilliseconds);
             span.SetData("pipe.connected", true);
 
@@ -63,9 +67,11 @@ internal static class PrivateNamedPipeClient
             using CancellationTokenSource statusTimeout = new(TimeSpan.FromSeconds(2));
             (PipePacketHeader header, ElevationStatusResponse? response) = clientStream
                 .ReadPacketAsync<ElevationStatusResponse>(4096, statusTimeout.Token).AsTask().GetAwaiter().GetResult();
-            if (header.Type is not PipePacketType.Response
+            if (header.Version != PrivateNamedPipe.PrivateVersion
+                || header.Type is not PipePacketType.Response
                 || header.Command is not PipePacketCommand.ResponseElevationStatus
-                || response is null)
+                || response is null
+                || response.ProcessId <= 0)
             {
                 span.SetData("pipe.status", "invalid");
                 return PrivatePipeActivationResult.Unavailable;
@@ -79,16 +85,15 @@ internal static class PrivateNamedPipeClient
             {
                 clientStream.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.SessionTermination, PipePacketCommand.Exit);
                 clientStream.Flush();
-                WaitForProcessExit(response.ProcessId);
-                span.SetData("pipe.previous_instance_terminated", true);
-                return PrivatePipeActivationResult.TookOver;
+                bool exited = WaitForProcessExit(response.ProcessId);
+                span.SetData("pipe.previous_instance_terminated", exited);
+                return exited ? PrivatePipeActivationResult.TookOver : PrivatePipeActivationResult.Unconfirmed;
             }
 
-            clientStream.WritePacketWithJsonContent(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.RedirectActivation, hutaoArgs);
-            clientStream.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.SessionTermination, PipePacketCommand.None);
-            clientStream.Flush();
-            span.SetData("pipe.redirected", true);
-            return PrivatePipeActivationResult.Redirected;
+            activationSent = true;
+            bool accepted = SendActivation(clientStream, hutaoArgs);
+            span.SetData("pipe.redirected", accepted);
+            return accepted ? PrivatePipeActivationResult.Redirected : PrivatePipeActivationResult.Unconfirmed;
         }
         catch (Exception ex)
         {
@@ -96,6 +101,14 @@ internal static class PrivateNamedPipeClient
             // owned by an elevated instance and was created without the medium integrity label
             // (for example by an older version). Neither case may prevent startup.
             span.SetData("pipe.error", ex.GetType().Name);
+
+            // A missing acknowledgement leaves delivery uncertain. Resending may handle the
+            // same activation twice if only the reply was lost.
+            if (activationSent)
+            {
+                SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateInfo("Private pipe did not confirm activation", "Application"));
+                return PrivatePipeActivationResult.Unconfirmed;
+            }
 
             if (ex is UnauthorizedAccessException)
             {
@@ -122,10 +135,7 @@ internal static class PrivateNamedPipeClient
             {
                 using NamedPipeClientStream clientStream = new(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
                 clientStream.Connect(ConnectTimeoutMilliseconds);
-                clientStream.WritePacketWithJsonContent(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.RedirectActivation, args);
-                clientStream.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.SessionTermination, PipePacketCommand.None);
-                clientStream.Flush();
-                return true;
+                return SendActivation(clientStream, args);
             }
             catch (TimeoutException)
             {
@@ -133,7 +143,7 @@ internal static class PrivateNamedPipeClient
                 // another redirect; retry briefly instead of dropping the activation.
                 Thread.Sleep(ActivationRetryDelayMilliseconds);
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            catch (Exception ex) when (ex is IOException or OperationCanceledException or UnauthorizedAccessException)
             {
                 SentrySdk.CaptureException(ex);
                 return false;
@@ -144,20 +154,38 @@ internal static class PrivateNamedPipeClient
         return false;
     }
 
-    private static void WaitForProcessExit(int processId)
+    private static bool SendActivation(NamedPipeClientStream stream, HutaoActivationArguments args)
+    {
+        stream.WritePacketWithJsonContent(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.RedirectActivation, args);
+        stream.Flush();
+
+        using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(2));
+        PipePacketHeader reply = stream.ReadPacketHeaderAsync(timeout.Token).AsTask().GetAwaiter().GetResult();
+        return reply is
+        {
+            Version: PrivateNamedPipe.PrivateVersion,
+            Type: PipePacketType.Response,
+            Command: PipePacketCommand.ActivationAccepted,
+            ContentLength: 0,
+        };
+    }
+
+    private static bool WaitForProcessExit(int processId)
     {
         try
         {
             using Process process = Process.GetProcessById(processId);
-            process.WaitForExit(ExitWaitMilliseconds);
+            return process.WaitForExit(ExitWaitMilliseconds);
         }
         catch (ArgumentException)
         {
             // The process exited between reporting its PID and being opened.
+            return true;
         }
         catch (Exception ex) when (ex is InvalidOperationException or Win32Exception)
         {
             SentrySdk.CaptureException(ex);
+            return false;
         }
     }
 }

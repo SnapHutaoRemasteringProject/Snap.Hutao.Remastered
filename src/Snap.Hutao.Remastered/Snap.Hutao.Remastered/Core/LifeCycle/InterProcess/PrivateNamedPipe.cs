@@ -1,6 +1,8 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
+using Snap.Hutao.Remastered.Core.Security.Principal;
+
 namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 
 public static class PrivateNamedPipe
@@ -12,12 +14,11 @@ public static class PrivateNamedPipe
     public static readonly string PrivateName = PrivateNamePrefix + AppDataPaths.InstanceSuffix;
     public const string FullTrustName = "Snap.Hutao.Remastered.PrivateFullTrustNamedPipe";
 
-    internal static bool IsPrivateName(string name)
+    internal static string ActivationName { get; } = StartupPipeName.ForUser(SecurityIdentifiers.CurrentUser.Value, AppDataPaths.InstanceSuffix);
+
+    internal static bool IsActivationName(string name)
     {
-        return name.Equals(PrivateNamePrefix, StringComparison.Ordinal)
-            || (name.Length == PrivateNamePrefix.Length + 25
-                && name.StartsWith(PrivateNamePrefix + ".", StringComparison.Ordinal)
-                && name.Skip(PrivateNamePrefix.Length + 1).All(char.IsAsciiHexDigit));
+        return StartupPipeName.IsForUser(name, SecurityIdentifiers.CurrentUser.Value);
     }
 
     public static string ToastHostNameFor(int appProcessId)

@@ -197,6 +197,7 @@ internal sealed class SingleInstanceCoordinator : IDisposable
                 return true;
 
             case PrivatePipeActivationResult.Inaccessible:
+            case PrivatePipeActivationResult.Unconfirmed:
                 inaccessible = true;
                 break;
 
@@ -239,6 +240,7 @@ internal sealed class SingleInstanceCoordinator : IDisposable
                     return true;
 
                 case PrivatePipeActivationResult.Inaccessible:
+                case PrivatePipeActivationResult.Unconfirmed:
                     State = SingleInstanceState.ExistingInstanceUnreachable;
                     return true;
 

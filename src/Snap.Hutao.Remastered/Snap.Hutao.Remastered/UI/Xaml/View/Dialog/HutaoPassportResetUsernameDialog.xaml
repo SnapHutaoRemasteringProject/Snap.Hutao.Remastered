@@ -5,6 +5,8 @@
     xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mxi="using:Microsoft.Xaml.Interactivity"
+    xmlns:shuxb="using:Snap.Hutao.Remastered.UI.Xaml.Behavior"
     xmlns:shuxcth="using:Snap.Hutao.Remastered.UI.Xaml.Control.Theme"
     xmlns:shuxm="using:Snap.Hutao.Remastered.UI.Xaml.Markup"
     xmlns:wl="using:WinUI.LiquidGlass"
@@ -22,7 +24,11 @@
             InputScope="EmailSmtpAddress"
             IsSpellCheckEnabled="False"
             PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportUserNameHint}"
-            Text="{x:Bind UserName, Mode=TwoWay}"/>
+            Text="{x:Bind UserName, Mode=TwoWay}">
+            <mxi:Interaction.Behaviors>
+                <shuxb:EmailInlineCompletionBehavior/>
+            </mxi:Interaction.Behaviors>
+        </wl:LiquidGlassTextBox>
         <Grid ColumnSpacing="16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
@@ -47,7 +53,11 @@
                 IsEnabled="{x:Bind VerifyCode, Converter={StaticResource EmptyStringToBoolConverter}, Mode=OneWay}"
                 IsSpellCheckEnabled="False"
                 PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportNewUserNameHint}"
-                Text="{x:Bind NewUserName, Mode=TwoWay}"/>
+                Text="{x:Bind NewUserName, Mode=TwoWay}">
+                <mxi:Interaction.Behaviors>
+                    <shuxb:EmailInlineCompletionBehavior/>
+                </mxi:Interaction.Behaviors>
+            </wl:LiquidGlassTextBox>
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>

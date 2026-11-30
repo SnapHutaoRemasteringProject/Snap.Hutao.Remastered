@@ -24,10 +24,24 @@ internal static class ElevationInstanceHandoff
             return false;
         }
 
+        if (TryReplaceUnelevatedInstance(PrivateNamedPipe.ActivationName, processId, out bool connected))
+        {
+            return true;
+        }
+
+        // Existing app versions only listen on the legacy name. The App SDK owner PID must
+        // still match the pipe's response before we ask that process to exit.
+        return !connected && TryReplaceUnelevatedInstance(PrivateNamedPipe.PrivateName, processId, out _);
+    }
+
+    private static bool TryReplaceUnelevatedInstance(string pipeName, uint processId, out bool connected)
+    {
+        connected = false;
         try
         {
-            using NamedPipeClientStream pipe = new(".", PrivateNamedPipe.PrivateName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
+            using NamedPipeClientStream pipe = new(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             pipe.Connect(2000);
+            connected = true;
             pipe.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.RequestElevationStatus);
             pipe.Flush();
 

@@ -3,6 +3,7 @@
 
 using Microsoft.UI.Xaml;
 using Snap.Hutao.Remastered.Core;
+using Snap.Hutao.Remastered.Core.LifeCycle;
 using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 using Snap.Hutao.Remastered.Core.LifeCycle.Startup;
 using Snap.Hutao.Remastered.Core.Logging;
@@ -36,6 +37,16 @@ public static partial class Bootstrap
         // Sentry reads the WebView2 version while configuring its scope.
         ComWrappersSupport.InitializeComWrappers();
         using IDisposable telemetry = LoggerFactoryExtension.InitializeSentry();
+
+        // Headless tile refresh requested by a scheduled task: no XAML, no single-instance
+        // registration (the running instance keeps owning the key and refreshes on its own),
+        // refresh and exit. Must run before the instance key is claimed.
+        if (TileRefreshActivation.IsRequested(args))
+        {
+            TileRefreshActivation.RunHeadless(args);
+            SentrySdk.Flush();
+            return;
+        }
 
         using SingleInstanceCoordinator instance = SingleInstanceCoordinator.Acquire(args);
 

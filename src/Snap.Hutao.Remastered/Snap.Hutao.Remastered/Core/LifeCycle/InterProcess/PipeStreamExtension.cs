@@ -45,15 +45,26 @@ public static class PipeStreamExtension
         public async ValueTask<(PipePacketHeader Header, TData? Data)> ReadPacketAsync<TData>(int maxContentLength, CancellationToken token)
             where TData : class
         {
+            PipePacketHeader header = await stream.ReadPacketHeaderAsync(token).ConfigureAwait(false);
+            TData? data = header.ContentType is PipePacketContentType.Json
+                ? await stream.ReadJsonContentAsync<TData>(header, maxContentLength, token).ConfigureAwait(false)
+                : null;
+            return (header, data);
+        }
+
+        public async ValueTask<PipePacketHeader> ReadPacketHeaderAsync(CancellationToken token)
+        {
             byte[] headerBytes = new byte[Unsafe.SizeOf<PipePacketHeader>()];
             await stream.ReadExactlyAsync(headerBytes, token).ConfigureAwait(false);
-            PipePacketHeader header = MemoryMarshal.Read<PipePacketHeader>(headerBytes);
-            if (header.ContentType is not PipePacketContentType.Json)
-            {
-                return (header, null);
-            }
+            return MemoryMarshal.Read<PipePacketHeader>(headerBytes);
+        }
 
-            if (header.ContentLength <= 0 || header.ContentLength > maxContentLength)
+        public async ValueTask<TData?> ReadJsonContentAsync<TData>(PipePacketHeader header, int maxContentLength, CancellationToken token)
+            where TData : class
+        {
+            if (header.ContentType is not PipePacketContentType.Json
+                || header.ContentLength <= 0
+                || header.ContentLength > maxContentLength)
             {
                 throw new InvalidDataException("Invalid pipe packet content length");
             }
@@ -65,7 +76,7 @@ public static class PipeStreamExtension
                 throw new InvalidDataException("Invalid pipe packet content hash");
             }
 
-            return (header, JsonSerialize.Deserialize<TData>(content, JsonOptions.Default));
+            return JsonSerialize.Deserialize<TData>(content, JsonOptions.Default);
         }
 
         public unsafe void ReadPacket(out PipePacketHeader header)

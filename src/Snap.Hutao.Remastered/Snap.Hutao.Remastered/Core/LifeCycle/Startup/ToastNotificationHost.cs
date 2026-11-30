@@ -50,7 +50,7 @@ internal static class ToastNotificationHost
             || !int.TryParse(args[index + 1], out int appProcessId)
             || appProcessId <= 0
             || !IsApplicationProcess(appProcessId)
-            || !PrivateNamedPipe.IsPrivateName(args[index + 2]))
+            || !PrivateNamedPipe.IsActivationName(args[index + 2]))
         {
             return true;
         }

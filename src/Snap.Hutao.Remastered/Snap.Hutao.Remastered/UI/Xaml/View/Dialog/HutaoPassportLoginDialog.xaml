@@ -5,6 +5,8 @@
     xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mxi="using:Microsoft.Xaml.Interactivity"
+    xmlns:shuxb="using:Snap.Hutao.Remastered.UI.Xaml.Behavior"
     xmlns:shuxcth="using:Snap.Hutao.Remastered.UI.Xaml.Control.Theme"
     xmlns:shuxm="using:Snap.Hutao.Remastered.UI.Xaml.Markup"
     xmlns:wl="using:WinUI.LiquidGlass"
@@ -20,23 +22,46 @@
             shuxcth:ControlMaterialState.IsManaged="True"
             InputScope="EmailSmtpAddress"
             IsSpellCheckEnabled="False"
-            PlaceholderText="{x:Bind PassportUserNameHint}"
-            Text="{x:Bind UserName, Mode=TwoWay}"/>
-        <shuxcth:MaterialSwap>
-            <shuxcth:MaterialSwap.Native>
-                <PasswordBox
-                    x:Name="GlassNative_1047"
-                    Password="{x:Bind Password, Mode=TwoWay}"
-                    PasswordChar="*"
-                    PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordHint}"/>
-            </shuxcth:MaterialSwap.Native>
-            <shuxcth:MaterialSwap.Glass>
-                <wl:LiquidGlassPasswordBox
-                    shuxcth:ControlMaterialState.IsManaged="True"
-                    Password="{x:Bind Password, Mode=TwoWay}"
+            PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportUserNameHint}"
+            Text="{x:Bind UserName, Mode=TwoWay}">
+            <mxi:Interaction.Behaviors>
+                <shuxb:EmailInlineCompletionBehavior/>
+            </mxi:Interaction.Behaviors>
+        </wl:LiquidGlassTextBox>
+        <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <shuxcth:MaterialSwap Grid.Column="0">
+                <shuxcth:MaterialSwap.Native>
+                    <PasswordBox
+                        x:Name="NativePasswordBox"
+                        Password="{x:Bind Password, Mode=TwoWay}"
+                        PasswordChar="*"
+                        PasswordRevealMode="Hidden"
+                        PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordHint}"/>
+                </shuxcth:MaterialSwap.Native>
+                <shuxcth:MaterialSwap.Glass>
+                    <wl:LiquidGlassPasswordBox
+                        x:Name="GlassPasswordBox"
+                        Loaded="OnGlassPasswordBoxLoaded"
+                        shuxcth:ControlMaterialState.IsManaged="True"
+                        Password="{x:Bind Password, Mode=TwoWay}"
 
-                    PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordHint}"/>
-            </shuxcth:MaterialSwap.Glass>
-        </shuxcth:MaterialSwap>
+                        PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordHint}"/>
+                </shuxcth:MaterialSwap.Glass>
+            </shuxcth:MaterialSwap>
+            <wl:LiquidGlassToggleButton
+                x:Name="PasswordRevealToggle"
+                Grid.Column="1"
+                VerticalAlignment="Stretch"
+                shuxcth:ControlMaterialState.IsManaged="True"
+                Checked="OnPasswordRevealChanged"
+                ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordRevealAction}"
+                Unchecked="OnPasswordRevealChanged">
+                <FontIcon x:Name="PasswordRevealIcon" Glyph="{StaticResource FontIconContentViewPassword}"/>
+            </wl:LiquidGlassToggleButton>
+        </Grid>
     </StackPanel>
 </ContentDialog>
