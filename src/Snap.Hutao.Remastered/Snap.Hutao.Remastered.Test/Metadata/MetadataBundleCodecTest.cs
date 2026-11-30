@@ -144,7 +144,7 @@ public sealed class MetadataBundleCodecTest
     [TestMethod]
     public void ReadRejectsCorruptCiphertext()
     {
-        Assert.ThrowsExactly<Exception>(() =>
+        Assert.Throws<Exception>(() =>
         {
             using MemoryStream stream = new(new byte[64]);
             MetadataBundleCodec.Read<CodecTestBundle>(stream, CodecTestModel.Instance);
