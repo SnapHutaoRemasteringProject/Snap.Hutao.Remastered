@@ -50,7 +50,8 @@ internal sealed unsafe class SeSecurityPrivilegeScope : IDisposable
         state.Privileges.e0 = new() { Luid = privilege, Attributes = TOKEN_PRIVILEGES_ATTRIBUTES.SE_PRIVILEGE_ENABLED };
 
         TOKEN_PRIVILEGES previous = default;
-        if (!PInvoke.AdjustTokenPrivileges(token, false, &state, (uint)sizeof(TOKEN_PRIVILEGES), &previous, null)
+        uint previousLength;
+        if (!PInvoke.AdjustTokenPrivileges(token, false, &state, (uint)sizeof(TOKEN_PRIVILEGES), &previous, &previousLength)
             || Marshal.GetLastPInvokeError() is (int)WIN32_ERROR.ERROR_NOT_ALL_ASSIGNED)
         {
             _ = PInvoke.CloseHandle(token);

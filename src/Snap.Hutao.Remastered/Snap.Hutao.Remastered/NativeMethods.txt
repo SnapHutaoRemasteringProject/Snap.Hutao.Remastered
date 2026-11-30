@@ -3,6 +3,7 @@ CloseHandle
 CoInitializeEx
 CoWaitForMultipleHandles
 CommandLineToArgvW
+CoUninitialize
 GetCurrentProcess
 GetForegroundWindow
 GetProcAddress

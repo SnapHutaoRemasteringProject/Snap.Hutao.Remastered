@@ -172,13 +172,14 @@ internal static class ToastNotificationHostClient
         }
 
         string shortcutPath = GetShortcutPath();
+        bool comInitialized = false;
 
         try
         {
             // Creating the shortcut is a COM operation; a caller that is not the UI thread may
             // not have an apartment yet. Every result is usable: S_OK/S_FALSE initialize it, and
             // RPC_E_CHANGED_MODE means the thread is already initialized as another apartment.
-            _ = PInvoke.CoInitializeEx(COINIT.COINIT_MULTITHREADED);
+            comInitialized = PInvoke.CoInitializeEx(COINIT.COINIT_MULTITHREADED).Value >= 0;
 
             // Explorer does not forward extra arguments to the executable it opens, so the host
             // arguments are baked into a temporary shortcut and Explorer opens that instead.
@@ -203,6 +204,13 @@ internal static class ToastNotificationHostClient
             SentrySdk.CaptureException(ex);
             TryDeleteShortcut(shortcutPath);
             return false;
+        }
+        finally
+        {
+            if (comInitialized)
+            {
+                PInvoke.CoUninitialize();
+            }
         }
     }
 
