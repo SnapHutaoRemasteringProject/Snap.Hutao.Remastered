@@ -35,6 +35,8 @@ internal static class ToastNotificationHost
 {
     public const string CommandLineSwitch = "--toast-host";
 
+    private static string privatePipeName = string.Empty;
+
     /// <summary>Returns true when this process was started as the notification host.</summary>
     public static bool TryRun(string[] args)
     {
@@ -44,14 +46,16 @@ internal static class ToastNotificationHost
             return false;
         }
 
-        if (Environment.IsPrivilegedProcess || index + 1 >= args.Length
+        if (Environment.IsPrivilegedProcess || index + 2 >= args.Length
             || !int.TryParse(args[index + 1], out int appProcessId)
             || appProcessId <= 0
-            || !IsApplicationProcess(appProcessId))
+            || !IsApplicationProcess(appProcessId)
+            || !PrivateNamedPipe.IsPrivateName(args[index + 2]))
         {
             return true;
         }
 
+        privatePipeName = args[index + 2];
         DeleteLaunchShortcut(GetShortcutPath(appProcessId));
         Run(appProcessId);
         return true;
@@ -234,7 +238,7 @@ internal static class ToastNotificationHost
             AppNotificationActivatedUserInput = userInput,
         };
 
-        string pipeName = PrivateNamedPipe.PrivateName;
+        string pipeName = privatePipeName;
         _ = Task.Run(() => PrivateNamedPipeClient.TrySendActivation(pipeName, activation));
     }
 

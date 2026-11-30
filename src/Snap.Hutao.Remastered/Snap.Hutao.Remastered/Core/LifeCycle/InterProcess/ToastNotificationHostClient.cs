@@ -186,7 +186,7 @@ internal static class ToastNotificationHostClient
             TryDeleteShortcut(shortcutPath);
             FileSystem.CreateLink(
                 exePath,
-                $"{ToastNotificationHost.CommandLineSwitch} {Environment.ProcessId}",
+                $"{ToastNotificationHost.CommandLineSwitch} {Environment.ProcessId} \"{PrivateNamedPipe.PrivateName}\"",
                 Path.Combine(AppContext.BaseDirectory, "Assets", "Logo.ico"),
                 shortcutPath);
 

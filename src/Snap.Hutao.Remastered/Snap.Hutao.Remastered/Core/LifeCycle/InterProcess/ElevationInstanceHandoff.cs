@@ -58,7 +58,7 @@ internal static class ElevationInstanceHandoff
             // The old process exited between reporting its PID and opening it.
             return true;
         }
-        catch (Exception ex) when (ex is IOException or TimeoutException or OperationCanceledException or UnauthorizedAccessException or InvalidOperationException or Win32Exception)
+        catch (Exception ex) when (ex is IOException or TimeoutException or OperationCanceledException or InvalidDataException or JsonException or UnauthorizedAccessException or InvalidOperationException or Win32Exception)
         {
             SentrySdk.CaptureException(ex);
             return false;
