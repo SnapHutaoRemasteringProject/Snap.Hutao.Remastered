@@ -255,6 +255,11 @@ public sealed partial class AppActivation : IAppActivation, IAppActivationAction
     private async ValueTask UnsynchronizedHandleInitializationAsync()
     {
         XamlApplicationLifetime.ShutdownToken.ThrowIfCancellationRequested();
+
+        // Start the private pipe before the guide check: it is the cross-integrity activation
+        // channel used by Bootstrap, and it must exist as soon as the instance does.
+        serviceProvider.GetRequiredService<PrivateNamedPipeServer>().Start();
+
         // Sentry IpAddress Traits, should always be configured
         using (IServiceScope scope = serviceProvider.CreateScope())
         {
@@ -267,9 +272,6 @@ public sealed partial class AppActivation : IAppActivation, IAppActivationAction
         {
             return;
         }
-
-        // Start named pipe server
-        serviceProvider.GetRequiredService<PrivateNamedPipeServer>().Start();
 
         // Notify icon
         App app = serviceProvider.GetRequiredService<App>();

@@ -25,15 +25,19 @@ public sealed partial class PrivateNamedPipeMessageDispatcher
 
     public void ExitApplication()
     {
-        // Note: This method can be called from any thread,
-        // so we have to switch to the main thread to call
-        // the Exit method of the App instance.
+        if (XamlApplicationLifetime.Exiting)
+        {
+            return;
+        }
+
+        // The UI thread waits for pipe shutdown when it disposes the container.
+        // Queue App.Exit so the listener never waits on the UI dispatcher.
         try
         {
             // Cannot access a disposed object. Object name: 'IServiceProvider'.
             ITaskContext taskContext = serviceProvider.GetRequiredService<ITaskContext>();
             App app = serviceProvider.GetRequiredService<App>();
-            taskContext.InvokeOnMainThread(app.Exit);
+            taskContext.InvokeOnMainThreadAsync(app.Exit).SafeForget();
         }
         catch
         {

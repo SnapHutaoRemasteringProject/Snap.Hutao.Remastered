@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Security.Principal;
 
 namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 
@@ -23,14 +24,35 @@ internal static class ElevationInstanceHandoff
             return false;
         }
 
+        if (TryReplaceUnelevatedInstance(PrivateNamedPipe.ActivationName, processId, out bool connected))
+        {
+            return true;
+        }
+
+        // Existing app versions only listen on the legacy name. The App SDK owner PID must
+        // still match the pipe's response before we ask that process to exit.
+        return !connected && TryReplaceUnelevatedInstance(PrivateNamedPipe.PrivateName, processId, out _);
+    }
+
+    private static bool TryReplaceUnelevatedInstance(string pipeName, uint processId, out bool connected)
+    {
+        connected = false;
         try
         {
-            using NamedPipeClientStream pipe = new(".", PrivateNamedPipe.PrivateName, PipeDirection.InOut, PipeOptions.WriteThrough);
+            using NamedPipeClientStream pipe = new(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough, TokenImpersonationLevel.Identification);
             pipe.Connect(2000);
+            connected = true;
+            if (pipeName == PrivateNamedPipe.ActivationName)
+            {
+                PrivateNamedPipe.VerifyCurrentUserServer(pipe);
+            }
+
             pipe.WritePacket(PrivateNamedPipe.PrivateVersion, PipePacketType.Request, PipePacketCommand.RequestElevationStatus);
             pipe.Flush();
 
-            pipe.ReadPacket(out PipePacketHeader header, out ElevationStatusResponse? response);
+            using CancellationTokenSource statusTimeout = new(TimeSpan.FromSeconds(2));
+            (PipePacketHeader header, ElevationStatusResponse? response) = pipe
+                .ReadPacketAsync<ElevationStatusResponse>(4096, statusTimeout.Token).AsTask().GetAwaiter().GetResult();
             if (header.Type is not PipePacketType.Response
                 || header.Command is not PipePacketCommand.ResponseElevationStatus
                 || response is null
@@ -55,7 +77,7 @@ internal static class ElevationInstanceHandoff
             // The old process exited between reporting its PID and opening it.
             return true;
         }
-        catch (Exception ex) when (ex is IOException or TimeoutException or UnauthorizedAccessException or InvalidOperationException or Win32Exception)
+        catch (Exception ex) when (ex is IOException or TimeoutException or OperationCanceledException or InvalidDataException or JsonException or UnauthorizedAccessException or InvalidOperationException or Win32Exception)
         {
             SentrySdk.CaptureException(ex);
             return false;

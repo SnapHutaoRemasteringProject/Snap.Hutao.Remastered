@@ -22,6 +22,34 @@ public sealed partial class HutaoActivationArguments
 
     public IReadOnlyDictionary<string, string>? AppNotificationActivatedUserInput { get; set; }
 
+    /// <summary>
+    /// Builds activation arguments from the process command line. The early startup pipe
+    /// fallback uses this because the Windows App SDK activation surface may be unreachable
+    /// (an elevated instance owns its state), while the command line always is.
+    /// </summary>
+    public static HutaoActivationArguments FromCommandLine(string[] args, bool isRedirected = false)
+    {
+        HutaoActivationArguments result = new()
+        {
+            IsRedirectTo = isRedirected,
+            Kind = HutaoActivationKind.Launch,
+            LaunchActivatedArguments = args.Length is 0 ? string.Empty : args[0],
+        };
+
+        foreach (string argument in args)
+        {
+            if (TryGetProtocolUri(argument, out Uri? uri))
+            {
+                result.Kind = HutaoActivationKind.Protocol;
+                result.ProtocolActivatedUri = uri;
+                result.LaunchActivatedArguments = null;
+                break;
+            }
+        }
+
+        return result;
+    }
+
     public static HutaoActivationArguments FromAppActivationArguments(AppActivationArguments args, bool isRedirected = false)
     {
         HutaoActivationArguments result = new()
@@ -83,6 +111,32 @@ public sealed partial class HutaoActivationArguments
         }
 
         return result;
+    }
+
+    private static bool TryGetProtocolUri(string argument, [NotNullWhen(true)] out Uri? uri)
+    {
+        uri = null;
+
+        ReadOnlySpan<char> value = argument.AsSpan();
+
+        // Windows App SDK transports protocol activations as "----AppProtocol:<uri>".
+        if (value.StartsWith("----", StringComparison.Ordinal))
+        {
+            int separator = value.IndexOf(':');
+            if (separator <= 0)
+            {
+                return false;
+            }
+
+            value = value[(separator + 1)..];
+        }
+
+        if (!value.StartsWith("hutao://", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return Uri.TryCreate(value.ToString(), UriKind.Absolute, out uri);
     }
 
     private static unsafe string GetFirstUnpackagedArgument(string commandLine)

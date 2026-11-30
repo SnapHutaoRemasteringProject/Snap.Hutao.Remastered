@@ -135,6 +135,14 @@
   <data name="AppNameAndVersion" xml:space="preserve">
     <value>胡桃 {0}</value>
   </data>
+  <data name="StartupExistingInstanceUnreachableTitle" xml:space="preserve">
+    <value>Snap Hutao Remastered</value>
+  </data>
+  <data name="StartupExistingInstanceUnreachableMessage" xml:space="preserve">
+    <value>已有一个 Snap Hutao Remastered 实例正在运行，但无法将本次启动转交给它（可能以管理员身份运行）。
+请从任务栏恢复正在运行的实例。
+Another Snap Hutao Remastered instance is already running but this launch could not be handed to it (it may be running elevated). Restore it from the taskbar.</value>
+  </data>
   <data name="ContentDialogCancelCloseButtonText" xml:space="preserve">
     <value>取消</value>
   </data>

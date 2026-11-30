@@ -325,6 +325,11 @@
                     IsClickEnabled="True"/>
 
                 <cwc:SettingsCard
+                    Command="{x:Bind DataContext.SendToastNotificationCommand, Mode=OneWay}"
+                    Header="Send Toast"
+                    IsClickEnabled="True"/>
+
+                <cwc:SettingsCard
                     Command="{x:Bind DataContext.CheckPathBelongsToSSDCommand, Mode=OneWay}"
                     Header="Check path belongs to a SSD"
                     IsClickEnabled="True"/>

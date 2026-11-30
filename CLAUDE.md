@@ -587,7 +587,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   | Area | Where | Span |
   |---|---|---|
   | Page load | `ViewModel.RunLoadAsync`, `UserViewModel.LoadAsync`, the five `ViewModelSlim` `LoadAsync` overrides | `<ViewModel>.Load` / `ui.load` |
-  | Startup redirect | `Bootstrap.Main`, `PrivateNamedPipeClient` | `app.startup.redirect`, `pipe.*` |
+  | Startup redirect | `SingleInstanceCoordinator`, `PrivateNamedPipeClient` | `app.startup.redirect`, `pipe.*` |
   | HTTP | `SentryTracingHttpMessageHandler` (outermost client handler) | `http.client` |
   | SQL | `SentryDbCommandInterceptor` (attached in `AddDatabase`) | `db.sql` |
   | Repository / save | `RepositoryExtension.Execute`, `DbSetExtension` | `db.repository`, `db.save` |
