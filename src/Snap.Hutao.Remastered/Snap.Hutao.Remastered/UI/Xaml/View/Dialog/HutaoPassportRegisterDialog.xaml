@@ -5,6 +5,8 @@
     xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mxi="using:Microsoft.Xaml.Interactivity"
+    xmlns:shuxb="using:Snap.Hutao.Remastered.UI.Xaml.Behavior"
     xmlns:shuxcth="using:Snap.Hutao.Remastered.UI.Xaml.Control.Theme"
     xmlns:shuxm="using:Snap.Hutao.Remastered.UI.Xaml.Markup"
     xmlns:wl="using:WinUI.LiquidGlass"
@@ -12,6 +14,7 @@
     CloseButtonText="{shuxm:ResourceString Name=ContentDialogCancelCloseButtonText}"
     DefaultButton="Primary"
     IsPrimaryButtonEnabled="{x:Bind IsAgreed.Value, Mode=OneWay, FallbackValue=False}"
+    PrimaryButtonClick="OnPrimaryButtonClick"
     PrimaryButtonText="{shuxm:ResourceString Name=ContentDialogConfirmPrimaryButtonText}"
     Style="{StaticResource DefaultContentDialogStyle}"
     mc:Ignorable="d">
@@ -22,7 +25,11 @@
             InputScope="EmailSmtpAddress"
             IsSpellCheckEnabled="False"
             PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportUserNameHint}"
-            Text="{x:Bind UserName, Mode=TwoWay}"/>
+            Text="{x:Bind UserName, Mode=TwoWay}">
+            <mxi:Interaction.Behaviors>
+                <shuxb:EmailInlineCompletionBehavior/>
+            </mxi:Interaction.Behaviors>
+        </wl:LiquidGlassTextBox>
         <Grid ColumnSpacing="16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
@@ -40,30 +47,84 @@
                 Command="{x:Bind VerifyCommand}"
                 Content="{shuxm:ResourceString Name=ViewPageHutaoPassportVerifyCodeAction}"/>
         </Grid>
-        <StackPanel Spacing="4" Visibility="{x:Bind VerifyCode, Converter={StaticResource EmptyStringToVisibilityConverter}, Mode=OneWay}">
-            <shuxcth:MaterialSwap>
-                <shuxcth:MaterialSwap.Native>
-                    <PasswordBox
-                        x:Name="GlassNative_2011"
-                        IsEnabled="{x:Bind VerifyCode, Converter={StaticResource EmptyStringToBoolConverter}, Mode=OneWay}"
-                        Password="{x:Bind Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        PasswordChar="*"
-                        PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordHint}"/>
-                </shuxcth:MaterialSwap.Native>
-                <shuxcth:MaterialSwap.Glass>
-                    <wl:LiquidGlassPasswordBox
-                        shuxcth:ControlMaterialState.IsManaged="True"
-                        IsEnabled="{x:Bind VerifyCode, Converter={StaticResource EmptyStringToBoolConverter}, Mode=OneWay}"
-                        Password="{x:Bind Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+        <StackPanel Spacing="8" Visibility="{x:Bind VerifyCode, Converter={StaticResource EmptyStringToVisibilityConverter}, Mode=OneWay}">
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <shuxcth:MaterialSwap Grid.Column="0">
+                    <shuxcth:MaterialSwap.Native>
+                        <PasswordBox
+                            x:Name="NativePasswordBox"
+                            IsEnabled="{x:Bind VerifyCode, Converter={StaticResource EmptyStringToBoolConverter}, Mode=OneWay}"
+                            Password="{x:Bind Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            PasswordChar="*"
+                            PasswordRevealMode="Hidden"
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordHint}"/>
+                    </shuxcth:MaterialSwap.Native>
+                    <shuxcth:MaterialSwap.Glass>
+                        <wl:LiquidGlassPasswordBox
+                            x:Name="GlassPasswordBox"
+                            Loaded="OnGlassPasswordBoxLoaded"
+                            shuxcth:ControlMaterialState.IsManaged="True"
+                            IsEnabled="{x:Bind VerifyCode, Converter={StaticResource EmptyStringToBoolConverter}, Mode=OneWay}"
+                            Password="{x:Bind Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
 
-                        PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordHint}"/>
-                </shuxcth:MaterialSwap.Glass>
-            </shuxcth:MaterialSwap>
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordHint}"/>
+                    </shuxcth:MaterialSwap.Glass>
+                </shuxcth:MaterialSwap>
+                <wl:LiquidGlassToggleButton
+                    x:Name="PasswordRevealToggle"
+                    Grid.Column="1"
+                    VerticalAlignment="Stretch"
+                    shuxcth:ControlMaterialState.IsManaged="True"
+                    Checked="OnPasswordRevealChanged"
+                    ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordRevealAction}"
+                    Unchecked="OnPasswordRevealChanged">
+                    <FontIcon x:Name="PasswordRevealIcon" Glyph="{StaticResource FontIconContentViewPassword}"/>
+                </wl:LiquidGlassToggleButton>
+                <wl:LiquidGlassButton
+                    Grid.Column="2"
+                    VerticalAlignment="Stretch"
+                    shuxcth:ControlMaterialState.IsManaged="True"
+                    Click="OnGeneratePasswordClick"
+                    ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordGenerateAction}">
+                    <FontIcon Glyph="&#xE72C;"/>
+                </wl:LiquidGlassButton>
+            </Grid>
+            <Grid
+                x:Name="PasswordStrengthPanel"
+                ColumnSpacing="8"
+                Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ProgressBar
+                    x:Name="PasswordStrengthBar"
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Maximum="4"
+                    Value="0"/>
+                <TextBlock
+                    x:Name="PasswordStrengthText"
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource CaptionTextBlockStyle}"/>
+            </Grid>
             <TextBlock
                 Opacity="0.7"
                 Style="{StaticResource CaptionTextBlockStyle}"
                 Text="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordRequirementHint}"/>
         </StackPanel>
+        <TextBlock
+            x:Name="PasswordErrorText"
+            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+            Style="{StaticResource CaptionTextBlockStyle}"
+            Text="{shuxm:ResourceString Name=ViewPageHutaoPassportPasswordStrengthNotEnoughHint}"
+            Visibility="Collapsed"/>
         <wl:LiquidGlassCheckBox shuxcth:ControlMaterialState.IsManaged="True" IsChecked="{x:Bind IsAgreed, Mode=TwoWay}">
             <TextBlock Text="{shuxm:ResourceString Name=ViewPageHutaoPassportRegisterAgreement}"/>
         </wl:LiquidGlassCheckBox>

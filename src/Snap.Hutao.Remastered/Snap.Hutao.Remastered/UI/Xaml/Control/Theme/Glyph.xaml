@@ -8,6 +8,7 @@
     <x:String x:Key="FontIconContentUpArrowShiftKey">&#xE752;</x:String>
     <x:String x:Key="FontIconContentChevronRight">&#xE76C;</x:String>
     <x:String x:Key="FontIconContentError">&#xE783;</x:String>
+    <x:String x:Key="FontIconContentViewPassword">&#xE7B3;</x:String>
     <x:String x:Key="FontIconContentWarning">&#xE7BA;</x:String>
     <x:String x:Key="FontIconContentOtherUser">&#xE7EE;</x:String>
     <x:String x:Key="FontIconContentGame">&#xE7FC;</x:String>
@@ -21,6 +22,7 @@
     <x:String x:Key="FontIconContentWebsite">&#xEB41;</x:String>
     <x:String x:Key="FontIconContentCloudDownload">&#xEBD3;</x:String>
     <x:String x:Key="FontIconContentQRCode">&#xED14;</x:String>
+    <x:String x:Key="FontIconContentHidePassword">&#xED1A;</x:String>
     <x:String x:Key="FontIconContentHomeGroup">&#xEC26;</x:String>
     <x:String x:Key="FontIconContentSpeedHigh">&#xEC4A;</x:String>
     <x:String x:Key="FontIconContentDeveloperTools">&#xEC7A;</x:String>
