@@ -6,6 +6,8 @@ GetWindowThreadProcessId
 LoadLibraryExW
 LocalFree
 OpenProcess
+RegisterApplicationRestart
 TerminateProcess
+UnregisterApplicationRestart
 WindowsCreateString
 WindowsDeleteString
