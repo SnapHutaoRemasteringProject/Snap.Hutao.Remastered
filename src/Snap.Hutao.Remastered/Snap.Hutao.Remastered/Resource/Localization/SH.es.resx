@@ -6527,6 +6527,12 @@ El inicio normal no está limitado por la compatibilidad de versión de Island; 
   <data name="ServiceUpdateAppInstallerUnavailable" xml:space="preserve">
     <value>没有找到当前程序受支持的更新源。请使用发布页面提供的 .appinstaller 文件重新安装。</value>
   </data>
+  <data name="ServiceUpdateSystemPackageVolumeUnavailable" xml:space="preserve">
+    <value>找不到可用的 Windows 系统应用卷，无法安装 MSIX 打包版。</value>
+  </data>
+  <data name="ServiceUpdateMovePackageToSystemVolume" xml:space="preserve">
+    <value>胡桃 MSIX 打包版安装在非系统盘。请先在 Windows 的「已安装的应用」中将胡桃移动到系统盘，再进行更新。</value>
+  </data>
   <data name="ViewWindowAlphaUpdateTitle" xml:space="preserve">
     <value>Alpha 更新成功</value>
   </data>
