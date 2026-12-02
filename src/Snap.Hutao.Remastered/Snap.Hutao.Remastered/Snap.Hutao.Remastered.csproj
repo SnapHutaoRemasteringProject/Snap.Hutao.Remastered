@@ -24,6 +24,7 @@
     <GenerateTestArtifacts>False</GenerateTestArtifacts>
     <AppxBundle>Never</AppxBundle>
     <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+	<UpdateBlocksActivation>False</UpdateBlocksActivation>
     <StartupObject>Snap.Hutao.Remastered.Bootstrap</StartupObject>
     <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN;DISABLE_XAML_GENERATED_BREAK_ON_UNHANDLED_EXCEPTION;DISABLE_XAML_GENERATED_BINDING_DEBUG_OUTPUT;$(AlphaConstants);$(CanaryConstants)</DefineConstants>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
@@ -404,5 +405,5 @@
   <Import Project="Build\AotPublish.targets" />
   <Import Project="Build\DatabaseSchema.targets" />
   <!-- GC imporvement -->
-  <Sdk Name="PublishWithSatoriGC" Version="11.0.2-satori.45942668844.1" />
+  <Sdk Name="PublishWithSatoriGC" Version="11.0.2-satori.46795369130.1" />
 </Project>

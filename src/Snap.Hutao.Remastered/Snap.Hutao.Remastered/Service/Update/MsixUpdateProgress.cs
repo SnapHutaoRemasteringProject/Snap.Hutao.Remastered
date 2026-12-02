@@ -16,7 +16,11 @@ namespace Snap.Hutao.Remastered.Service.Update;
 [Service(ServiceLifetime.Singleton)]
 public sealed class MsixUpdateProgress(ITaskContext taskContext)
 {
+    private static readonly TimeSpan ProgressIdleTimeout = TimeSpan.FromSeconds(30);
+
     private GrowlHandle? card;
+    private DispatcherQueueTimer? progressIdleTimer;
+    private (double Percentage, bool IsQueued)? lastProgress;
     private PackageCatalog? catalog;
     private Guid? windowsUpdate;
     private bool manualUpdate;
@@ -24,7 +28,7 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
 
     // The main dispatcher owns the Growl card and update state. The catalog
     // callback only reads the manual-update flag to suppress duplicate events.
-    public bool IsUpdating => manualUpdate || windowsUpdate.HasValue || restartPending;
+    public bool IsUpdating => manualUpdate || (windowsUpdate.HasValue && progressIdleTimer is not null) || restartPending;
 
     public void StartObserving()
     {
@@ -56,8 +60,8 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
             catalog = null;
         }
 
+        CloseCard();
         GrowlGlobal.ClearAll();
-        card = null;
         windowsUpdate = null;
     }
 
@@ -78,7 +82,17 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
             DeploymentProgressBuffer progress = new();
             // Sample the latest report at 10 Hz so deployment callbacks do not
             // queue a separate Growl update for every reported value.
-            progressTimer.Tick += (_, _) => progress.UpdateCard(progressCard);
+            progressTimer.Tick += (_, _) =>
+            {
+                if (progressIdleTimer is null || XamlApplicationLifetime.Exiting)
+                {
+                    progressTimer.Stop();
+                }
+                else if (progress.TakeLatest() is { } value)
+                {
+                    UpdateCardProgress(progressCard, value.percentage, isQueued: value.state == DeploymentProgressState.Queued);
+                }
+            };
             progressTimer.Start();
 
             // Obtaining the WinRT operation can call Windows synchronously.
@@ -203,23 +217,63 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
         UpdateCardProgress(card, progress, isQueued: false);
     }
 
-    private static void UpdateCardProgress(GrowlHandle? progressCard, double progress, bool isQueued)
+    private void UpdateCardProgress(GrowlHandle? progressCard, double progress, bool isQueued)
     {
+        if (progressIdleTimer is not { } idleTimer || progressCard is null || !ReferenceEquals(progressCard, card))
+        {
+            return;
+        }
+
         // Windows reports deployment progress independently of the outcome.
         // At 100%, switch to indeterminate while awaiting the operation result
         // or the catalog's completion event. Keep the last reported whole
         // percent below 100 when rounding a catalog estimate.
-        bool awaitingResult = progress >= 100;
-        progressCard?.Update(
+        double percentage = Math.Floor(progress);
+        bool awaitingResult = percentage >= 100;
+        var sample = (percentage, isQueued && !awaitingResult);
+        if (lastProgress == sample)
+        {
+            // Repeated 100% reports must not extend the visible wait.
+            return;
+        }
+
+        lastProgress = sample;
+        idleTimer.Stop();
+        idleTimer.Start();
+        progressCard.Update(
             subTitle: awaitingResult ? SH.ServiceUpdateMsixAwaitingDeploymentResult : string.Empty,
-            progress: Math.Floor(progress),
+            progress: percentage,
             isProgressIndeterminate: isQueued || awaitingResult);
     }
 
     private GrowlHandle? ShowProgress(string title)
     {
         ShowNotice(title, GrowlCardSeverity.Info, showProgress: true);
+        DispatcherQueueTimer idleTimer = taskContext.DispatcherQueue.CreateTimer();
+        progressIdleTimer = idleTimer;
+        idleTimer.Interval = ProgressIdleTimeout;
+        idleTimer.IsRepeating = false;
+        idleTimer.Tick += OnProgressIdle;
+        idleTimer.Start();
         return card;
+    }
+
+    private void OnProgressIdle(DispatcherQueueTimer sender, object args)
+    {
+        if (!ReferenceEquals(sender, progressIdleTimer))
+        {
+            return;
+        }
+
+        // Retire only the notification. A manual deployment still owns the
+        // update until it returns, and a catalog completion may arrive later.
+        // The same catalog activity does not reopen an expired progress card.
+        bool awaitingResult = lastProgress is { Percentage: >= 100 };
+        CloseCard();
+        if (awaitingResult && RuntimeEnvironment.IsPackaged && !XamlApplicationLifetime.Exiting)
+        {
+            ShowNotice(SH.ServiceUpdateMsixCheckAfterRestart, GrowlCardSeverity.Info, autoClose: GrowlCardAutoClose.Info);
+        }
     }
 
     private void ShowRestartNotice()
@@ -227,7 +281,7 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
         ShowNotice(RuntimeEnvironment.IsPackaged ? SH.ServiceUpdateMsixRestart : SH.ServiceUpdateMsixOpenPackaged, GrowlCardSeverity.Success);
     }
 
-    private void ShowNotice(string title, GrowlCardSeverity severity, bool showProgress = false)
+    private void ShowNotice(string title, GrowlCardSeverity severity, bool showProgress = false, GrowlCardAutoClose autoClose = GrowlCardAutoClose.Default)
     {
         CloseCard();
         card = Growl.Show(new GrowlOptions
@@ -239,7 +293,7 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
             Monitor = GrowlMonitor.Cursor,
             ShowAnimation = GrowlShowAnimation.Push,
             CloseAnimation = GrowlCloseAnimation.Slide,
-            AutoClose = showProgress ? GrowlCardAutoClose.None : GrowlCardAutoClose.Default,
+            AutoClose = showProgress ? GrowlCardAutoClose.None : autoClose,
             ShowCloseButton = !showProgress,
             ShowProgress = showProgress,
             IsProgressIndeterminate = showProgress,
@@ -248,6 +302,14 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
 
     private void CloseCard()
     {
+        if (progressIdleTimer is { } idleTimer)
+        {
+            progressIdleTimer = null;
+            idleTimer.Stop();
+            idleTimer.Tick -= OnProgressIdle;
+        }
+
+        lastProgress = null;
         card?.Close();
         card = null;
     }
@@ -265,18 +327,13 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
             }
         }
 
-        public void UpdateCard(GrowlHandle? card)
+        public DeploymentProgress? TakeLatest()
         {
-            DeploymentProgress? latest;
             lock (gate)
             {
-                latest = pending;
+                DeploymentProgress? latest = pending;
                 pending = null;
-            }
-
-            if (latest is { } value && !XamlApplicationLifetime.Exiting)
-            {
-                UpdateCardProgress(card, value.percentage, isQueued: value.state == DeploymentProgressState.Queued);
+                return latest;
             }
         }
     }
