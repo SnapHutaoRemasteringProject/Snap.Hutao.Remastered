@@ -35,7 +35,7 @@ inheritance forces a different layout:
 
 The bundle was rewritten under the new layout, so an older bundle is **not** readable and an older
 client cannot read a new bundle. There is still no `schema_version`/manifest on the producer side
-(`docs/proto-metadata.md` §10.1); until it exists, producer and consumer ship in lockstep.
+([metadata design, §10.1](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/62fd33d7128a591ffdc45f403b630a6badc4184d/docs/proto-metadata.md)); until it exists, producer and consumer ship in lockstep.
 
 Category coverage is asserted by `ProtoCategoryTable` (30 consumed categories; furniture and
 `ReliquaryAffixWeight` are intentionally ignored and are no longer written into the bundle).

@@ -382,7 +382,7 @@ public sealed partial class ProtoMetadataProvider : MetadataProviderBase, IProto
                 : default,
 
             // The producer does not write schema_version into the bundle yet; the value stays 0 until
-            // the producer-side versioning contract lands (docs/proto-metadata.md 搂10.1).
+            // the producer-side versioning contract lands (see https://snaphutaorp.org/en/development/maintainers/proto-metadata).
             SchemaVersion = 0,
             Language = bundle.Languages[0].Language,
             Hash = hash,

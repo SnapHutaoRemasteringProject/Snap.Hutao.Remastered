@@ -35,29 +35,25 @@ if (!(Test-Path -LiteralPath (Join-Path $tool 'PluginPack.exe'))) { throw 'Plugi
 if ($IncludePrototypeHost) {
     Invoke-Dotnet publish (Join-Path $root 'tests\PrototypeHost\PrototypeHost.csproj') -c Release -p:Platform=x64 -p:PublishProfile=JitRelease -o (Join-Path $out 'PrototypeHost')
 }
-$docs = Join-Path (Split-Path -Parent (Split-Path -Parent $root)) 'docs'
-$docOut = Join-Path $out 'docs'
-New-Item -ItemType Directory -Path $docOut | Out-Null
-Copy-Item -Path (Join-Path $docs 'PluginSDK2-*.md') -Destination $docOut
 Copy-Item -LiteralPath (Join-Path $root 'templates') -Destination $out -Recurse
 $csproj = Join-Path $out 'templates\CSharpPlugin\MyPlugin.csproj'
 (Get-Content -LiteralPath $csproj -Raw).Replace('>2.0.0-preview.1</HutaoSdkVersion>', ">$Version</HutaoSdkVersion>") | Set-Content -LiteralPath $csproj -Encoding utf8
 @"
 # Snap Hutao Plugin SDK $Version
 
-- Architecture and development model: docs/PluginSDK2-Architecture.md
-- C# First business service authoring: docs/PluginSDK2-Authoring.md
-- Developer guide: docs/PluginSDK2-GettingStarted.md
-- V1 to V2 migration: docs/PluginSDK2-Migration.md
-- XAML development: docs/PluginSDK2-Xaml.md
-- API reference: docs/PluginSDK2-API.md
-- Package format: docs/PluginSDK2-Packages.md
-- Validation and migration: docs/PluginSDK2-Testing.md
-- Engineering notes: docs/PluginSDK2-EngineeringNotes.md
+- [Architecture and development model](https://snaphutaorp.org/en/development/PluginSDK2-Architecture)
+- [C# First business service authoring](https://snaphutaorp.org/en/development/PluginSDK2-Authoring)
+- [Developer guide](https://snaphutaorp.org/en/development/PluginSDK2-GettingStarted)
+- [V1 to V2 migration](https://snaphutaorp.org/en/development/PluginSDK2-Migration)
+- [XAML development](https://snaphutaorp.org/en/development/PluginSDK2-Xaml)
+- [API reference](https://snaphutaorp.org/en/development/PluginSDK2-API)
+- [Package format](https://snaphutaorp.org/en/development/PluginSDK2-Packages)
+- [Validation and migration](https://snaphutaorp.org/en/development/PluginSDK2-Testing)
+- [Engineering notes](https://snaphutaorp.org/en/development/PluginSDK2-EngineeringNotes)
 
 C# plugins reference the SDK and its WinRT projection at build time through the local NuGet feed in nuget/. Native AOT Publish produces the native plugin DLL; end users do not install the NuGet packages. C++ plugins consume the WinMD and headers in native/. PluginPack creates the .hutao package; PrototypeHost is an optional test host, not a hot-reload runtime.
 The SDK nupkg contains Visual Studio project templates under tools/VisualStudio/. Copy those ZIPs to the Visual Studio user project templates directory, or copy a source template into your own working directory.
-No production host or NuGet publication is implied by creating this directory.
+This command creates a local SDK distribution.
 "@ | Set-Content -LiteralPath (Join-Path $out 'README.md') -Encoding utf8
 Get-ChildItem -LiteralPath $out -Recurse -File | Where-Object { $_.Extension -in '.nupkg', '.zip', '.exe', '.winmd' } |
     Get-FileHash -Algorithm SHA256 | Format-Table -AutoSize

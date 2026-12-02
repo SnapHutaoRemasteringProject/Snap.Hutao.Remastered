@@ -65,12 +65,9 @@ You can download the latest version installer from GitHub Releases page to insta
 
 ## 插件开发 / Plugin Development
 
-SDK 2.0 已合入开发分支。插件开发者可从 [SDK 文档入口](src/Snap.Hutao.Plugin.SDK/README.md) 开始，了解 [架构](docs/PluginSDK2-Architecture.md)、[开发流程](docs/PluginSDK2-GettingStarted.md)、[能力清单与动手教程](docs/PluginSDK2-Cookbook.md)、[v1 → v2 迁移](docs/PluginSDK2-Migration.md)、[XAML 开发指南](docs/PluginSDK2-Xaml.md)、[API](docs/PluginSDK2-API.md) 和 [开发技术记录](docs/PluginSDK2-EngineeringNotes.md)。
+插件开发文档统一发布于官方文档站：[开发者指南](https://snaphutaorp.org/zh/development/PluginSDK2-GettingStarted)、[API 参考](https://snaphutaorp.org/zh/development/PluginSDK2-API)、[迁移指南](https://snaphutaorp.org/zh/development/PluginSDK2-Migration)。
 
-SDK 2.0 is undergoing Windows validation. Start with the [SDK documentation](https://snaphutaorp.org/development/PluginSDK2-API) for the architecture, C# and C++ development workflow, API reference and engineering notes. This does not announce a public SDK release.
-
-**All Multi-language versions are also served in the [official documentation site](https://snaphutaorp.org/development/PluginSDK2-API)**
----
+The official documentation provides the [developer guide](https://snaphutaorp.org/en/development/PluginSDK2-GettingStarted), [API reference](https://snaphutaorp.org/en/development/PluginSDK2-API), and [migration guide](https://snaphutaorp.org/en/development/PluginSDK2-Migration).
 
 ## 🌍 本地化翻译 / Localization
 

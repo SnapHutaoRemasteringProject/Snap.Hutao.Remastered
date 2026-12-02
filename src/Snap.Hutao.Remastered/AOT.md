@@ -57,6 +57,6 @@ ProductVersion 是 EF 生成器的完整版本，MigrationId 才标识应用过�
 查询方面仍使用官方 compiled model/UnsafeAccessors/预编译查询拦截器；它们解决模型和查询运行，不会令 Database.Migrate 自动获得 AOT 支持。
 
 当前验证覆盖登记的 48 条迁移，以及已发布过的旧 NOT NULL 列变体。它不等于覆盖 Git 历史中所有被删除、改写的迁移分支；其他未知 ID 仍拒绝修改，并给出具体不匹配记录。
-实现与详细验证见 [数据库说明](../../docs/database-aot.md)，应用交付见 [AOT 报告](../../docs/aot-development-report.md)。
+实现与详细验证见 [数据库说明](https://snaphutaorp.org/zh/development/maintainers/database-aot)，应用交付见 [AOT 报告](https://snaphutaorp.org/zh/development/maintainers/aot-readiness)。
 
 Fixtures、样本生成器及文件格式基准检查已按用户要求移除。Model 保留真实实体 CRUD 和基本 JSON 往返；不再声称覆盖原先五份深层旧格式样本。

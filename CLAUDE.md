@@ -76,12 +76,12 @@ dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "Fully
 - **Release distribution** — Publish keeps the established Windows package Name and a
   matching signing Publisher. Publish and Alpha publish one App Installer feed per channel
   to R2. Canary builds CI artifacts. Publish also produces the signed legacy Setup EXE,
-  optional image-cache Setup and standalone MSIX. See [release distribution](docs/appinstaller-release.md)
+  optional image-cache Setup and standalone MSIX. See [release distribution](https://snaphutaorp.org/en/development/maintainers/appinstaller-release)
   for update and retention rules.
   Private runtime packages explicitly set `Publish=true`: the SDK excludes `PrivateAssets=all`
   references from publish by default. Publishing also validates the Native, HPatch, Yae and
   deployment payloads before either Cake packager can consume the output.
-  See [deployment details and debugger limits](docs/aot-readiness.md). Do not add AnyCPU mappings,
+  See [deployment details and debugger limits](https://snaphutaorp.org/en/development/maintainers/aot-readiness). Do not add AnyCPU mappings,
   force Debug optimization, or mistake a stale `obj/R2R` file for the actual deployed image.
 - **Build quirks (do not "clean up" blindly)**
   - The app project carries a `UsePatchedXamlCompiler` target (in
@@ -120,7 +120,7 @@ dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "Fully
 Optional image snapshots are prepared by `scripts/Prepare-BundledImages.ps1` and
 included through `Build/BundledImages.targets` using `BundledImagesSource`.
 MSIX and Setup with bundled images skip resource preloading; Setup without images
-retains the existing ZIP guide. See [bundled image distribution](docs/bundled-images.md)
+retains the existing ZIP guide. See [bundled image distribution](https://snaphutaorp.org/en/development/maintainers/bundled-images)
 for the immutable installation/writable cache rules and CI variables.
 
 ```
@@ -455,7 +455,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   its own output models with the same field numbers. The application references `protobuf-net.Core`
   (compile-time `[ProtoModel]`; `PBN9001` is in `NoWarn`) and writes the bundle from the same model.
   Identifier/level/count fields are `uint32`; the producer narrows every `double` to `float`. See
-  [`docs/proto-metadata.md`](docs/proto-metadata.md) §16 for the migration record. `ProtoInclude`
+  [`docs/proto-metadata.md`](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/62fd33d7128a591ffdc45f403b630a6badc4184d/docs/proto-metadata.md) §16 for the migration record. `ProtoInclude`
   encodes a subtype as a nested message under the include field number; it does not flatten derived
   members into the base message. Thus the namecard contract is fields 1–2 on `NameDescription`, plus
   a field-100 submessage containing `AvatarNameCard` fields 3–4. Producer and consumer must use that
@@ -472,7 +472,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
 
 - Plugin SDK 2.0 verifies a package against its approved SHA-256 before activation. WinRT contracts
   connect the native plugin to the host. Mapped modules stay resident until process exit. Host and
-  plugin dialogs share the content-dialog queue. See the [plugin architecture](docs/PluginSDK2-Architecture.md).
+  plugin dialogs share the content-dialog queue. See the [plugin architecture](https://snaphutaorp.org/en/development/PluginSDK2-Architecture).
   Earlier reviews of managed plugin loading describe the retired design.
 - Runtime C# scripting was removed with user authorization. Roslyn workspace/EF design-time
   packages belong to the database generation host, not the application runtime. Keep the
@@ -489,7 +489,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   migration `20261022144006_MakeBackpackEquippedAvatarIdNullable`; migration source changes require
   regeneration through `src/Snap.Hutao.Remastered/Snap.Hutao.Database.Schema`. Do not edit the generated SQL/catalog.
   The build validates source fingerprints; runtime validates SQL hashes, history and foreign keys
-  within one write transaction. See [database implementation and verification](docs/database-aot.md).
+  within one write transaction. See [database implementation and verification](https://snaphutaorp.org/en/development/maintainers/database-aot).
 - AOT development/validation projects live under `src/Snap.Hutao.Remastered` and are included
   in the solution. Their purpose, commands and standard EF AOT migration alternatives are
   documented in [AOT development](src/Snap.Hutao.Remastered/AOT.md). They are not app payloads.
@@ -537,7 +537,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   cover all 24 observable content discriminators and conversation/checkpoint/approval round trips.
 - Source-linked JSON tests cover the real facade, converters and the small diagnostics/legacy
   contexts. They do not validate the other domain contexts or Windows XAML generation.
-  See [Native AOT build and deployment guidance](docs/aot-readiness.md) and the
+  See [Native AOT build and deployment guidance](https://snaphutaorp.org/en/development/maintainers/aot-readiness) and the
   [historical resolver verification](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/32976c2f4b7ef2f8053b34131ffd7fdbae5b5722/docs/aot-blockers.md#14-2026-11-10json-解析器契约修复).
 
 ### 5.7 Localization
