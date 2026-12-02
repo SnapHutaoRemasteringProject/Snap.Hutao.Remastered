@@ -33,6 +33,7 @@
     <GenerateTemporaryStoreCertificate>True</GenerateTemporaryStoreCertificate>
     <AppxBundlePlatforms>x64</AppxBundlePlatforms>
     <Configurations>Debug;Release</Configurations>
+    <Features>runtime-async=on</Features>
     <!--
       Required for .NET 8 MSIX packaging
 
@@ -402,4 +403,6 @@
   <Import Project="Build\BundledImages.targets" />
   <Import Project="Build\AotPublish.targets" />
   <Import Project="Build\DatabaseSchema.targets" />
+  <!-- GC imporvement -->
+  <Sdk Name="PublishWithSatoriGC" Version="11.0.2-satori.45942668844.1" />
 </Project>
