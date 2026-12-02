@@ -6605,6 +6605,9 @@ El inicio normal no está limitado por la compatibilidad de versión de Island; 
   <data name="ServiceUpdateMsixAwaitingDeploymentResult" xml:space="preserve">
     <value>正在等待 Windows 确认部署完成…</value>
   </data>
+  <data name="ServiceUpdateMsixCheckAfterRestart" xml:space="preserve">
+    <value>Windows 尚未确认更新结果。完全退出胡桃并重新打开后，可以检查版本是否已更新完成</value>
+  </data>
   <data name="ServiceUpdateMsixWindowsDeploymentTitle" xml:space="preserve">
     <value>Windows 正在后台更新胡桃</value>
   </data>
