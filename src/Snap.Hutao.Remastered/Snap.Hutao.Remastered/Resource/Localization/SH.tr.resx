@@ -6504,9 +6504,6 @@ Normal başlatma Island sürüm desteğiyle sınırlı değildir; Island gelişt
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>Bu kurulum paketinde görsel bulunmuyor; ardından görsel tam paketini önceden indirebilir veya atlayıp kullanım sırasında ihtiyaç halinde indirebilirsiniz.</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>Bu mağaza kurulum paketinde görsel anlık görüntüsü bulunmuyor, tam paket indirme atlanacak. Görseller kullanım sırasında ihtiyaç halinde önbelleğe indirilecek.</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>Yinelenen görsel önbelleğini temizle</value>
   </data>
