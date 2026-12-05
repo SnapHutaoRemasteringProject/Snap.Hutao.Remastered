@@ -10,6 +10,7 @@ using Snap.Hutao.Remastered.Web.Hoyolab.Takumi.GameRecord.HardChallenge;
 
 namespace Snap.Hutao.Remastered.ViewModel.HardChallenge;
 
+[WinRT.GeneratedBindableCustomProperty]
 public partial class AvatarView : ObservableObject, INameIconSide<Uri>
 {
     protected AvatarView(Avatar metaAvatar)

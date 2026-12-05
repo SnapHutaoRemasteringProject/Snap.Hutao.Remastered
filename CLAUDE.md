@@ -350,13 +350,14 @@ the build fails with `CS9275`); write a normal constructor in that case.
   and code-behind name matching (`ReferenceEquals(sender, X)` pairs) on both instances.
 - **Native AOT XAML connectors must not cast custom controls** — `{x:Bind}` generates connector
   casts for each bound element, and a cast to an application control can fail with `E_NOINTERFACE`
-  (issue #389). In wiki views, use classic `{Binding}` for properties bound on custom controls; the
-  source type must expose those properties through `GeneratedBindableCustomProperty` or
-  `IBindableCustomPropertyImplementation`, never the reflection-only fallback. **`SettingsExpander.ItemTemplate`
-  must root at `SettingsCard`** because the control applies its `SettingsCard` style to the realized
-  item root in `ElementPrepared`. A `Grid` root (including the old #389 workaround) throws
-  `COMException 0x800F1000`, surfaced as a XAML stowed exception `0xc000027b`; use `{Binding}` rather
-  than a wrapper there.
+  (issues #389, #435; microsoft/microsoft-ui-xaml#12726). A `DataTemplate` root must stay a framework
+  type — wrap a custom root (`VerticalCard`, `SettingsCard`, …) in a single-child `Grid` — and use
+  classic `{Binding}` for properties bound on custom controls; the source type must expose those
+  properties through `GeneratedBindableCustomProperty` or `IBindableCustomPropertyImplementation`,
+  never the reflection-only fallback. **`SettingsExpander.ItemTemplate` must root at `SettingsCard`**
+  because the control applies its `SettingsCard` style to the realized item root in `ElementPrepared`.
+  A `Grid` root (including the old #389 workaround) throws `COMException 0x800F1000`, surfaced as a
+  XAML stowed exception `0xc000027b`; use `{Binding}` rather than a wrapper there.
 - **Templates shared by `Skill` and `ProudSkill` bind through `ISkillNameIcon`** — after the
   protobuf migration these are unrelated types (`ProudSkill` no longer derives from `Skill`), so a
   header template used by both the skill and talent pivots must use
@@ -746,6 +747,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-12-05 | Generalized the Native AOT XAML connector rule in §5.3 beyond wiki views: a `DataTemplate` root must stay a framework type (wrap a custom root in a single-child `Grid`), and properties bound on custom controls use classic `{Binding}` with generated bindable accessors. Fixes the 幽境危战 page crash (#435, Sentry `SNAP-HUTAO-REMASTERED-16Z`). |
 | 2026-12-05 | Inner-loop builds no longer run ReadyToRun. `PublishReadyToRun` now defaults to `false` in the csproj, so `dotnet build`, F5/MSIX deploy and the MSIX `GetPackagingOutputs` optimization path skip crossgen; Cake publish paths already pass `/p:PublishReadyToRun=true` (`build-runtime.cake`), and Native AOT passes `false`. Measured on this repo: removes ~14 s from a one-file incremental build and ~2 min from a cold R2R cache rebuild. `Build/ReadyToRun.targets` still copies R2R images to `bin` whenever the property is explicitly `true`. |
 | 2026-12-05 | The native toggle switch appearance regains the drag interaction that disappeared when the glass `ToggleButton` template replaced the native `ToggleSwitch` (#432): `MaterialNativeToggleSwitchTemplate` now overlays a `NativeSwitchThumb` and `NativeToggleSwitchDrag` moves the knob with the drag and toggles `IsOn` past the midpoint. `DraggingOff`/`DraggingOn` repeat the resting appearance without the knob storyboard so the direct translation is not held back; plain taps still toggle through the thumb's `Tapped` event. |
 | 2026-12-05 | Root-caused the empty backpack 养成道具/任务 tabs in the producer: the published bundle wrote materials flat, while the client reads a material as a `DisplayItem` sub-message and silently dropped the flat `material_type` (every material = `MATERIAL_NONE`). `MetadataBuilder` now nests `Material` under `DisplayItem` (field 100) and `AvatarBaseValue`/`MonsterBaseValue` under a shared `BaseValue` contract (100/101), which also restores the monster 抗性 values; all 15 `.hutaobin` bundles were regenerated. No client code change was needed. |

@@ -11,6 +11,7 @@ using System.Globalization;
 
 namespace Snap.Hutao.Remastered.ViewModel.HardChallenge;
 
+[WinRT.GeneratedBindableCustomProperty]
 public sealed partial class DataEntryView : ObservableObject, IPropertyValuesProvider
 {
     private DataEntryView(bool singlePlayer, HardChallengeDataEntry dataEntry, HardChallengeMetadataContext context)

@@ -7,6 +7,7 @@ using Snap.Hutao.Remastered.Web.Hoyolab.Takumi.GameRecord.HardChallenge;
 
 namespace Snap.Hutao.Remastered.ViewModel.HardChallenge;
 
+[WinRT.GeneratedBindableCustomProperty]
 public sealed partial class AvatarBling : AvatarView
 {
     private AvatarBling(bool isPlus, Avatar metaAvatar)

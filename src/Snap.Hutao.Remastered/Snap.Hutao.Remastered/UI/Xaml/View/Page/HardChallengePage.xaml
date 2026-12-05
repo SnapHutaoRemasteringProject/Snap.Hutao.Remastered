@@ -53,72 +53,81 @@
         </DataTemplate>
 
         <DataTemplate x:Key="AvatarViewTemplate" x:DataType="shvh:AvatarView">
-            <shuxcc:VerticalCard>
-                <shuxcc:VerticalCard.Top>
-                    <shuxc:ItemIcon Icon="{x:Bind Icon, Mode=OneWay}" Quality="{x:Bind Quality, Mode=OneWay}"/>
-                </shuxcc:VerticalCard.Top>
-                <shuxcc:VerticalCard.Bottom>
-                    <TextBlock Text="{x:Bind Name, Mode=OneWay}"/>
-                </shuxcc:VerticalCard.Bottom>
-            </shuxcc:VerticalCard>
+            <!--  Framework root and classic bindings on the custom controls avoid the generated connector CastExtensions.As failure under Native AOT (#435).  -->
+            <Grid>
+                <shuxcc:VerticalCard>
+                    <shuxcc:VerticalCard.Top>
+                        <shuxc:ItemIcon Icon="{Binding Icon, Mode=OneWay}" Quality="{Binding Quality, Mode=OneWay}"/>
+                    </shuxcc:VerticalCard.Top>
+                    <shuxcc:VerticalCard.Bottom>
+                        <TextBlock Text="{x:Bind Name, Mode=OneWay}"/>
+                    </shuxcc:VerticalCard.Bottom>
+                </shuxcc:VerticalCard>
+            </Grid>
         </DataTemplate>
 
         <DataTemplate x:Key="AvatarViewInTeamTemplate" x:DataType="shvh:AvatarView">
-            <shuxcc:VerticalCard>
-                <shuxcc:VerticalCard.Top>
-                    <Grid>
-                        <shuxc:ItemIcon Icon="{x:Bind Icon, Mode=OneWay}" Quality="{x:Bind Quality, Mode=OneWay}"/>
-                        <Border
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Top"
-                            Background="#80000000"
-                            CornerRadius="{ThemeResource ControlCornerRadiusTopRightAndBottomLeft}">
-                            <TextBlock
-                                Margin="6,2"
-                                Foreground="#FFFFFFFF"
-                                Text="{x:Bind ActivatedConstellationCount, Mode=OneWay}"/>
-                        </Border>
-                    </Grid>
-                </shuxcc:VerticalCard.Top>
-                <shuxcc:VerticalCard.Bottom>
-                    <TextBlock
-                        MaxWidth="76"
-                        Text="{x:Bind Name, Mode=OneWay}"
-                        TextTrimming="CharacterEllipsis"
-                        TextWrapping="NoWrap"/>
-                </shuxcc:VerticalCard.Bottom>
-            </shuxcc:VerticalCard>
+            <!--  Framework root and classic bindings on the custom controls avoid the generated connector CastExtensions.As failure under Native AOT (#435).  -->
+            <Grid>
+                <shuxcc:VerticalCard>
+                    <shuxcc:VerticalCard.Top>
+                        <Grid>
+                            <shuxc:ItemIcon Icon="{Binding Icon, Mode=OneWay}" Quality="{Binding Quality, Mode=OneWay}"/>
+                            <Border
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Background="#80000000"
+                                CornerRadius="{ThemeResource ControlCornerRadiusTopRightAndBottomLeft}">
+                                <TextBlock
+                                    Margin="6,2"
+                                    Foreground="#FFFFFFFF"
+                                    Text="{x:Bind ActivatedConstellationCount, Mode=OneWay}"/>
+                            </Border>
+                        </Grid>
+                    </shuxcc:VerticalCard.Top>
+                    <shuxcc:VerticalCard.Bottom>
+                        <TextBlock
+                            MaxWidth="76"
+                            Text="{x:Bind Name, Mode=OneWay}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap"/>
+                    </shuxcc:VerticalCard.Bottom>
+                </shuxcc:VerticalCard>
+            </Grid>
         </DataTemplate>
 
         <DataTemplate x:Key="BlingAvatarViewTemplate" x:DataType="shvh:AvatarBling">
-            <shuxcc:VerticalCard>
-                <shuxcc:VerticalCard.Top>
-                    <Grid>
-                        <shuxc:ItemIcon
-                            Width="48"
-                            Height="48"
-                            Icon="{x:Bind Icon, Mode=OneWay}"
-                            Opacity="{x:Bind IsPlus, Converter={StaticResource BoolToOpacityConverter}, Mode=OneWay}"
-                            Quality="{x:Bind Quality, Mode=OneWay}"/>
-                        <Image
-                            Width="12"
-                            Height="12"
-                            Margin="2"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Top"
-                            Source="ms-appx:///Resource/Icon/UI_IconKira.png"
-                            Visibility="{x:Bind IsPlus, Mode=OneWay}"/>
-                    </Grid>
+            <!--  Framework root and classic bindings on the custom controls avoid the generated connector CastExtensions.As failure under Native AOT (#435).  -->
+            <Grid>
+                <shuxcc:VerticalCard>
+                    <shuxcc:VerticalCard.Top>
+                        <Grid>
+                            <shuxc:ItemIcon
+                                Width="48"
+                                Height="48"
+                                Icon="{Binding Icon, Mode=OneWay}"
+                                Opacity="{Binding IsPlus, Converter={StaticResource BoolToOpacityConverter}, Mode=OneWay}"
+                                Quality="{Binding Quality, Mode=OneWay}"/>
+                            <Image
+                                Width="12"
+                                Height="12"
+                                Margin="2"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Source="ms-appx:///Resource/Icon/UI_IconKira.png"
+                                Visibility="{x:Bind IsPlus, Mode=OneWay}"/>
+                        </Grid>
 
-                </shuxcc:VerticalCard.Top>
-                <shuxcc:VerticalCard.Bottom>
-                    <TextBlock
-                        MaxWidth="44"
-                        Style="{ThemeResource CaptionTextBlockStyle}"
-                        Text="{x:Bind Name, Mode=OneWay}"
-                        TextWrapping="NoWrap"/>
-                </shuxcc:VerticalCard.Bottom>
-            </shuxcc:VerticalCard>
+                    </shuxcc:VerticalCard.Top>
+                    <shuxcc:VerticalCard.Bottom>
+                        <TextBlock
+                            MaxWidth="44"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Text="{x:Bind Name, Mode=OneWay}"
+                            TextWrapping="NoWrap"/>
+                    </shuxcc:VerticalCard.Bottom>
+                </shuxcc:VerticalCard>
+            </Grid>
         </DataTemplate>
     </Page.Resources>
 
@@ -203,7 +212,7 @@
                                                                 Grid.Column="0"
                                                                 Width="36"
                                                                 Height="36"
-                                                                Source="{x:Bind DifficultyIcon, Mode=OneWay}"/>
+                                                                Source="{Binding DifficultyIcon, Mode=OneWay}"/>
                                                             <StackPanel Grid.Column="1" Spacing="3">
                                                                 <TextBlock Style="{StaticResource BaseTextBlockStyle}" Text="{x:Bind Difficulty, Mode=OneWay}"/>
                                                                 <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind FormattedSeconds, Mode=OneWay}"/>
@@ -250,12 +259,13 @@
                                                                                 Width="64"
                                                                                 Height="64"
                                                                                 Margin="0,0,0,0"
-                                                                                Source="{x:Bind Monster.Icon, Mode=OneTime}">
+                                                                                Source="{Binding Monster.Icon, Mode=OneTime}">
                                                                                 <ToolTipService.ToolTip>
                                                                                     <ItemsControl ItemsPanel="{ThemeResource StackPanelSpacing6Template}" ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(Monster.Descriptions, Monster.Descriptions.IsDefaultOrEmpty), Mode=OneTime}">
                                                                                         <ItemsControl.ItemTemplate>
-                                                                                            <DataTemplate x:DataType="x:String">
-                                                                                                <shuxct:DescriptionTextBlock Description="{x:Bind Mode=OneTime}"/>
+                                                                                            <DataTemplate>
+                                                                                                <!--  Classic bindings keep this template free of a compiled connector that would cast its custom root under Native AOT (#435).  -->
+                                                                                                <shuxct:DescriptionTextBlock Description="{Binding Mode=OneTime}"/>
                                                                                             </DataTemplate>
                                                                                         </ItemsControl.ItemTemplate>
                                                                                     </ItemsControl>
@@ -284,7 +294,7 @@
                                                                                         Padding="6,4"
                                                                                         CornerRadius="12"
                                                                                         Style="{ThemeResource BorderShimmerStyle}">
-                                                                                        <shuxct:DescriptionRichTextBlock Margin="0,-1,0,0" Description="{x:Bind Description, Mode=OneTime}"/>
+                                                                                        <shuxct:DescriptionRichTextBlock Margin="0,-1,0,0" Description="{Binding Description, Mode=OneTime}"/>
                                                                                     </Border>
                                                                                 </DataTemplate>
                                                                             </ItemsControl.ItemTemplate>
@@ -318,7 +328,7 @@
                                                                                                 Width="36"
                                                                                                 Height="36"
                                                                                                 Margin="-8,-8,0,0"
-                                                                                                Source="{x:Bind SideIcon, Mode=OneWay}"/>
+                                                                                                Source="{Binding SideIcon, Mode=OneWay}"/>
                                                                                             <TextBlock VerticalAlignment="Center" Text="{x:Bind Type, Mode=OneWay}"/>
                                                                                         </StackPanel>
 
