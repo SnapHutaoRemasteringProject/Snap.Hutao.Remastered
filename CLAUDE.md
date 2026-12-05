@@ -332,6 +332,14 @@ the build fails with `CS9275`); write a normal constructor in that case.
   behind in the default material. Prefix the native names (`NativeSwitchKnob`, …). `ToggleButton`
   never drives the native `ToggleSwitch`'s `ToggleStates`, so the knob movement lives in the
   `CommonStates` Storyboards as a `TranslateTransform.X` animation.
+- **The native toggle switch drag lives in a template `Thumb`** — a `ToggleButton` has no switch drag
+  of its own, so `MaterialNativeToggleSwitchTemplate` overlays `NativeSwitchThumb` (as the WinUI
+  `ToggleSwitch` template does) and `NativeToggleSwitchDrag` moves
+  `NativeKnobTranslateTransform.X` while it is dragged, then toggles `IsOn` when the drag ends past
+  the midpoint. The `DraggingOff`/`DraggingOn` states repeat the resting appearance without the knob
+  storyboard, so the direct translation is not overridden by a held animation; keep them with the
+  thumb. The thumb marks the pointer press handled, so a plain tap is toggled by its `Tapped` event
+  (`ButtonBase.Click` never runs there).
 - **`shuxcth:MaterialSwap` hosts the kinds that cannot be restyled in place** — `Slider`,
   `PasswordBox` and `SearchBox` glass types hide the native thumb or paint an inner control, so
   those sites declare `MaterialSwap.Native` and `MaterialSwap.Glass` children. Keep event handlers
@@ -724,6 +732,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-12-05 | The native toggle switch appearance regains the drag interaction that disappeared when the glass `ToggleButton` template replaced the native `ToggleSwitch` (#432): `MaterialNativeToggleSwitchTemplate` now overlays a `NativeSwitchThumb` and `NativeToggleSwitchDrag` moves the knob with the drag and toggles `IsOn` past the midpoint. `DraggingOff`/`DraggingOn` repeat the resting appearance without the knob storyboard so the direct translation is not held back; plain taps still toggle through the thumb's `Tapped` event. |
 | 2026-12-05 | The guide now decides the image preload step from the snapshot alone: `GuideNavigation.ShouldPreloadResources(bool hasBundledImages)` returns `!hasBundledImages`, so an MSIX or development build without a valid `BundledImages` snapshot also shows the category ZIP preload instead of always skipping. `StaticResourceOptions.BundledImagesDescription` uses the "not included" text for every build without a snapshot, and the now-unused `ViewGuideBundledImagesOnDemand` resource was removed from all 15 resx files. |
 | 2026-12-05 | Bundled image snapshots are now opt-in in CI: the four build workflows pass `vars.BUNDLED_IMAGES_ENABLE` to `Get-BundledImages.ps1`, which returns without bundling unless the value is `1`; the three `BUNDLED_IMAGES_*` variables are only read when the switch is on. Documented in the [bundled image distribution guide](https://snaphutaorp.org/en/development/maintainers/bundled-images). |
 | 2026-11-29 | Proto metadata startup is now version-aware: `GenshinVersionSchedule` computes the current game version from local time (explicit non-42-day starts through 7.2, 42-day extrapolation afterwards). `ProtoMetadataProvider` maps a matching cached bundle immediately and refreshes its ETag in the background, reloading the bundle and clearing derived caches when a download arrives; a mismatched cached bundle waits for the check and is then loaded even if it still does not match. `HttpMetadataBundleSource` now exposes local lookup and a serialized `SynchronizeAsync` with optional activity reporting, and codec reads allow the background atomic replacement. |

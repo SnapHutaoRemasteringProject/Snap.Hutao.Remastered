@@ -501,6 +501,12 @@ public sealed partial class ControlMaterialState : DependencyObject
     {
         if (XamlApplicationLifetime.Exiting) return;
         if (sender is not FrameworkElement element) return;
+
+        if (element is LiquidGlassToggleSwitch toggleSwitch)
+        {
+            NativeToggleSwitchDrag.Attach(toggleSwitch);
+        }
+
         MaterialAppearance.Track(element);
         LiquidGlassBrush? brush = element switch
         {

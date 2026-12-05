@@ -164,6 +164,24 @@
                     Foreground="{TemplateBinding Foreground}"
                     IsHitTestVisible="False"
                     Opacity="0" />
+
+                <!--
+                    A ToggleButton has no drag behavior, so the switch interaction is
+                    implemented by a Thumb over the switch area, like the WinUI
+                    ToggleSwitch template. NativeToggleSwitchDrag moves the knob while
+                    this thumb is dragged and toggles the switch when the drag ends.
+                -->
+                <Thumb
+                    x:Name="NativeSwitchThumb"
+                    Grid.RowSpan="3"
+                    Grid.ColumnSpan="3"
+                    AutomationProperties.AccessibilityView="Raw">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Rectangle Fill="Transparent" />
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
             </Grid>
 
             <VisualStateManager.VisualStateGroups>
@@ -348,6 +366,40 @@
                                 Duration="0:0:0.167"
                                 EnableDependentAnimation="True" />
                         </Storyboard>
+                    </VisualState>
+
+                    <!--
+                        NativeToggleSwitchDrag enters these states while the switch thumb
+                        is dragged. They repeat the off/on appearance without the knob
+                        storyboard, so the drag can write the translation directly and
+                        the previous state's animation does not hold the knob in place.
+                    -->
+                    <VisualState x:Name="DraggingOff">
+                        <VisualState.Setters>
+                            <Setter Target="NativeOuterBorder.Opacity" Value="1" />
+                            <Setter Target="NativeSwitchKnobBounds.Opacity" Value="0" />
+                            <Setter Target="NativeSwitchKnobOff.Opacity" Value="1" />
+                            <Setter Target="NativeSwitchKnobOn.Opacity" Value="0" />
+                            <Setter Target="OffContentPresenter.Opacity" Value="1" />
+                            <Setter Target="OnContentPresenter.Opacity" Value="0" />
+                            <Setter Target="NativeOuterBorder.Fill" Value="{ThemeResource ToggleSwitchFillOffPressed}" />
+                            <Setter Target="NativeOuterBorder.Stroke" Value="{ThemeResource ToggleSwitchStrokeOffPressed}" />
+                            <Setter Target="NativeSwitchKnobOff.Fill" Value="{ThemeResource ToggleSwitchKnobFillOffPressed}" />
+                        </VisualState.Setters>
+                    </VisualState>
+
+                    <VisualState x:Name="DraggingOn">
+                        <VisualState.Setters>
+                            <Setter Target="NativeOuterBorder.Opacity" Value="0" />
+                            <Setter Target="NativeSwitchKnobBounds.Opacity" Value="1" />
+                            <Setter Target="NativeSwitchKnobOff.Opacity" Value="0" />
+                            <Setter Target="NativeSwitchKnobOn.Opacity" Value="1" />
+                            <Setter Target="OffContentPresenter.Opacity" Value="0" />
+                            <Setter Target="OnContentPresenter.Opacity" Value="1" />
+                            <Setter Target="NativeSwitchKnobBounds.Fill" Value="{ThemeResource ToggleSwitchFillOnPressed}" />
+                            <Setter Target="NativeSwitchKnobBounds.Stroke" Value="{ThemeResource ToggleSwitchStrokeOnPressed}" />
+                            <Setter Target="NativeSwitchKnobOn.Background" Value="{ThemeResource ToggleSwitchKnobFillOnPressed}" />
+                        </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
