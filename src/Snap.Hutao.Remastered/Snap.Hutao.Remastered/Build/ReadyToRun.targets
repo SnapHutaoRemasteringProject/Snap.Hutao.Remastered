@@ -1,6 +1,9 @@
 <Project>
-  <!-- MSIX already consumes ComputeFilesToPublish. Also deliver the same current
-       R2R images to bin for the unpackaged F5 profile and directly launched exe.
+  <!-- MSIX already consumes ComputeFilesToPublish. For an explicit R2R build
+       (PublishReadyToRun=true; the Cake publish paths and R2R publishes pass it),
+       also deliver the same current R2R images to bin for the unpackaged F5 profile
+       and directly launched exe. The default inner-loop build leaves the property
+       false, so neither this target nor the MSIX optimization path runs crossgen.
        Never overwrite IntermediateAssembly in obj: it remains the IL compiler input. -->
   <Target Name="CopyReadyToRunToBuildOutput"
           AfterTargets="Build"

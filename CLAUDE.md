@@ -72,7 +72,11 @@ dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "Fully
 - **Packaging runtime** — Cake publishes Native AOT by default for Alpha, Canary, Publish
   and SignPath. Public filenames and update paths use the channel name. Use
   `--publishAot=false` for an explicit local R2R build. Native AOT packages retain
-  `App.xbf` and are verified by `scripts/Test-PackageRuntime.ps1`.
+  `App.xbf` and are verified by `scripts/Test-PackageRuntime.ps1`. **Inner-loop builds are
+  IL-only**: `PublishReadyToRun` defaults to `false` in the csproj, so `dotnet build`,
+  F5/MSIX deploy and the MSIX packaging optimization path do not run crossgen. Every Cake
+  publish path passes `/p:PublishReadyToRun=true` explicitly (or `false` for Native AOT);
+  pass the same property to a local build when `bin` must contain R2R images.
 - **Release distribution** — Publish keeps the established Windows package Name and a
   matching signing Publisher. Publish and Alpha publish one App Installer feed per channel
   to R2. Canary builds CI artifacts. Publish also produces the signed legacy Setup EXE,
@@ -742,6 +746,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-12-05 | Inner-loop builds no longer run ReadyToRun. `PublishReadyToRun` now defaults to `false` in the csproj, so `dotnet build`, F5/MSIX deploy and the MSIX `GetPackagingOutputs` optimization path skip crossgen; Cake publish paths already pass `/p:PublishReadyToRun=true` (`build-runtime.cake`), and Native AOT passes `false`. Measured on this repo: removes ~14 s from a one-file incremental build and ~2 min from a cold R2R cache rebuild. `Build/ReadyToRun.targets` still copies R2R images to `bin` whenever the property is explicitly `true`. |
 | 2026-12-05 | The native toggle switch appearance regains the drag interaction that disappeared when the glass `ToggleButton` template replaced the native `ToggleSwitch` (#432): `MaterialNativeToggleSwitchTemplate` now overlays a `NativeSwitchThumb` and `NativeToggleSwitchDrag` moves the knob with the drag and toggles `IsOn` past the midpoint. `DraggingOff`/`DraggingOn` repeat the resting appearance without the knob storyboard so the direct translation is not held back; plain taps still toggle through the thumb's `Tapped` event. |
 | 2026-12-05 | Root-caused the empty backpack 养成道具/任务 tabs in the producer: the published bundle wrote materials flat, while the client reads a material as a `DisplayItem` sub-message and silently dropped the flat `material_type` (every material = `MATERIAL_NONE`). `MetadataBuilder` now nests `Material` under `DisplayItem` (field 100) and `AvatarBaseValue`/`MonsterBaseValue` under a shared `BaseValue` contract (100/101), which also restores the monster 抗性 values; all 15 `.hutaobin` bundles were regenerated. No client code change was needed. |
 | 2026-12-05 | The guide now decides the image preload step from the snapshot alone: `GuideNavigation.ShouldPreloadResources(bool hasBundledImages)` returns `!hasBundledImages`, so an MSIX or development build without a valid `BundledImages` snapshot also shows the category ZIP preload instead of always skipping. `StaticResourceOptions.BundledImagesDescription` uses the "not included" text for every build without a snapshot, and the now-unused `ViewGuideBundledImagesOnDemand` resource was removed from all 15 resx files. |
