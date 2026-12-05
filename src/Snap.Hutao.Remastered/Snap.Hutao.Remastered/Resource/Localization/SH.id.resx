@@ -6504,9 +6504,6 @@ Peluncuran biasa tidak dibatasi oleh dukungan versi Island; kompatibilitas akan 
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>Paket instalasi ini tidak menyertakan gambar. Selanjutnya Anda dapat mengunduh paket gambar penuh terlebih dahulu, atau melewatinya dan mengunduh sesuai kebutuhan saat digunakan.</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>Paket instalasi Store ini tidak menyertakan snapshot gambar, sehingga unduhan paket penuh akan dilewati. Gambar akan diunduh ke cache sesuai kebutuhan saat digunakan.</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>Bersihkan Cache Gambar Duplikat</value>
   </data>
