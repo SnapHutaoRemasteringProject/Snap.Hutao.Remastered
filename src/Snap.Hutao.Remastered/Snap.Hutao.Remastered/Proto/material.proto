@@ -8,9 +8,14 @@ import "enums.proto";
 // Material
 // ============================================================================
 //
-// Material is the flattened DisplayItem contract plus the two material fields:
-// the application model derives Material from DisplayItem, and protobuf-net
-// emits base members first, so the shared members keep the DisplayItem numbers.
+// Material is a DisplayItem sub-message, which is how protobuf-net encodes a subtype: the shared
+// DisplayItem members stay at the message root and the material members travel in the sub-message
+// carried by DisplayItem's ProtoInclude field (100).
+//
+// The producer must use this shape (Model/DisplayItem + Model/Material in MetadataBuilder). A flat
+// material record (id ... icon, material_type, effect_description at 9-10) is silently truncated by
+// the client: protobuf-net reads the root into DisplayItem and looks for 9-10 only inside field 100,
+// so every material would come back as MATERIAL_NONE.
 
 message Material {
   uint32 id = 1;

@@ -7,6 +7,9 @@ using Snap.Hutao.Remastered.Model.Primitive;
 
 namespace Snap.Hutao.Remastered.Model.Metadata.Item;
 
+// A material is a DisplayItem sub-message: the shared fields 1-8 travel at the message root and the
+// material fields 9-10 travel inside the field-100 sub-message (see Proto/material.proto). The
+// producer must use the same shape; a flat material record silently loses material_type here.
 [ProtoContract]
 [ProtoInclude(100, typeof(Material))]
 public partial class DisplayItem : ObservableObject, IDefaultIdentity<MaterialId>
