@@ -21,7 +21,12 @@ internal static class StartupPreconditions
 
     public static void ShowExistingInstanceUnreachable()
     {
-        HutaoNative.Instance.ShowErrorMessage(SH.StartupExistingInstanceUnreachableTitle, SH.StartupExistingInstanceUnreachableMessage);
+        const string Message = """
+            已有一个 Snap Hutao Remastered 实例正在运行，但无法将本次启动转交给它（可能以管理员身份运行）。
+            请从任务栏恢复正在运行的实例。
+            Another Snap Hutao Remastered instance is already running but this launch could not be handed to it (it may be running elevated). Restore it from the taskbar.
+            """;
+        HutaoNative.Instance.ShowErrorMessage("Snap Hutao Remastered", Message);
     }
 
     public static void WarnIfWindowsVersionUnsupported()
