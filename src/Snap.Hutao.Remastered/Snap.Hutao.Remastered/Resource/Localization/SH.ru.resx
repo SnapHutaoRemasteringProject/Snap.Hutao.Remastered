@@ -6225,9 +6225,6 @@
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>В этом установочном пакете нет изображений. Далее можно предварительно скачать полный пакет изображений или пропустить этот шаг и загружать изображения по требованию при использовании.</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>В этом пакете из Microsoft Store нет снимка изображений, поэтому загрузка полного пакета будет пропущена. Изображения будут загружаться в кэш по требованию при использовании.</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>Очистка дублирующего кэша изображений</value>
   </data>

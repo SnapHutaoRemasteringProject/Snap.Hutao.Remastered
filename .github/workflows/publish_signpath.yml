@@ -19,6 +19,7 @@ jobs:
         shell: pwsh
         run: ./scripts/Get-BundledImages.ps1
         env:
+          BUNDLED_IMAGES_ENABLE: ${{ vars.BUNDLED_IMAGES_ENABLE }}
           BUNDLED_IMAGES_URL: ${{ vars.BUNDLED_IMAGES_URL }}
           BUNDLED_IMAGES_VERSION: ${{ vars.BUNDLED_IMAGES_VERSION }}
           BUNDLED_IMAGES_SHA256: ${{ vars.BUNDLED_IMAGES_SHA256 }}

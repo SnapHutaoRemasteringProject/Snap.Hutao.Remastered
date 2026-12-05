@@ -6505,9 +6505,6 @@ Another Snap Hutao Remastered instance is already running but this launch could 
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>此安装包未附带图片，接下来可预下载图片整包，也可跳过并在使用时按需下载。</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>此商店安装包未附带图片快照，将跳过整包下载。图片会在使用时按需下载到缓存。</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>清理重复图片缓存</value>
   </data>

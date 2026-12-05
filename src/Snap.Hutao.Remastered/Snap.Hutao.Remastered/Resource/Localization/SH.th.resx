@@ -6219,9 +6219,6 @@
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>แพ็กเกจติดตั้งนี้ไม่มีรูปภาพมาด้วย ขั้นต่อไปคุณสามารถดาวน์โหลดรูปภาพทั้งชุดล่วงหน้า หรือข้ามและดาวน์โหลดเมื่อจำเป็นขณะใช้งาน</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>แพ็กเกจติดตั้งจาก Store นี้ไม่มีสแนปช็อตรูปภาพมาด้วย จะข้ามการดาวน์โหลดทั้งชุด รูปภาพจะถูกดาวน์โหลดไปยังแคชเมื่อจำเป็นขณะใช้งาน</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>ล้างแคชรูปภาพซ้ำ</value>
   </data>

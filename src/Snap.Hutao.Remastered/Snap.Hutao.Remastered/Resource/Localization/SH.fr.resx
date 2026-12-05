@@ -6219,9 +6219,6 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>Ce package d'installation n'inclut pas d'images. Vous pouvez ensuite pré-télécharger le pack complet d'images, ou ignorer cette étape et les télécharger à la demande lors de l'utilisation.</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>Ce package d'installation du Store n'inclut pas d'instantané d'images ; le téléchargement du pack complet est ignoré. Les images seront téléchargées à la demande dans le cache lors de l'utilisation.</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>Nettoyer le cache d'images en double</value>
   </data>

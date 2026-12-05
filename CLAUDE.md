@@ -119,8 +119,9 @@ dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "Fully
 
 Optional image snapshots are prepared by `scripts/Prepare-BundledImages.ps1` and
 included through `Build/BundledImages.targets` using `BundledImagesSource`.
-MSIX and Setup with bundled images skip resource preloading; Setup without images
-retains the existing ZIP guide. See [bundled image distribution](https://snaphutaorp.org/en/development/maintainers/bundled-images)
+Any build with a valid snapshot skips resource preloading; a build without one
+(MSIX, Setup or development output) retains the existing ZIP guide. See
+[bundled image distribution](https://snaphutaorp.org/en/development/maintainers/bundled-images)
 for the immutable installation/writable cache rules and CI variables.
 
 ```
@@ -723,6 +724,8 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-12-05 | The guide now decides the image preload step from the snapshot alone: `GuideNavigation.ShouldPreloadResources(bool hasBundledImages)` returns `!hasBundledImages`, so an MSIX or development build without a valid `BundledImages` snapshot also shows the category ZIP preload instead of always skipping. `StaticResourceOptions.BundledImagesDescription` uses the "not included" text for every build without a snapshot, and the now-unused `ViewGuideBundledImagesOnDemand` resource was removed from all 15 resx files. |
+| 2026-12-05 | Bundled image snapshots are now opt-in in CI: the four build workflows pass `vars.BUNDLED_IMAGES_ENABLE` to `Get-BundledImages.ps1`, which returns without bundling unless the value is `1`; the three `BUNDLED_IMAGES_*` variables are only read when the switch is on. Documented in the [bundled image distribution guide](https://snaphutaorp.org/en/development/maintainers/bundled-images). |
 | 2026-11-29 | Proto metadata startup is now version-aware: `GenshinVersionSchedule` computes the current game version from local time (explicit non-42-day starts through 7.2, 42-day extrapolation afterwards). `ProtoMetadataProvider` maps a matching cached bundle immediately and refreshes its ETag in the background, reloading the bundle and clearing derived caches when a download arrives; a mismatched cached bundle waits for the check and is then loaded even if it still does not match. `HttpMetadataBundleSource` now exposes local lookup and a serialized `SynchronizeAsync` with optional activity reporting, and codec reads allow the background atomic replacement. |
 | 2026-11-29 | Inno Setup no longer bundles or installs the Visual C++ Redistributable: removed `VC_redist.x64.exe` (and its `IsVCInstalled`/`InitializeSetup` install flow) from `Installer/installer.iss`, deleted the tracked binary, and dropped the `VC Redist` download task from all three Cake scripts. |
 | 2026-11-29 | Fixed WikiAvatar namecard protobuf contract by matching producer and client inheritance layouts: `AvatarNameCard` inherits `NameDescription`, the base owns fields 1–2, and `ProtoInclude(100, AvatarNameCard)` carries subtype fields 3–4 in a nested message. Verified the producer-to-client bundle round trip for all four fields. Namecard `CachedImage`/`ItemIcon` use classic bindings backed by generated WinRT property accessors to avoid Native AOT connector casts. |

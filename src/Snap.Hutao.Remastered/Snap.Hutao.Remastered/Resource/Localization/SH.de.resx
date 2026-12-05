@@ -6219,9 +6219,6 @@ Der normale Start ist nicht durch die Island-Versionsunterstützung eingeschrän
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>Dieses Installationspaket enthält keine Bilder. Als Nächstes können Sie das vollständige Bildpaket vorab herunterladen oder überspringen und die Bilder bei Bedarf herunterladen.</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>Dieses Store-Installationspaket enthält keinen Bild-Snapshot, der vollständige Paketdownload wird übersprungen. Die Bilder werden bei Bedarf in den Cache heruntergeladen.</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>Doppelte Bild-Caches bereinigen</value>
   </data>

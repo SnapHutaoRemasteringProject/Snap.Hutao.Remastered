@@ -3,7 +3,6 @@
 
 using CommunityToolkit.Common;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Snap.Hutao.Remastered.Core;
 using Snap.Hutao.Remastered.Core.Caching;
 using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Model;
@@ -26,9 +25,9 @@ public sealed partial class StaticResourceOptions : ObservableObject
 
     public string BundledImagesDescription => HasBundledImages
         ? SH.FormatViewGuideBundledImagesAvailable(bundledImages.Bundle.Version, bundledImages.Bundle.Count)
-        : RuntimeEnvironment.IsPackaged ? SH.ViewGuideBundledImagesOnDemand : SH.ViewGuideBundledImagesUnavailable;
+        : SH.ViewGuideBundledImagesUnavailable;
 
-    public bool PreloadResources => GuideNavigation.ShouldPreloadResources(RuntimeEnvironment.IsPackaged, HasBundledImages);
+    public bool PreloadResources => GuideNavigation.ShouldPreloadResources(HasBundledImages);
 
     public ImmutableArray<NameValue<StaticResourceQuality>> ImageQualities { get; } = ImmutableCollectionsNameValue.FromEnum<StaticResourceQuality>(static q => q.GetLocalizedDescription(SH.ResourceManager, CultureInfo.CurrentCulture) ?? string.Empty);
 

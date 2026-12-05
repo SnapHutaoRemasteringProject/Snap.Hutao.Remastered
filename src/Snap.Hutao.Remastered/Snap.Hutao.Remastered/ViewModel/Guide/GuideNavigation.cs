@@ -15,7 +15,7 @@ public static class GuideNavigation
             : normalized;
     }
 
-    public static bool ShouldPreloadResources(bool isPackaged, bool hasBundledImages) => !isPackaged && !hasBundledImages;
+    public static bool ShouldPreloadResources(bool hasBundledImages) => !hasBundledImages;
 
     public static uint VisibleState(uint state) => Math.Min(state, (uint)GuideState.Material);
 

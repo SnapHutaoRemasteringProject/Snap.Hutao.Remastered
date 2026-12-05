@@ -1,12 +1,18 @@
 param(
+    [string]$Enabled = $env:BUNDLED_IMAGES_ENABLE,
     [string]$ArchiveUrl = $env:BUNDLED_IMAGES_URL,
     [string]$ResourceVersion = $env:BUNDLED_IMAGES_VERSION,
     [string]$Sha256 = $env:BUNDLED_IMAGES_SHA256
 )
 $ErrorActionPreference = 'Stop'
+$Enabled = ([string]$Enabled).Trim()
 $ArchiveUrl = ([string]$ArchiveUrl).Trim()
 $ResourceVersion = ([string]$ResourceVersion).Trim()
 $Sha256 = ([string]$Sha256).Trim()
+if ($Enabled -ne '1') {
+    Write-Host 'BUNDLED_IMAGES_ENABLE is not 1; building without optional images.'
+    return
+}
 if (!$ArchiveUrl -and !$ResourceVersion -and !$Sha256) {
     Write-Host 'No bundled image snapshot configured; building without optional images.'
     return

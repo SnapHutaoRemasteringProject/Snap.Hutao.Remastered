@@ -89,12 +89,10 @@ public sealed class ImageResourceBundleTest
     }
 
     [TestMethod]
-    public void OnlyInstallerWithoutSnapshotPreloadsArchives()
+    public void OnlyBuildWithoutSnapshotPreloadsArchives()
     {
-        Assert.IsTrue(GuideNavigation.ShouldPreloadResources(false, false));
-        Assert.IsFalse(GuideNavigation.ShouldPreloadResources(false, true));
-        Assert.IsFalse(GuideNavigation.ShouldPreloadResources(true, false));
-        Assert.IsFalse(GuideNavigation.ShouldPreloadResources(true, true));
+        Assert.IsTrue(GuideNavigation.ShouldPreloadResources(false));
+        Assert.IsFalse(GuideNavigation.ShouldPreloadResources(true));
     }
 
     [TestMethod]

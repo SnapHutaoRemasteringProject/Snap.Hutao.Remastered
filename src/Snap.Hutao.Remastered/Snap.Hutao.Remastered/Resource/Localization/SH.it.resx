@@ -6219,9 +6219,6 @@ L'avvio normale non è soggetto ai limiti di supporto della versione di Island; 
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>Questo pacchetto di installazione non include immagini. Puoi pre-scaricare il pacchetto completo di immagini, oppure saltare e scaricarle su richiesta durante l'uso.</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>Questo pacchetto di installazione dello Store non include uno snapshot delle immagini; il download del pacchetto completo verrà saltato. Le immagini verranno scaricate su richiesta nella cache durante l'uso.</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>Pulisci la cache delle immagini duplicate</value>
   </data>

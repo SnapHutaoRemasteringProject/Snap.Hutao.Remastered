@@ -6286,9 +6286,6 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>This installer does not include images. You can download category archives next, or skip and download images as needed.</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>This packaged build has no image snapshot. Bulk download is skipped; images download to the cache as needed.</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>Remove duplicate cached images</value>
   </data>

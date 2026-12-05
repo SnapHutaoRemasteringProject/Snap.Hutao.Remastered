@@ -6224,9 +6224,6 @@
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>此安裝包未附帶圖片，接下來可預先下載圖片整包，也可跳過並在使用時按需下載。</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>此商店安裝包未附帶圖片快照，將跳過整包下載。圖片會在使用時按需下載到快取。</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>清理重複圖片快取</value>
   </data>
