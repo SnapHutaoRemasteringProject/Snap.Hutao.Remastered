@@ -6504,9 +6504,6 @@ Khởi động thông thường không bị giới hạn bởi khả năng hỗ 
   <data name="ViewGuideBundledImagesUnavailable" xml:space="preserve">
     <value>Gói cài đặt này không đi kèm hình ảnh, tiếp theo bạn có thể tải trước toàn bộ gói hình ảnh, hoặc bỏ qua và tải theo yêu cầu khi sử dụng.</value>
   </data>
-  <data name="ViewGuideBundledImagesOnDemand" xml:space="preserve">
-    <value>Gói cài đặt từ cửa hàng này không đi kèm ảnh chụp hình ảnh, sẽ bỏ qua việc tải xuống toàn bộ gói. Hình ảnh sẽ được tải theo yêu cầu vào bộ nhớ đệm khi sử dụng.</value>
-  </data>
   <data name="ViewSettingImageDuplicatesHeader" xml:space="preserve">
     <value>Dọn dẹp bộ nhớ đệm hình ảnh trùng lặp</value>
   </data>
