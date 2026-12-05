@@ -95,15 +95,20 @@
                     Margin="0,0,4,4"
                     Style="{StaticResource BorderCardStyle}">
                     <StackPanel Margin="8">
-                        <TextBlock Text="{x:Bind FileName, Mode=OneWay}"/>
+                        <TextBlock
+                            TextWrapping="NoWrap"
+                            Text="{x:Bind FileName, Mode=OneWay}"/>
                         <ProgressBar
                             Margin="0,4,0,0"
                             Maximum="1"
                             Value="{x:Bind ProgressValue, Mode=OneWay}"/>
-                        <TextBlock Opacity="0.6" Style="{StaticResource CaptionTextBlockStyle}">
+                        <TextBlock 
+                            Opacity="0.6" 
+                            TextWrapping="NoWrap"
+                            Style="{StaticResource CaptionTextBlockStyle}">
                             <Run Text="{x:Bind Description, Mode=OneWay}"/>
                             <Run Text=" "/>
-                            <Run Text="{x:Bind Speed, Mode=OneWay}"/>
+                            <Run Text="{x:Bind Speed, Mode=OneWay}" />
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -808,18 +813,18 @@
                             <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewGuideStepStaticResourceSettingQualityHeader}"/>
                             <ListView
                                 MinWidth="320"
-                                Margin="0,8,0,32"
+                                Margin="0,8,0,24"
                                 ItemTemplate="{StaticResource NameValueItemTemplate}"
                                 ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.StaticResourceOptions.ImageQualities, DataContext.StaticResourceOptions.ImageQualities.IsDefaultOrEmpty), Mode=OneWay}"
                                 SelectedItem="{x:Bind DataContext.StaticResourceOptions.ImageQuality, Mode=TwoWay}"/>
                             <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewGuideStepStaticResourceSettingMinimumHeader}"/>
                             <ListView
                                 MinWidth="320"
-                                Margin="0,8,0,32"
+                                Margin="0,8,0,16"
                                 ItemTemplate="{StaticResource NameValueItemTemplate}"
                                 ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.StaticResourceOptions.ImageArchives, DataContext.StaticResourceOptions.ImageArchives.IsDefaultOrEmpty), Mode=OneWay}"
                                 SelectedItem="{x:Bind DataContext.StaticResourceOptions.ImageArchive, Mode=TwoWay}"/>
-                            <TextBlock Margin="0,16,0,0" Text="{x:Bind DataContext.StaticResourceOptions.SizeInformationText, Mode=OneWay}"/>
+                            <TextBlock Margin="0,8,0,0" Text="{x:Bind DataContext.StaticResourceOptions.SizeInformationText, Mode=OneWay}"/>
                             <cwc:SettingsCard
                                 MaxWidth="720"
                                 Margin="0,16,0,0"
