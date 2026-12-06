@@ -129,7 +129,13 @@ https://api.snaphutaorp.org/
 
 ## 捐赠者 / Sponsors
 
-None
+感谢以下服务商为本项目提供的赞助与支持 / Thanks to the following sponsors for supporting this project:
+
+| 赞助商 / Sponsor | 提供的支持 / Contribution |
+| :---: | --- |
+| [![Sentry](https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white)](https://sentry.io/) | 应用崩溃与性能监控服务 / Application error tracking and performance monitoring |
+| [![Crowdin](https://img.shields.io/badge/Crowdin-2E3340?style=for-the-badge&logo=crowdin&logoColor=white)](https://crowdin.com/) | 客户端本地化翻译平台 / Client localization and translation platform |
+| [![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com/) | 官网与文档站点托管 / Website and documentation hosting |
 
 ---
 
