@@ -180,7 +180,7 @@
                                             HorizontalAlignment="Stretch"
                                             ItemsSource="{x:Bind DataContext.HardChallengeEntries.CurrentItem.DataEntries, Mode=OneWay}"
                                             SelectedItem="{x:Bind DataContext.HardChallengeEntries.CurrentItem.DataEntries.CurrentItem, Mode=TwoWay}"
-                                            Visibility="{x:Bind DataContext.HardChallengeEntries.CurrentItem.DataEntries, Converter={StaticResource EmptyCollectionToVisibilityConverter}, Mode=OneWay}">
+                                            Visibility="{x:Bind DataContext.HardChallengeEntries.CurrentItem.DataEntries.Count, Converter={StaticResource Int32ToVisibilityConverter}, FallbackValue=Collapsed, Mode=OneWay}">
                                             <cwc:Segmented.ItemTemplate>
                                                 <DataTemplate x:DataType="shvh:DataEntryView">
                                                     <TextBlock Text="{x:Bind Name, Mode=OneWay}"/>
@@ -191,7 +191,8 @@
                                         <ContentControl
                                             HorizontalAlignment="Stretch"
                                             HorizontalContentAlignment="Stretch"
-                                            Content="{x:Bind DataContext.HardChallengeEntries.CurrentItem.DataEntries.CurrentItem, Mode=OneWay}">
+                                            Content="{x:Bind DataContext.HardChallengeEntries.CurrentItem.DataEntries.CurrentItem, Mode=OneWay}"
+                                            Visibility="{x:Bind DataContext.HardChallengeEntries.CurrentItem.DataEntries.CurrentItem, Converter={StaticResource EmptyObjectToVisibilityConverter}, FallbackValue=Collapsed, Mode=OneWay}">
                                             <ContentControl.ContentTemplate>
                                                 <DataTemplate x:DataType="shvh:DataEntryView">
                                                     <Grid RowSpacing="16">

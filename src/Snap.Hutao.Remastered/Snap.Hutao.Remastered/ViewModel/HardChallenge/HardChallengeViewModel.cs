@@ -90,7 +90,7 @@ public sealed partial class HardChallengeViewModel : Abstraction.ViewModel, IRec
 
     private void OnCurrentHardChallengeEntryChanged(object? sender, object? e)
     {
-        HardChallengeEntries?.CurrentItem?.DataEntries?.MoveCurrentToFirst();
+        HardChallengeEntries?.CurrentItem?.DataEntries.MoveCurrentToFirst();
     }
 
     [SuppressMessage("", "SH003")]

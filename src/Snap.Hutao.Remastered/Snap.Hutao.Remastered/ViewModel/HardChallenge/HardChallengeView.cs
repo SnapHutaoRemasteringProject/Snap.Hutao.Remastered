@@ -77,7 +77,10 @@ public sealed partial class HardChallengeView : ObservableObject, IEntityAccess<
 
     public HardChallengeEntry? Entity { get; private set => SetProperty(ref field, value); }
 
-    public IAdvancedCollectionView<DataEntryView>? DataEntries { get; private set => SetProperty(ref field, value); }
+    // Keep the binding path alive for an unplayed schedule as well. A null
+    // intermediate node prevents x:Bind from clearing the previous selection.
+    public IAdvancedCollectionView<DataEntryView> DataEntries { get; private set => SetProperty(ref field, value); }
+        = new AdvancedCollectionView<DataEntryView>(Array.Empty<DataEntryView>());
 
     public ImmutableArray<AvatarBling> BlingAvatars { get; private set => SetProperty(ref field, value); } = [];
 
