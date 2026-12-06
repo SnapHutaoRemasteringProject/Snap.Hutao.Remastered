@@ -19,7 +19,7 @@
         <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" TextWrapping="Wrap">
             <TextBlock.Inlines>
                 <Run Text="{shuxm:ResourceString Name=ViewDialogMirrorChyanCdkHint}"/>
-                <Hyperlink NavigateUri="https://mirrorchyan.com/zh/projects?rid=SnapHutaoRemastered">
+                <Hyperlink NavigateUri="https://mirrorchyan.com?source=snap_hutao_app_settings">
                     <Run Text="{shuxm:ResourceString Name=ViewDialogMirrorChyanCdkGetCdk}"/>
                 </Hyperlink>
             </TextBlock.Inlines>
