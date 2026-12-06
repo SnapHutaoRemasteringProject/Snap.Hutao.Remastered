@@ -11,7 +11,6 @@
     x:Class="Snap.Hutao.Remastered.UI.Xaml.Control.Theme.MaterialNativeResources"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:shuxb="using:Snap.Hutao.Remastered.UI.Xaml.Behavior"
     xmlns:shuxcth="using:Snap.Hutao.Remastered.UI.Xaml.Control.Theme"
     xmlns:wl="using:WinUI.LiquidGlass">
 
@@ -46,6 +45,16 @@
                 OnApplyTemplate. Bind the same values the glass template uses so a
                 caller that sets either property keeps working.
             -->
+            <!--
+                The framework ToggleSwitch template also keeps the header out of hit testing,
+                so the control handles the pointer itself. Never forward an attached property
+                here: a {TemplateBinding} to one resolves the owner through the generated XAML
+                type info, and an attached-property owner that no XAML file instantiates is
+                missing there, which throws
+                "Failed to create a 'DependencyProperty' from the text ..." when the template
+                is applied. A header that needs an interactive child hosts it outside the
+                switch header (for example a SettingsCard header).
+            -->
             <ContentPresenter
                 x:Name="HeaderContentPresenter"
                 Grid.Row="0"
@@ -55,7 +64,7 @@
                 Content="{TemplateBinding Content}"
                 ContentTemplate="{TemplateBinding ContentTemplate}"
                 Foreground="{ThemeResource ToggleSwitchHeaderForeground}"
-                IsHitTestVisible="{TemplateBinding shuxb:ToggleSwitchHeaderHitTestVisibleBehavior.IsHeaderHitTestVisible}"
+                IsHitTestVisible="False"
                 TextWrapping="Wrap"
                 Visibility="{x:Bind shuxcth:MaterialNativeResources.CreateHeaderVisibility(Content), Mode=OneWay}" />
 

@@ -3309,6 +3309,12 @@
   <data name="ViewPageLaunchGameDisableFogOn" xml:space="preserve">
     <value>移除</value>
   </data>
+  <data name="ViewPageLaunchGameDisableShowDamageTextDescription" xml:space="preserve">
+    <value>移除战斗中的伤害数字显示</value>
+  </data>
+  <data name="ViewPageLaunchGameDisableShowDamageTextHeader" xml:space="preserve">
+    <value>移除战斗伤害跳字</value>
+  </data>
   <data name="ViewPageLaunchGameElevationDescription" xml:space="preserve">
     <value>游戏文件管理/切换游戏服务器需要管理员权限</value>
   </data>
@@ -3341,6 +3347,51 @@
   </data>
   <data name="ViewPageLaunchGameInjectionHeader" xml:space="preserve">
     <value>注入</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupExperimentalDescription" xml:space="preserve">
+    <value>可能影响游戏稳定性或账号安全，请谨慎使用</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupExperimentalHeader" xml:space="preserve">
+    <value>实验性功能</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupFieldOfViewDescription" xml:space="preserve">
+    <value>调整相机视野，并可按需移除迷雾</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupFieldOfViewHeader" xml:space="preserve">
+    <value>视野</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupFrameRateDescription" xml:space="preserve">
+    <value>解锁帧率上限，分别设置前台与后台目标帧率</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupFrameRateHeader" xml:space="preserve">
+    <value>帧率</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupInterfaceDescription" xml:space="preserve">
+    <value>地图横幅、界面动画、触摸与手柄输入</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupInterfaceHeader" xml:space="preserve">
+    <value>界面与输入</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupNavigationDescription" xml:space="preserve">
+    <value>地图访问、凯瑟琳/合成台跳转、派蒙菜单与合成台快捷键</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupNavigationHeader" xml:space="preserve">
+    <value>导航与快捷键</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupResinDescription" xml:space="preserve">
+    <value>控制秘境内可使用的树脂类型，全部关闭后将无法领取奖励</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupResinHeader" xml:space="preserve">
+    <value>树脂领取</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupVisualDescription" xml:space="preserve">
+    <value>角色虚化、水下画面、草地与战斗表现的视觉调整</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionGroupVisualHeader" xml:space="preserve">
+    <value>画面</value>
+  </data>
+  <data name="ViewPageLaunchGameInjectionUsingTouchScreenDescription" xml:space="preserve">
+    <value>在游戏启动时生效，修改后需要重启游戏</value>
   </data>
   <data name="ViewPageLaunchGameIslandConnected" xml:space="preserve">
     <value>已连接到游戏，更改设置将会动态反映到游戏中</value>

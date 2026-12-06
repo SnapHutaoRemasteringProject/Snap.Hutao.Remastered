@@ -328,7 +328,9 @@ the build fails with `CS9275`); write a normal constructor in that case.
   apply (a wrong behavior base throws `XamlParseException` while the page loads, and the frame then
   silently stays on the previous page). Use `MaterialNativeToggleSwitchStyle` plus the
   `Checked`/`Unchecked` events, and target behaviors at a base type the glass control satisfies
-  (see `ToggleSwitchHeaderHitTestVisibleBehavior`).
+  (`BehaviorBase<FrameworkElement>`, not `BehaviorBase<ToggleSwitch>`). The switch header is not
+  hit-test visible in either material, so an interactive header child (an info button, a link)
+  belongs outside the switch header, e.g. in a `SettingsCard` header.
 - **The native toggle template must not reuse the glass element names** — `KubeToggleSwitchVisualModel`
   looks up `SwitchKnob`, `SwitchKnobSurface` and `Track` by exact name on every template change.
   Naming the native template's elements the same way lets the glass model attach its knob
