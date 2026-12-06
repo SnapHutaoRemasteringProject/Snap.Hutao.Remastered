@@ -6,7 +6,6 @@ using Snap.Hutao.Remastered.Core.AI.Threading;
 using Snap.Hutao.Remastered.Service.AI;
 using Snap.Hutao.Remastered.ViewModel.AI;
 using Snap.Hutao.Remastered.ViewModel.User;
-using Microsoft.UI.Xaml.Controls;
 using Snap.Hutao.Remastered.UI.Windowing;
 using Snap.Hutao.Remastered.UI.Windowing.Abstraction;
 using Snap.Hutao.Remastered.Service.Metadata;
@@ -18,7 +17,6 @@ using Snap.Hutao.Remastered.Service.User;
 using System.Globalization;
 
 using Snap.Hutao.Remastered.Service.AccountInsights;
-using Snap.Hutao.Remastered.UI.Xaml.Control;
 
 namespace Snap.Hutao.Remastered.UI.Xaml.View.Window;
 
@@ -70,10 +68,12 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
         agentAccountContext.SystemPrompt = CreateSystemPrompt();
         agentViewModel = scoped.GetRequiredService<AgentViewModel>();
         AgentWorkspace.ViewModel = agentViewModel;
+        AgentSettings.DataContext = agentViewModel;
 
         PrivacyInfoButton.Click += (_, _) => PrivacyTeachingTip.IsOpen = true;
         CopyButton.Click += OnCopyClicked;
         GenerateButton.Command = agentViewModel.GenerateAnalysisCommand;
+        GenerateButton.Click += OnGenerateAnalysisClicked;
         RootGrid.Loaded += OnLoaded;
 
         this.InitializeController(scoped);
@@ -110,12 +110,14 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
         return SH.ResourceManager.GetString("ViewDialogAccountInsights" + name, culture) ?? name;
     }
 
-    private void OnAgentSettingsLoaded(object sender, RoutedEventArgs args)
+    private void OnAgentSettingsClicked(object sender, RoutedEventArgs args)
     {
-        if (sender is AgentSettingsView editor)
-        {
-            editor.DataContext = agentViewModel;
-        }
+        WorkspaceTabs.SelectedItem = ModelSettingsTab;
+    }
+
+    private void OnGenerateAnalysisClicked(object sender, RoutedEventArgs args)
+    {
+        WorkspaceTabs.SelectedItem = AnalysisTab;
     }
 
     private async void OnLoaded(object sender, RoutedEventArgs args)
@@ -140,10 +142,14 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
             {
                 agentViewModel.Initialize(userAndUid.Uid.Value.ToString(CultureInfo.InvariantCulture));
                 agentReady = true;
+                // Settings and conversation controls must not wait for history
+                // queries or the optional metadata-backed Gacha calculation.
+                AgentWorkspace.IsEnabled = true;
             }
             catch (Exception exception)
             {
                 logger.LogError(exception, "Failed to initialize the agent workspace");
+                ShowLoadError(L("AnalysisHeading"), exception);
             }
 
             operation = nameof(AccountInsightsHistoryService.CreateSeries);
@@ -207,6 +213,11 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
         finally
         {
             await taskContext.SwitchToMainThreadAsync();
+            if (!token.IsCancellationRequested)
+            {
+                LoadingIndicator.IsActive = false;
+                LoadingIndicator.Visibility = Visibility.Collapsed;
+            }
             if (agentReady && !token.IsCancellationRequested)
             {
                 agentAccountContext.Snapshot = snapshotJson;

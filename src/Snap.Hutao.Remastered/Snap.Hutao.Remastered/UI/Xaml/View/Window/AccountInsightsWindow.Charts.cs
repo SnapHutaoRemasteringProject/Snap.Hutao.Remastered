@@ -67,11 +67,11 @@ public sealed partial class AccountInsightsWindow
         // registered at application scope, immediately after XamlControlsResources.
         ChartSamples categories = new()
         {
-            ItemsSource = series.Points.Select(point => point.Period).ToList(),
+            ItemsSource = ItemsSourceHelper.Create(series.Points.Select(point => point.Period), false),
         };
         ChartSamples values = new()
         {
-            ItemsSource = series.Points.Select(point => point.Value).ToList(),
+            ItemsSource = ItemsSourceHelper.Create(series.Points.Select(point => point.Value), false),
         };
         CategoryAxis categoryAxis = new()
         {

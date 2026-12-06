@@ -11,5 +11,13 @@ internal sealed partial class AgentSettingsView : UserControl
 {
     public AgentSettingsView() { InitializeComponent(); }
 
-    public new AgentViewModel DataContext { get => Unsafe.As<AgentViewModel>(base.DataContext); set => base.DataContext = value; }
+    public new AgentViewModel DataContext
+    {
+        get => Unsafe.As<AgentViewModel>(base.DataContext);
+        set
+        {
+            base.DataContext = value;
+            Bindings.Update();
+        }
+    }
 }

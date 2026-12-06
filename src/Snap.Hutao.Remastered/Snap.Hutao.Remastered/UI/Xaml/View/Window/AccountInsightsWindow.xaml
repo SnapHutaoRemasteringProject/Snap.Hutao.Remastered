@@ -2,8 +2,10 @@
     x:Class="Snap.Hutao.Remastered.UI.Xaml.View.Window.AccountInsightsWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cwc="using:CommunityToolkit.WinUI.Controls"
     xmlns:essential="using:WinUI3Package"
     xmlns:shuxc="using:Snap.Hutao.Remastered.UI.Xaml.Control"
+    xmlns:shuxcp="using:Snap.Hutao.Remastered.UI.Xaml.Control.Panel"
     xmlns:shuxm="using:Snap.Hutao.Remastered.UI.Xaml.Markup">
     <Grid x:Name="RootGrid" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
         <Grid.RowDefinitions>
@@ -17,99 +19,107 @@
                 Style="{StaticResource CaptionTextBlockStyle}"
                 Text="{shuxm:ResourceString Name=ViewDialogAccountInsightsTitle}"/>
         </Grid>
+        <TeachingTip
+            x:Name="PrivacyTeachingTip"
+            Title="{shuxm:ResourceString Name=ViewDialogAccountInsightsPrivacyTitle}"
+            essential:TeachingTipHelper.AcrylicWorkaround="True"
+            IsLightDismissEnabled="True"
+            Subtitle="{shuxm:ResourceString Name=ViewDialogAccountInsightsChatPrivacyBody}"
+            Target="{x:Bind PrivacyInfoButton}"/>
         <Grid
             Grid.Row="1"
-            Padding="18,10,18,18"
-            ColumnSpacing="18">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="320"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                <StackPanel Spacing="16">
-                    <TextBlock Text="{shuxm:ResourceString Name=ViewDialogAccountInsightsIntro}" TextWrapping="Wrap"/>
+            Padding="24,12,24,24"
+            RowSpacing="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Spacing="12">
+                <StackPanel Spacing="8">
                     <TextBlock
-                        x:Name="StatusText"
-                        Text="{shuxm:ResourceString Name=ViewDialogAccountInsightsLoading}"
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        Text="{shuxm:ResourceString Name=ViewDialogAccountInsightsTitle}"
                         TextWrapping="Wrap"/>
                     <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{shuxm:ResourceString Name=ViewDialogAccountInsightsIntro}"
+                        TextWrapping="Wrap"/>
+                </StackPanel>
+                <cwc:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
+                    <Button
+                        x:Name="CopyButton"
+                        VerticalAlignment="Top"
+                        Content="{shuxm:ResourceString Name=ViewDialogAccountInsightsCopy}"
+                        IsEnabled="False"/>
+                    <Button
+                        x:Name="GenerateButton"
+                        VerticalAlignment="Top"
+                        Content="{shuxm:ResourceString Name=ViewDialogAccountInsightsGenerate}"
+                        IsEnabled="False"
+                        Style="{StaticResource AccentButtonStyle}"/>
+                    <Button
+                        x:Name="AgentSettingsButton"
+                        VerticalAlignment="Top"
+                        Click="OnAgentSettingsClicked"
+                        Content="{shuxm:ResourceString Name=ViewDialogAccountInsightsModelSettings}"/>
+                    <Button
+                        x:Name="PrivacyInfoButton"
+                        Padding="8"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="{shuxm:ResourceString Name=ViewDialogAccountInsightsPrivacyTitle}">
+                        <FontIcon FontSize="16" Glyph="&#xE946;"/>
+                    </Button>
+                </cwc:WrapPanel>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ProgressRing
+                        x:Name="LoadingIndicator"
+                        Width="16"
+                        Height="16"
+                        IsActive="True"/>
+                    <TextBlock
+                        x:Name="StatusText"
+                        VerticalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{shuxm:ResourceString Name=ViewDialogAccountInsightsLoading}"
+                        TextWrapping="Wrap"/>
+                </StackPanel>
+                <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                    <TextBlock
                         x:Name="ErrorDetailsText"
+                        Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                         IsTextSelectionEnabled="True"
                         TextWrapping="Wrap"
                         Visibility="Collapsed"/>
-                    <StackPanel x:Name="ChartsPanel" Spacing="24"/>
-                    <Button
-                        x:Name="CopyButton"
-                        Content="{shuxm:ResourceString Name=ViewDialogAccountInsightsCopy}"
-                        IsEnabled="False"/>
-                </StackPanel>
-            </ScrollViewer>
-            <Grid Grid.Column="1" RowSpacing="8">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        Style="{StaticResource SubtitleTextBlockStyle}"
-                        Text="{shuxm:ResourceString Name=ViewDialogAccountInsightsAnalysisHeading}"/>
-                    <Button
-                        x:Name="PrivacyInfoButton"
-                        Padding="6"
-                        AutomationProperties.Name="{shuxm:ResourceString Name=ViewDialogAccountInsightsPrivacyTitle}">
-                        <FontIcon FontSize="14" Glyph="&#xE946;"/>
-                    </Button>
-                    <Button
-                        x:Name="GenerateButton"
-                        Content="{shuxm:ResourceString Name=ViewDialogAccountInsightsGenerate}"
-                        IsEnabled="False"/>
-                    <Button x:Name="AgentSettingsButton">
-                        <Button.Flyout>
-                            <Flyout essential:FlyoutHelper.AcrylicWorkaround="True" Placement="BottomEdgeAlignedRight">
-                                <Flyout.FlyoutPresenterStyle>
-                                    <Style BasedOn="{StaticResource DefaultFlyoutPresenterStyle}" TargetType="FlyoutPresenter">
-                                        <Setter Property="Background" Value="Transparent"/>
-                                        <Setter Property="MaxHeight" Value="Infinity"/>
-                                        <Setter Property="MaxWidth" Value="Infinity"/>
-                                    </Style>
-                                </Flyout.FlyoutPresenterStyle>
-                                <shuxc:AgentSettingsView
-                                    Loaded="OnAgentSettingsLoaded"
-                                    MaxWidth="1200"
-                                    MaxHeight="Infinity"/>
-                            </Flyout>
-                        </Button.Flyout>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <FontIcon
-                                Grid.Column="0"
-                                Margin="4,0,0,0"
-                                VerticalAlignment="Center"
-                                FontSize="14"
-                                Glyph="&#xE713;"/>
-                            <TextBlock
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
-                                Text="{shuxm:ResourceString Name=ViewDialogAccountInsightsModelSettings}"/>
-                        </Grid>
-                    </Button>
-                </StackPanel>
-                <TeachingTip
-                    x:Name="PrivacyTeachingTip"
-                    Title="{shuxm:ResourceString Name=ViewDialogAccountInsightsPrivacyTitle}"
-                    essential:TeachingTipHelper.AcrylicWorkaround="True"
-                    IsLightDismissEnabled="True"
-                    Subtitle="{shuxm:ResourceString Name=ViewDialogAccountInsightsChatPrivacyBody}"
-                    Target="{x:Bind PrivacyInfoButton}"/>
-                <shuxc:AgentWorkspaceView
-                    x:Name="AgentWorkspace"
-                    Grid.Row="1"
-                    IsEnabled="False"/>
-            </Grid>
+                </ScrollViewer>
+            </StackPanel>
+            <Pivot x:Name="WorkspaceTabs" Grid.Row="2">
+                <PivotItem Header="{shuxm:ResourceString Name=ViewControlStatisticsSegmentedItemContentStatistics}">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <Border
+                            Padding="16"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{ThemeResource ControlCornerRadius}">
+                            <shuxcp:UniformPanel
+                                x:Name="ChartsPanel"
+                                ColumnSpacing="24"
+                                MinItemWidth="420"
+                                RowSpacing="24"/>
+                        </Border>
+                    </ScrollViewer>
+                </PivotItem>
+                <PivotItem x:Name="AnalysisTab" Header="{shuxm:ResourceString Name=ViewDialogAccountInsightsAnalysisHeading}">
+                    <shuxc:AgentWorkspaceView x:Name="AgentWorkspace" IsEnabled="False"/>
+                </PivotItem>
+                <PivotItem x:Name="ModelSettingsTab" Header="{shuxm:ResourceString Name=ViewDialogAccountInsightsModelSettings}">
+                    <!--  Keep editable settings in this window's visual tree: unconstrained Flyouts break IME input (WinUI #11412).  -->
+                    <shuxc:AgentSettingsView x:Name="AgentSettings" MaxWidth="1200"/>
+                </PivotItem>
+            </Pivot>
         </Grid>
     </Grid>
 </Window>
