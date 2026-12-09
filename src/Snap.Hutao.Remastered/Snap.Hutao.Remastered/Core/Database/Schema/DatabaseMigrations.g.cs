@@ -5,7 +5,7 @@ namespace Snap.Hutao.Remastered.Core.Database;
 
 internal static class DatabaseMigrations
 {
-    public const string EfProductVersion = "11.0.0";
+    public const string EfProductVersion = "11.0.1";
 
     public static readonly DatabaseMigration[] All =
     [

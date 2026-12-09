@@ -5,7 +5,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<IsPackable>false</IsPackable>
-		<ValidateDatabaseSchemaSources>false</ValidateDatabaseSchemaSources>
+		<DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
@@ -13,5 +13,10 @@
 		<Compile Include="../Snap.Hutao.Remastered/Core/Database/DatabaseSchema.cs" Link="Production/DatabaseSchema.cs" />
 		<Compile Include="../Snap.Hutao.Remastered/Core/Database/Schema/DatabaseMigrations.g.cs" Link="Production/DatabaseMigrations.g.cs" />
 	</ItemGroup>
-	<Import Project="../Snap.Hutao.Remastered/Build/DatabaseSchema.targets" />
+	<ItemGroup>
+		<EmbeddedResource Include="../Snap.Hutao.Remastered/Core/Database/Schema/*.sql" LogicalName="Hutao.Database.Schema.%(Filename)%(Extension)" />
+	</ItemGroup>
+	<Target Name="GenerateDatabaseSchema" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipDatabaseGeneration)' != 'true'">
+		<Exec Command="dotnet &quot;$(TargetPath)&quot; &quot;$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '../../..'))&quot;" />
+	</Target>
 </Project>

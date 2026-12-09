@@ -79,15 +79,6 @@ internal static class Program
         catalog.Append("    ];\n}\n");
         files["DatabaseMigrations.g.cs"] = catalog.ToString();
 
-        StringBuilder sources = new($"<Project>\n  <PropertyGroup>\n    <DatabaseSchemaEfVersion>{efVersion}</DatabaseSchemaEfVersion>\n  </PropertyGroup>\n  <ItemGroup>\n");
-        foreach (string source in Directory.GetFiles(Path.Combine(app, "Migrations"), "*.cs").Order(StringComparer.Ordinal))
-        {
-            string hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(File.ReadAllText(source).Replace("\r\n", "\n"))));
-            sources.Append($"    <DatabaseSchemaSource Include=\"$(MSBuildThisFileDirectory)../../../Migrations/{Path.GetFileName(source)}\" ExpectedHash=\"{hash}\" />\n");
-        }
-        sources.Append("  </ItemGroup>\n</Project>\n");
-        files["SchemaSources.props"] = sources.ToString();
-
         if (!check)
         {
             Directory.CreateDirectory(output);
@@ -102,12 +93,12 @@ internal static class Program
                     throw new InvalidOperationException($"Database schema file {name} is missing or outdated. Run 'dotnet run --project src/Snap.Hutao.Remastered/Snap.Hutao.Database.Schema -c Debug -- <repository-root>' to regenerate, then repeat --check.");
                 }
             }
-            else
+            else if (!File.Exists(path) || File.ReadAllText(path).Replace("\r\n", "\n") != content)
             {
                 File.WriteAllText(path, content, new UTF8Encoding(false));
             }
         }
-        Console.WriteLine($"{(check ? "Verified" : "Generated")} {migrations.Length} migration SQL scripts and the source fingerprint manifest.");
+        Console.WriteLine($"{(check ? "Verified" : "Generated")} {migrations.Length} migration SQL scripts and catalog.");
         return 0;
     }
 }

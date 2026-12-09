@@ -103,6 +103,12 @@ Use this order on a clean clone. Local build is recommended for rapid feedback b
 
    Note: the test project has no ProjectReference to the app; it only compiles a fixed set of production files linked through `<Compile Include>` in Snap.Hutao.Remastered.Test.csproj. Add or update tests for non-UI logic when you change behavior, and add a link if the file is not covered yet.
 
+### Database generation
+
+- Build-only ProjectReferences order App → Model → Schema. Each host owns its generation step; the app refreshes generated inputs after reference resolution. This applies to solution and direct project builds.
+- For changes to migrations, entity mappings, persistence DTOs, LINQ queries or EF dependencies, build the app or run `./scripts/Generate-DatabaseAot.ps1` and include the generated changes. Use `-Check -Native` for explicit validation; never edit generated code by hand.
+- The .NET SDK selects build tooling; EF Core runtime, SQLite provider and Design are independent NuGet packages. The root `HutaoDotNetPackageVersion=11.*` is shared by the .NET and EF Core packages. Keep one floating version property, with no generated-version equality gate, separate EF property or SDK pin. `dotnet-ef` is not required because the hosts call EF Design services directly; if used separately, match its major version to EF runtime. See [AOT.md](../src/Snap.Hutao.Remastered/AOT.md).
+
 Common validation before opening a PR:
 - Solution builds cleanly and analyzer warnings are resolved per repository policy.
 - App starts in Debug; smoke-test the feature you touched.

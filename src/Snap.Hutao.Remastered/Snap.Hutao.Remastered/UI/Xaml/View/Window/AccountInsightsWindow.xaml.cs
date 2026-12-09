@@ -17,6 +17,8 @@ using Snap.Hutao.Remastered.Service.User;
 using System.Globalization;
 
 using Snap.Hutao.Remastered.Service.AccountInsights;
+using Snap.Hutao.Remastered.UI.Xaml.Control;
+using Snap.Hutao.Remastered.UI.Xaml.Control.Panel;
 
 namespace Snap.Hutao.Remastered.UI.Xaml.View.Window;
 
@@ -44,12 +46,20 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
     private bool waitingForAgentShutdown;
     private readonly AgentViewModel agentViewModel;
     private readonly AgentAccountContext agentAccountContext;
+    private readonly AgentWorkspaceView agentWorkspace;
+    private readonly AgentSettingsView agentSettings;
+    private readonly UniformPanel chartsPanel = new() { ColumnSpacing = 24, MinItemWidth = 420, RowSpacing = 24 };
 
     private string? snapshotJson;
 
     public AccountInsightsWindow(IServiceProvider serviceProvider)
     {
         InitializeComponent();
+        agentWorkspace = new AgentWorkspaceView { IsEnabled = false };
+        agentSettings = new AgentSettingsView();
+        AgentWorkspaceHost.Content = agentWorkspace;
+        AgentSettingsHost.Content = agentSettings;
+        ChartsHost.Child = chartsPanel;
         taskContext = TaskContext.GetForDependencyObject(RootGrid);
         windowScope = serviceProvider.CreateScope();
         IServiceProvider scoped = windowScope.ServiceProvider;
@@ -67,8 +77,8 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
         agentAccountContext = scoped.GetRequiredService<AgentAccountContext>();
         agentAccountContext.SystemPrompt = CreateSystemPrompt();
         agentViewModel = scoped.GetRequiredService<AgentViewModel>();
-        AgentWorkspace.ViewModel = agentViewModel;
-        AgentSettings.DataContext = agentViewModel;
+        agentWorkspace.ViewModel = agentViewModel;
+        agentSettings.DataContext = agentViewModel;
 
         PrivacyInfoButton.Click += (_, _) => PrivacyTeachingTip.IsOpen = true;
         CopyButton.Click += OnCopyClicked;
@@ -144,7 +154,7 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
                 agentReady = true;
                 // Settings and conversation controls must not wait for history
                 // queries or the optional metadata-backed Gacha calculation.
-                AgentWorkspace.IsEnabled = true;
+                agentWorkspace.IsEnabled = true;
             }
             catch (Exception exception)
             {
@@ -159,7 +169,7 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
             token.ThrowIfCancellationRequested();
 
             operation = nameof(AddChart);
-            ChartsPanel.Children.Clear();
+            chartsPanel.Children.Clear();
             foreach (InsightSeries item in result.Series.Where(item => item.Points.Count > 0))
             {
                 AddChart(item);
@@ -221,7 +231,7 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
             if (agentReady && !token.IsCancellationRequested)
             {
                 agentAccountContext.Snapshot = snapshotJson;
-                AgentWorkspace.IsEnabled = true;
+                agentWorkspace.IsEnabled = true;
                 GenerateButton.IsEnabled = snapshotJson is not null;
             }
 
@@ -237,7 +247,7 @@ public sealed partial class AccountInsightsWindow : Microsoft.UI.Xaml.Window,
         ErrorDetailsText.Text = string.IsNullOrEmpty(ErrorDetailsText.Text)
             ? detail
             : ErrorDetailsText.Text + Environment.NewLine + Environment.NewLine + detail;
-        ErrorDetailsText.Visibility = Visibility.Visible;
+        ErrorDetailsPanel.Visibility = Visibility.Visible;
     }
 
     private void DisposeClosedResources()

@@ -176,8 +176,8 @@
                                                     ItemTemplate="{StaticResource SettingsItemLabelTemplate}">
                                                     <mxi:Interaction.Behaviors>
                                                         <snuxb:SelectorSelectedValueBindingWorkaroundBehavior
-                                                            ItemsSource="{x:Bind DataContext.ModelConfiguration.ModelProviderTypes, Mode=OneWay}"
-                                                            SelectedValue="{x:Bind DataContext.Settings.ModelProviderProfiles.CurrentItem.ProviderType, Mode=TwoWay}"
+                                                            ItemsSource="{Binding ModelProviderTypes, Mode=OneWay}"
+                                                            SelectedValue="{Binding Settings.ModelProviderProfiles.CurrentItem.ProviderType, Mode=TwoWay}"
                                                             SelectedValuePath="Value"/>
                                                     </mxi:Interaction.Behaviors>
                                                 </ComboBox>
@@ -306,8 +306,8 @@
                                                                         PlaceholderText="{snuxm:ResourceString Name=UIXamlPagesSettingsPagePlaceholderProviderDefault}">
                                                                         <mxi:Interaction.Behaviors>
                                                                             <snuxb:SelectorSelectedValueBindingWorkaroundBehavior
-                                                                                ItemsSource="{x:Bind DataContext.ModelConfiguration.ReasoningEfforts, Mode=OneWay}"
-                                                                                SelectedValue="{x:Bind DataContext.Settings.ModelProviderProfiles.CurrentItem.ModelProfiles.CurrentItem.AgentOptions.ReasoningEffort, Mode=TwoWay}"
+                                                                                ItemsSource="{Binding ReasoningEfforts, Mode=OneWay}"
+                                                                                SelectedValue="{Binding Settings.ModelProviderProfiles.CurrentItem.ModelProfiles.CurrentItem.AgentOptions.ReasoningEffort, Mode=TwoWay}"
                                                                                 SelectedValuePath="Value"/>
                                                                         </mxi:Interaction.Behaviors>
                                                                     </ComboBox>

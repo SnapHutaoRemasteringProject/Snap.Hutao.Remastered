@@ -89,7 +89,9 @@
                     <ItemsControl ItemsSource="{x:Bind Inputs, Mode=OneWay}" Visibility="{x:Bind Inputs, Converter={StaticResource ContentVisibilityConverter}, Mode=OneWay}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <snuxcc:ChatObjectSegmentView Value="{Binding}" />
+                                <Grid>
+                                    <snuxcc:ChatObjectSegmentView Value="{Binding}" />
+                                </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

@@ -44,6 +44,7 @@
       is disclosed within the first two lines of the description in the Store.
     -->
     <SelfContained>true</SelfContained>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <MvvmToolkitEnableINotifyPropertyChangingSupport>false</MvvmToolkitEnableINotifyPropertyChangingSupport>
     <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
@@ -304,6 +305,7 @@
 
   <!-- Plugin contracts and package validation are shared with developer tools; hosting is implemented in Service/Plugin. -->
   <ItemGroup>
+    <ProjectReference Include="..\Snap.Hutao.Database.Model\Snap.Hutao.Database.Model.csproj" ReferenceOutputAssembly="false" Private="false" PrivateAssets="all" ExcludeAssets="all" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishSelfContained;PublishAot;PublishTrimmed;PublishReadyToRun;CsWinRTComponent;GenerateEfModel;GenerateEfQueries;OutDir;OutputPath;IntermediateOutputPath" />
     <ProjectReference Include="..\..\Snap.Hutao.Plugin.SDK\libraries\Snap.Hutao.Plugin.Projection\Snap.Hutao.Plugin.Projection.csproj" GlobalPropertiesToRemove="CsWinRTComponent" />
     <ProjectReference Include="..\..\Snap.Hutao.Plugin.SDK\libraries\Snap.Hutao.Plugin.Packaging\Snap.Hutao.Plugin.Packaging.csproj" GlobalPropertiesToRemove="CsWinRTComponent" />
   </ItemGroup>
@@ -402,7 +404,16 @@
   <Import Project="Build\ReadyToRun.targets" />
   <Import Project="Build\BundledImages.targets" />
   <Import Project="Build\AotPublish.targets" />
-  <Import Project="Build\DatabaseSchema.targets" />
+  <!-- ProjectReference builds the database hosts first. Refresh generated items after
+       reference resolution because MSBuild may have evaluated the globs earlier. -->
+  <Target Name="RefreshDatabaseArtifacts" AfterTargets="ResolveReferences" BeforeTargets="PrepareResourceNames;MarkupCompilePass1;CoreCompile" DependsOnTargets="ResolveProjectReferences" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <Compile Remove="Model/Entity/Database/Compiled/**/*.cs;Core/Database/Schema/DatabaseMigrations.g.cs" />
+      <Compile Include="Model/Entity/Database/Compiled/**/*.cs;Core/Database/Schema/DatabaseMigrations.g.cs" />
+      <_DatabaseSchemaSql Include="Core/Database/Schema/*.sql" />
+      <EmbeddedResource Include="@(_DatabaseSchemaSql)" LogicalName="Hutao.Database.Schema.%(_DatabaseSchemaSql.Filename)%(_DatabaseSchemaSql.Extension)" />
+    </ItemGroup>
+  </Target>
   <!-- GC imporvement -->
   <Sdk Name="PublishWithSatoriGC" Version="11.0.2-satori.46795369130.1" />
 </Project>

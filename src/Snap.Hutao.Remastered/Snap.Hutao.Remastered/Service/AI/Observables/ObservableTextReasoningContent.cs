@@ -7,6 +7,7 @@ using Microsoft.Extensions.AI;
 
 namespace Snap.Hutao.Remastered.Service.AI.Observables;
 
+[WinRT.GeneratedBindableCustomProperty]
 internal sealed partial class ObservableTextReasoningContent : ObservableAIContent
 {
     [ObservableProperty]

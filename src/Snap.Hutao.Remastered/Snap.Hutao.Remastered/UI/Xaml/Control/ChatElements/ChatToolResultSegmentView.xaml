@@ -87,7 +87,9 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <snuxcc:ChatObjectSegmentView Value="{Binding}" />
+                                <Grid>
+                                    <snuxcc:ChatObjectSegmentView Value="{Binding}" />
+                                </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

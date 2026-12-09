@@ -25,10 +25,12 @@
         <snuxd:EmptyObjectToVisibilityConverter x:Key="ToolApprovalRequestVisibilityConverter"/>
 
         <DataTemplate x:Key="ToolApprovalRequestTemplate" x:DataType="snv:AgentConversationViewModel">
-            <snuxcc:ChatToolApprovalRequestSegmentView
-                ApproveCommand="{x:Bind ApproveToolApprovalCommand, Mode=OneWay}"
-                DenyCommand="{x:Bind DenyToolApprovalCommand, Mode=OneWay}"
-                ToolApprovalRequest="{x:Bind ToolApprovalRequest, Mode=OneWay}"/>
+            <Grid>
+                <snuxcc:ChatToolApprovalRequestSegmentView
+                    ApproveCommand="{Binding ApproveToolApprovalCommand, Mode=OneWay}"
+                    DenyCommand="{Binding DenyToolApprovalCommand, Mode=OneWay}"
+                    ToolApprovalRequest="{Binding ToolApprovalRequest, Mode=OneWay}"/>
+            </Grid>
         </DataTemplate>
 
         <DataTemplate x:Key="AgentModelPickerTemplate" x:DataType="snv:AgentViewModel">
@@ -40,8 +42,8 @@
                         Header="{snuxm:ResourceString Name=UIXamlPagesAgentPageLabelModelProviderProfile}">
                         <mxi:Interaction.Behaviors>
                             <snuxb:SelectorSelectedItemBindingWorkaroundBehavior
-                                ItemsSource="{x:Bind Settings.ModelProviderProfiles, Mode=OneWay}"
-                                SelectedItem="{x:Bind Conversations.CurrentItem.ModelProviderProfile, Mode=TwoWay}"/>
+                                ItemsSource="{Binding Settings.ModelProviderProfiles, Mode=OneWay}"
+                                SelectedItem="{Binding Conversations.CurrentItem.ModelProviderProfile, Mode=TwoWay}"/>
                         </mxi:Interaction.Behaviors>
                     </ComboBox>
                 </snuxc:SizeRestrictedContentControl>
@@ -52,8 +54,8 @@
                         Header="{snuxm:ResourceString Name=UIXamlPagesAgentPageLabelModelProfile}">
                         <mxi:Interaction.Behaviors>
                             <snuxb:SelectorSelectedItemBindingWorkaroundBehavior
-                                ItemsSource="{x:Bind Conversations.CurrentItem.ModelProviderProfile.ModelProfiles, Mode=OneWay}"
-                                SelectedItem="{x:Bind Conversations.CurrentItem.ModelProfile, Mode=TwoWay}"/>
+                                ItemsSource="{Binding Conversations.CurrentItem.ModelProviderProfile.ModelProfiles, Mode=OneWay}"
+                                SelectedItem="{Binding Conversations.CurrentItem.ModelProfile, Mode=TwoWay}"/>
                         </mxi:Interaction.Behaviors>
                     </ComboBox>
                 </snuxc:SizeRestrictedContentControl>
@@ -547,7 +549,9 @@
                         ItemsSource="{x:Bind ViewModel.Conversations.CurrentItem.Messages, Mode=OneWay}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="snao:ObservableChatMessage">
-                                <snuxcc:ChatMessageView Margin="0,0,0,8" Message="{x:Bind Mode=OneWay}"/>
+                                <Grid Margin="0,0,0,8">
+                                    <snuxcc:ChatMessageView Message="{Binding Mode=OneWay}"/>
+                                </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                         <ItemsControl.ItemsPanel>
@@ -574,10 +578,10 @@
                         IsSpellCheckEnabled="False"
                         PlaceholderText="{snuxm:ResourceString Name=UIXamlPagesAgentPageLabelPlaceholder}"
                         Style="{StaticResource AgentInputTextBoxStyle}"
-                        Text="{x:Bind ViewModel.Conversations.CurrentItem.InputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        Text="{Binding Conversations.CurrentItem.InputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         TextWrapping="Wrap">
                         <mxi:Interaction.Behaviors>
-                            <snuxb:SubmitOnEnterTextBoxBehavior Command="{x:Bind ViewModel.Conversations.CurrentItem.SendMessageCommand, Mode=OneWay}"/>
+                            <snuxb:SubmitOnEnterTextBoxBehavior Command="{Binding Conversations.CurrentItem.SendMessageCommand, Mode=OneWay}"/>
                         </mxi:Interaction.Behaviors>
                     </snuxc:AgentInputTextBox>
                 </StackPanel>

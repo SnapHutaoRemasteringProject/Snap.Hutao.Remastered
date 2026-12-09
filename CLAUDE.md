@@ -503,18 +503,19 @@ the build fails with `CS9275`); write a normal constructor in that case.
 - Runtime C# scripting was removed with user authorization. Roslyn workspace/EF design-time
   packages belong to the database generation host, not the application runtime. Keep the
   production query/model generation entry in `scripts/Generate-DatabaseAot.ps1`.
-- Current local validation uses SDK 11.0.100; all .NET/EF 11 package references share
-  `HutaoDotNetPackageVersion=11.*` in the repository's `Directory.Packages.props` (last validated resolution
-  to 11.0.0). The build rejects an EF version different from the generated schema metadata;
-  regenerate schema/model/query output after dependency changes. No separate pinned dotnet-ef
-  tool is needed: the generation project directly uses the official EF design services. At the user's
-  request, use Debug for builds and Native AOT publishes; do not build Release. The database
-  generation script defaults to Debug. Neither configuration alone selects Native AOT.
+- The .NET SDK is the build toolchain; the target framework/runtime and EF Core NuGet
+  packages have their own version numbering. Root `Directory.Packages.props` uses one
+  shared `HutaoDotNetPackageVersion=11.*` for the .NET and EF packages. Retain this floating
+  policy, without a separate EF version property, SDK pin or generated-version gate.
+  `dotnet-ef` is optional; its tools must match the EF runtime major version
+  ([official guidance](https://learn.microsoft.com/en-us/ef/core/get-started/overview/install)).
+  Our hosts call EF Design services directly, so no separate CLI tool is required.
+  At the user's request, use Debug for local builds and Native AOT validation.
 - Database startup uses `DatabaseSchema.Upgrade`, not EF's runtime migration discovery. Generated
   SQL is derived from the 48 registered migration snapshots, including restored published
   migration `20261022144006_MakeBackpackEquippedAvatarIdNullable`; migration source changes require
-  regeneration through `src/Snap.Hutao.Remastered/Snap.Hutao.Database.Schema`. Do not edit the generated SQL/catalog.
-  The build validates source fingerprints; runtime validates SQL hashes, history and foreign keys
+  regeneration through the application build or `scripts/Generate-DatabaseAot.ps1`. Do not edit the generated SQL/catalog.
+  The schema host regenerates SQL on build; runtime validates SQL hashes, history and foreign keys
   within one write transaction. See [database implementation and verification](https://snaphutaorp.org/en/development/maintainers/database-aot).
 - AOT development/validation projects live under `src/Snap.Hutao.Remastered` and are included
   in the solution. Their purpose, commands and standard EF AOT migration alternatives are
@@ -523,12 +524,13 @@ the build fails with `CS9275`); write a normal constructor in that case.
   retain package-specific asset/publish metadata in the projects. Do not reintroduce inline versions.
   The user removed the two standalone AotSmoke test projects. Keep the production generation
   projects and their verification entry points; do not describe removed native JSON checks as current tests.
-  For this central-management change the user explicitly requested no restore/build validation;
-  dependency review and upgrades are manual.
-- Regenerate the Native AOT EF model/accessors and official query interceptors
-  with `scripts/Generate-DatabaseAot.ps1`; `-Check -Native` checks for stale output and runs the real
-  production data host as a Windows native executable. `GenerateEfQueries=true` is only a bootstrap
-  option for generation: ordinary builds and acceptance must include the interceptors. Keep database
+  Floating versions are intentional; restore normally, or use --force-evaluate to refresh them.
+- Build-only ProjectReferences order the application after Model and Model after Schema.
+  Each host owns its generation step, and the app refreshes generated inputs after reference resolution. When changing
+  migrations, models, queries, persistence DTOs or EF dependencies, build the app or run
+  `scripts/Generate-DatabaseAot.ps1` and include the generated changes in the commit.
+  `-Check -Native` checks generated content and runs the actual native data host. `GenerateEfModel=true`
+  and `GenerateEfQueries=true` are internal bootstrap flags; acceptance uses the full model and interceptors. Keep database
   filtering/ordering in SQL; captured gacha enum parameters use `long` numeric comparisons because
   rc.3 otherwise dynamically constructs enum type mappings. Never edit generated output by hand.
 - External persistence Fixtures and their generator/check commands were removed at the user's

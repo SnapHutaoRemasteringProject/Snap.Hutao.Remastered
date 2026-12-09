@@ -29,7 +29,9 @@
         <snuxd:EmptyStringToVisibilityConverter x:Key="ErrorMetadataVisibilityConverter" />
 
         <DataTemplate x:Key="TextContentTemplate" x:DataType="snsao:ObservableTextContent">
-            <snuxcc:ChatMarkdownSegmentView Margin="1,0,0,0" Markdown="{x:Bind Text, Mode=OneWay}" />
+            <Grid Margin="1,0,0,0">
+                <snuxcc:ChatMarkdownSegmentView Markdown="{Binding Text, Mode=OneWay}" />
+            </Grid>
         </DataTemplate>
 
         <DataTemplate x:Key="ReasoningContentTemplate" x:DataType="snsao:ObservableTextReasoningContent">
@@ -39,17 +41,21 @@
                 Header="{x:Bind IsCompleted, Mode=OneWay, Converter={StaticResource ReasoningContentTitleConverter}}"
                 IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}">
                 <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <snuxcc:ChatMarkdownSegmentView Markdown="{x:Bind Text, Mode=OneWay}" MarkdownOpacity="0.7" />
+                    <snuxcc:ChatMarkdownSegmentView Markdown="{Binding Text, Mode=OneWay}" MarkdownOpacity="0.7" />
                 </ScrollViewer>
             </Expander>
         </DataTemplate>
 
         <DataTemplate x:Key="ToolCallContentTemplate" x:DataType="snsao:ObservableToolCallContent">
-            <snuxcc:ChatToolCallSegmentView ToolCall="{x:Bind Mode=OneWay}" />
+            <Grid>
+                <snuxcc:ChatToolCallSegmentView ToolCall="{Binding Mode=OneWay}" />
+            </Grid>
         </DataTemplate>
 
         <DataTemplate x:Key="ToolResultContentTemplate" x:DataType="snsao:ObservableToolResultContent">
-            <snuxcc:ChatToolResultSegmentView ToolResult="{x:Bind Mode=OneWay}" />
+            <Grid>
+                <snuxcc:ChatToolResultSegmentView ToolResult="{Binding Mode=OneWay}" />
+            </Grid>
         </DataTemplate>
 
         <DataTemplate x:Key="UsageContentTemplate" x:DataType="snsao:ObservableUsageContent">
@@ -166,7 +172,9 @@
         </DataTemplate>
 
         <DataTemplate x:Key="FallbackContentTemplate">
-            <snuxcc:ChatObjectSegmentView Value="{Binding}" />
+            <Grid>
+                <snuxcc:ChatObjectSegmentView Value="{Binding}" />
+            </Grid>
         </DataTemplate>
 
         <snuxcc:ChatContentTemplateSelector

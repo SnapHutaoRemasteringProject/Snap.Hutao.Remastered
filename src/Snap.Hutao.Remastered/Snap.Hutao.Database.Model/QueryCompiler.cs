@@ -19,7 +19,7 @@ using System.Security.Cryptography;
 
 namespace Snap.Hutao.Remastered.DatabaseTooling;
 
-#pragma warning disable EF1001 // Design-only adapter pinned to EF 11; same internal services used by dotnet-ef. Excluded from native compilation.
+#pragma warning disable EF1001 // Design-only adapter targeting EF 11; same internal services used by dotnet-ef. Excluded from native compilation.
 
 [EntityFrameworkInternal]
 internal static class QueryCompiler
@@ -103,7 +103,7 @@ internal static class QueryCompiler
                 if (!File.Exists(path) || File.ReadAllText(path).Replace("\r\n", "\n") != code)
                     throw new InvalidOperationException("Outdated generated EF file: " + path);
             }
-            else
+            else if (!File.Exists(path) || File.ReadAllText(path).Replace("\r\n", "\n") != code)
             {
                 File.WriteAllText(path, code, new UTF8Encoding(false));
             }

@@ -8,6 +8,7 @@
 		<Nullable>enable</Nullable>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<IsPackable>false</IsPackable>
+		<DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
 		<InterceptorsNamespaces>$(InterceptorsNamespaces);Microsoft.EntityFrameworkCore.GeneratedInterceptors</InterceptorsNamespaces>
 		<!-- Explicit experimental API opt-in in the design-time host. -->
 		<NoWarn>$(NoWarn);EF9100</NoWarn>
@@ -17,7 +18,9 @@
 		<DefineConstants>$(DefineConstants);HUTAO_NATIVEAOT</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup>
+		<ProjectReference Include="../Snap.Hutao.Database.Schema/Snap.Hutao.Database.Schema.csproj" ReferenceOutputAssembly="false" Private="false" PrivateAssets="all" ExcludeAssets="all" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishSelfContained;PublishAot;PublishTrimmed;PublishReadyToRun;CsWinRTComponent;GenerateEfModel;GenerateEfQueries;OutDir;OutputPath;IntermediateOutputPath" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+		<PackageReference Include="protobuf-net.Core" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" IncludeAssets="all" />
 		<PackageReference Include="CommunityToolkit.Mvvm" />
 		<PackageReference Include="Microsoft.VisualStudio.Validation" />
@@ -46,13 +49,55 @@
 		<AdditionalFiles Include="$(ApplicationSource)/IdentityStructs.json;$(ApplicationSource)/Resource/Localization/SH.resx" />
 		<EmbeddedResource Include="$(ApplicationSource)/Resource/Localization/SH.resx" LogicalName="Snap.Hutao.Remastered.Resource.Localization.SH.resources" />
 	</ItemGroup>
+	<PropertyGroup Condition="'$(GenerateEfModel)' == 'true'">
+		<DefineConstants>$(DefineConstants);HUTAO_EF_MODEL_BOOTSTRAP</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(GenerateEfModel)' == 'true'">
+		<Compile Remove="$(ApplicationSource)/Model/Entity/Database/Compiled/*.cs;DatabaseVerification.cs;BusinessQueriesVerification.cs" />
+	</ItemGroup>
 	<ItemGroup Condition="'$(GenerateEfQueries)' == 'true'">
 		<Compile Remove="$(ApplicationSource)/Model/Entity/Database/Compiled/*EFInterceptors*.cs" />
 	</ItemGroup>
 	<ItemGroup>
 		<Compile Include="$(ApplicationSource)/Service/Abstraction/IAppService.cs;$(ApplicationSource)/Service/Abstraction/IAppInfrastructureService.cs;$(ApplicationSource)/Service/Abstraction/IRepository.cs;$(ApplicationSource)/Service/Abstraction/Repository*.cs;$(ApplicationSource)/Service/Abstraction/ServiceScopeExtension.cs;$(ApplicationSource)/Core/Database/DbSetExtension.cs;$(ApplicationSource)/Web/Hutao/GachaLog/GachaItem.cs;$(ApplicationSource)/Core/ExceptionService/HutaoException.cs;$(ApplicationSource)/Service/Achievement/*Repository.cs;$(ApplicationSource)/Service/Backpack/*Repository.cs;$(ApplicationSource)/Service/Cultivation/*Repository.cs;$(ApplicationSource)/Service/GachaLog/*Repository.cs;$(ApplicationSource)/Service/AvatarInfo/*Repository.cs;$(ApplicationSource)/Service/DailyNote/*Repository.cs;$(ApplicationSource)/Service/Inventory/*Repository.cs;$(ApplicationSource)/Service/SpiralAbyss/*Repository.cs;$(ApplicationSource)/Service/RoleCombat/*Repository.cs;$(ApplicationSource)/Service/HardChallenge/*Repository.cs;$(ApplicationSource)/Service/User/*Repository.cs;$(ApplicationSource)/Service/Hutao/AvatarStrategyRepository.cs;$(ApplicationSource)/Service/Hutao/IAvatarStrategyRepository.cs" Link="Production/Repositories/%(Filename)%(Extension)" />
 	</ItemGroup>
-	<Import Project="../Snap.Hutao.Remastered/Build/DatabaseSchema.targets" />
+	<ItemGroup>
+		<EmbeddedResource Include="$(ApplicationSource)/Core/Database/Schema/*.sql" LogicalName="Hutao.Database.Schema.%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<!-- Build the design host twice in isolated intermediate/output directories.
+	     The first build does not consume old generated code; the second consumes
+	     the new model but not old interceptors. The outer build verifies compilation
+	     of the complete generated model and queries. -->
+	<Target Name="CollectDatabaseModelInputs" DependsOnTargets="ResolveProjectReferences">
+		<MakeDir Directories="$(IntermediateOutputPath)" />
+		<WriteLinesToFile File="$(IntermediateOutputPath)DatabaseModel.inputs" Lines="@(Compile->'%(FullPath)');@(AdditionalFiles->'%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+	</Target>
+	<Target Name="GenerateDatabaseModelAndQueries"
+	        DependsOnTargets="CollectDatabaseModelInputs"
+	        Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipDatabaseGeneration)' != 'true' and '$(GenerateEfModel)' != 'true' and '$(GenerateEfQueries)' != 'true' and '$(PublishAot)' != 'true'"
+	        Inputs="@(Compile);@(AdditionalFiles);$(MSBuildAllProjects);$(ProjectAssetsFile);$(IntermediateOutputPath)DatabaseModel.inputs"
+	        Outputs="$(IntermediateOutputPath)DatabaseModel.stamp">
+		<PropertyGroup>
+			<_DatabaseRepository>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '../../..'))</_DatabaseRepository>
+			<_ModelBootstrapDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'model-bootstrap'))</_ModelBootstrapDir>
+			<_QueryBootstrapDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'query-bootstrap'))</_QueryBootstrapDir>
+		</PropertyGroup>
+		<MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Build" Properties="GenerateEfModel=true;BuildProjectReferences=false;SkipDatabaseGeneration=true;IntermediateOutputPath=$(_ModelBootstrapDir)obj/;OutputPath=$(_ModelBootstrapDir)bin/;OutDir=$(_ModelBootstrapDir)bin/" />
+		<Exec Command="dotnet &quot;$(_ModelBootstrapDir)bin/$(AssemblyName).dll&quot; --generate-model &quot;$(_DatabaseRepository)&quot;" />
+		<MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Build" Properties="GenerateEfQueries=true;BuildProjectReferences=false;SkipDatabaseGeneration=true;IntermediateOutputPath=$(_QueryBootstrapDir)obj/;OutputPath=$(_QueryBootstrapDir)bin/;OutDir=$(_QueryBootstrapDir)bin/" />
+		<Exec Command="dotnet &quot;$(_QueryBootstrapDir)bin/$(AssemblyName).dll&quot; --generate-queries &quot;$(_DatabaseRepository)&quot;" />
+		<Touch Files="$(IntermediateOutputPath)DatabaseModel.stamp" AlwaysCreate="true" />
+	</Target>
+	<Target Name="RefreshDatabaseArtifacts" AfterTargets="ResolveReferences" BeforeTargets="PrepareResourceNames;CoreCompile" DependsOnTargets="ResolveProjectReferences;GenerateDatabaseModelAndQueries" Condition="'$(DesignTimeBuild)' != 'true' and '$(GenerateEfModel)' != 'true' and '$(GenerateEfQueries)' != 'true'">
+		<ItemGroup>
+			<Compile Remove="$(ApplicationSource)/Model/Entity/Database/Compiled/*.cs;$(ApplicationSource)/Core/Database/Schema/DatabaseMigrations.g.cs" />
+			<Compile Include="$(ApplicationSource)/Model/Entity/Database/Compiled/*.cs;$(ApplicationSource)/Core/Database/Schema/DatabaseMigrations.g.cs" />
+			<EmbeddedResource Remove="$(ApplicationSource)/Core/Database/Schema/*.sql" />
+			<_DatabaseSchemaSql Include="$(ApplicationSource)/Core/Database/Schema/*.sql" />
+			<EmbeddedResource Include="@(_DatabaseSchemaSql)" LogicalName="Hutao.Database.Schema.%(_DatabaseSchemaSql.Filename)%(_DatabaseSchemaSql.Extension)" />
+		</ItemGroup>
+	</Target>
 	<Target Name="ConfigureDatabaseModelSourceRoot" BeforeTargets="CoreCompile">
 		<!-- Keep real MSBuild ProjectDir for EF; override only the linked resource generator input. -->
 		<WriteLinesToFile File="$(IntermediateOutputPath)DatabaseModel.globalconfig" Lines="is_global = true;global_level = 200;build_property.ProjectDir = $([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/$(ApplicationSource)'))/" Overwrite="true" WriteOnlyWhenDifferent="true" />

@@ -16,7 +16,7 @@ public sealed partial class AccountInsightsWindow
     {
         try
         {
-            ChartsPanel.Children.Add(CreateChart(series));
+            chartsPanel.Children.Add(CreateChart(series));
         }
         catch (Exception exception)
         {
