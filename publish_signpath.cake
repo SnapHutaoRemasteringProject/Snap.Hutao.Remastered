@@ -30,9 +30,14 @@ if (GitHubActions.IsRunningOnGitHubActions)
     GitHubActions.Commands.SetOutputParameter("version", version);
 }
 
-// SignPath's release certificate subject. The MSIX Identity Publisher must match it
-// so SignPath can sign the package; the loose ZIP and Setup.exe do not carry it.
-const string signPathPublisher = "CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US";
+// The MSIX Identity Publisher must match the signing certificate subject. The
+// loose ZIP and Setup.exe do not carry it.
+var signingPolicy = Argument("signingPolicy", "release-signing");
+var signPathPublisher = signingPolicy == "test-signing"
+    // SignPath test certificate "Test certificate 2026" for Snap.Hutao.Remastered [OSS].
+    ? "CN=Test certificate for 'Snap.Hutao.Remastered [OSS]'"
+    : "CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US";
+Information($"Signing policy: {signingPolicy}");
 
 // Windows SDK
 

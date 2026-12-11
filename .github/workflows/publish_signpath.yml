@@ -55,7 +55,7 @@ jobs:
       - name: Build and zip
         id: build
         shell: pwsh
-        run: dotnet tool restore && dotnet cake publish_signpath.cake --publishAot=true --target=BuildAndZip
+        run: dotnet tool restore && dotnet cake publish_signpath.cake --publishAot=true --signingPolicy=${{ inputs.signing_policy }} --target=BuildAndZip
 
       - name: Upload Native AOT symbols
         uses: actions/upload-artifact@v7
@@ -89,7 +89,7 @@ jobs:
       - name: Package installer and MSIX from signed files
         id: package
         shell: pwsh
-        run: dotnet cake publish_signpath.cake --publishAot=true --target=PackageFromSigned --signedZipDir="${{ github.workspace }}/src/output/signed-zip"
+        run: dotnet cake publish_signpath.cake --publishAot=true --signingPolicy=${{ inputs.signing_policy }} --target=PackageFromSigned --signedZipDir="${{ github.workspace }}/src/output/signed-zip"
 
       - name: Upload unsigned installer
         id: upload-installer
