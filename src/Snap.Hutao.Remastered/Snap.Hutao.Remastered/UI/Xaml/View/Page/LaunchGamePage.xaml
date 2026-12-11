@@ -1052,21 +1052,25 @@
                                     <RepositionThemeTransition IsStaggeringEnabled="False"/>
                                 </StackPanel.ChildrenTransitions>
 
-                                <!--  帧率  -->
+                                <!--  渲染  -->
                                 <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                                     <Border Style="{ThemeResource AcrylicBorderCardStyle}">
                                         <cwc:SettingsExpander
-                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupFrameRateDescription}"
-                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupFrameRateHeader}"
-                                            HeaderIcon="{shuxm:FontIcon Glyph={StaticResource FontIconContentSpeedHigh}}"
-                                            IsExpanded="True"
-                                            shuxc:SettingsExpanderHelper.IsItemsEnabled="{x:Bind DataContext.LaunchOptions.IsSetTargetFrameRateEnabled.Value, Mode=OneWay}">
-                                            <wl:LiquidGlassToggleSwitch
-                                                MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
-                                                shuxcth:ControlMaterialState.IsManaged="True"
-                                                IsOn="{x:Bind DataContext.LaunchOptions.IsSetTargetFrameRateEnabled.Value, Mode=TwoWay}"
-                                                ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameHotSwitchDescription}"/>
+                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupRenderingDescription}"
+                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupRenderingHeader}"
+                                            HeaderIcon="{shuxm:FontIcon Glyph=&#xE790;}"
+                                            IsExpanded="True">
                                             <cwc:SettingsExpander.Items>
+                                                <!--  帧率  -->
+                                                <cwc:SettingsCard
+                                                    Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupFrameRateDescription}"
+                                                    Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupFrameRateHeader}">
+                                                    <wl:LiquidGlassToggleSwitch
+                                                        MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
+                                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                                        IsOn="{x:Bind DataContext.LaunchOptions.IsSetTargetFrameRateEnabled.Value, Mode=TwoWay}"
+                                                        ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameHotSwitchDescription}"/>
+                                                </cwc:SettingsCard>
                                                 <cwc:SettingsCard>
                                                     <cwc:SettingsCard.Header>
                                                         <StackPanel
@@ -1133,26 +1137,16 @@
                                                         ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameBackgroundFpsDescription}"
                                                         Value="{x:Bind DataContext.LaunchOptions.BackgroundTargetFps.Value, Mode=TwoWay}"/>
                                                 </cwc:SettingsCard>
-                                            </cwc:SettingsExpander.Items>
-                                        </cwc:SettingsExpander>
-                                    </Border>
-                                </Border>
-
-                                <!--  视野  -->
-                                <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
-                                    <Border Style="{ThemeResource AcrylicBorderCardStyle}">
-                                        <cwc:SettingsExpander
-                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupFieldOfViewDescription}"
-                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupFieldOfViewHeader}"
-                                            HeaderIcon="{shuxm:FontIcon Glyph=&#xE890;}"
-                                            IsExpanded="True"
-                                            shuxc:SettingsExpanderHelper.IsItemsEnabled="{x:Bind DataContext.LaunchOptions.IsSetFieldOfViewEnabled.Value, Mode=OneWay}">
-                                            <wl:LiquidGlassToggleSwitch
-                                                MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
-                                                shuxcth:ControlMaterialState.IsManaged="True"
-                                                IsOn="{x:Bind DataContext.LaunchOptions.IsSetFieldOfViewEnabled.Value, Mode=TwoWay}"
-                                                ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameHotSwitchDescription}"/>
-                                            <cwc:SettingsExpander.Items>
+                                                <!--  视野  -->
+                                                <cwc:SettingsCard
+                                                    Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupFieldOfViewDescription}"
+                                                    Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupFieldOfViewHeader}">
+                                                    <wl:LiquidGlassToggleSwitch
+                                                        MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
+                                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                                        IsOn="{x:Bind DataContext.LaunchOptions.IsSetFieldOfViewEnabled.Value, Mode=TwoWay}"
+                                                        ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameHotSwitchDescription}"/>
+                                                </cwc:SettingsCard>
                                                 <cwc:SettingsCard
                                                     Header="{shuxm:ResourceString Name=ViewPageLaunchGameTargetFovHeader}"
                                                     Description="{shuxm:ResourceString Name=ViewPageLaunchGameTargetFovDescription}">
@@ -1181,20 +1175,7 @@
                                                         OffContent="{shuxm:ResourceString Name=ViewPageLaunchGameDisableFogOff}"
                                                         OnContent="{shuxm:ResourceString Name=ViewPageLaunchGameDisableFogOn}"/>
                                                 </cwc:SettingsCard>
-                                            </cwc:SettingsExpander.Items>
-                                        </cwc:SettingsExpander>
-                                    </Border>
-                                </Border>
-
-                                <!--  画面  -->
-                                <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
-                                    <Border Style="{ThemeResource AcrylicBorderCardStyle}">
-                                        <cwc:SettingsExpander
-                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupVisualDescription}"
-                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupVisualHeader}"
-                                            HeaderIcon="{shuxm:FontIcon Glyph=&#xE790;}"
-                                            IsExpanded="False">
-                                            <cwc:SettingsExpander.Items>
+                                                <!--  画面  -->
                                                 <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageLaunchGameDisablePlayerPerspectiveDescription}">
                                                     <wl:LiquidGlassToggleSwitch
                                                         MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
@@ -1242,15 +1223,16 @@
                                     </Border>
                                 </Border>
 
-                                <!--  界面与输入  -->
+                                <!--  行为  -->
                                 <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                                     <Border Style="{ThemeResource AcrylicBorderCardStyle}">
                                         <cwc:SettingsExpander
-                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupInterfaceDescription}"
-                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupInterfaceHeader}"
+                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupBehaviorDescription}"
+                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupBehaviorHeader}"
                                             HeaderIcon="{shuxm:FontIcon Glyph=&#xE8FD;}"
                                             IsExpanded="False">
                                             <cwc:SettingsExpander.Items>
+                                                <!--  界面与输入  -->
                                                 <cwc:SettingsCard Description="{shuxm:ResourceString Name=ViewPageLaunchGameHideQuestBannerHotSwitchDescription}">
                                                     <cwc:SettingsCard.Header>
                                                         <StackPanel
@@ -1333,20 +1315,7 @@
                                                         shuxcth:ControlMaterialState.IsManaged="True"
                                                         IsOn="{x:Bind DataContext.LaunchOptions.GamepadHotSwitchEnabled.Value, Mode=TwoWay}"/>
                                                 </cwc:SettingsCard>
-                                            </cwc:SettingsExpander.Items>
-                                        </cwc:SettingsExpander>
-                                    </Border>
-                                </Border>
-
-                                <!--  导航与快捷键  -->
-                                <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
-                                    <Border Style="{ThemeResource AcrylicBorderCardStyle}">
-                                        <cwc:SettingsExpander
-                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupNavigationDescription}"
-                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupNavigationHeader}"
-                                            HeaderIcon="{shuxm:FontIcon Glyph=&#xE765;}"
-                                            IsExpanded="False">
-                                            <cwc:SettingsExpander.Items>
+                                                <!--  导航与快捷键  -->
                                                 <cwc:SettingsCard Description="{shuxm:ResourceString Name=ViewPageLaunchGameIslandRedirectCatherineDescription}">
                                                     <cwc:SettingsCard.Header>
                                                         <StackPanel
@@ -1462,17 +1431,46 @@
                                                         shuxcth:ControlMaterialState.IsManaged="True"
                                                         IsOn="{x:Bind DataContext.LaunchOptions.DisplayPaimon.Value, Mode=TwoWay}"/>
                                                 </cwc:SettingsCard>
+                                                <!--  实验性功能  -->
+                                                <cwc:SettingsCard
+                                                    Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandDebugModeHeader}"
+                                                    Description="{shuxm:ResourceString Name=ViewPageLaunchGameIslandDebugModeDescription}">
+                                                    <wl:LiquidGlassToggleSwitch
+                                                        MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
+                                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                                        IsOn="{x:Bind DataContext.LaunchOptions.DebugMode.Value, Mode=TwoWay}"/>
+                                                </cwc:SettingsCard>
+                                                <cwc:SettingsCard
+                                                    Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandHidePlayerInfoHeader}"
+                                                    Description="{shuxm:ResourceString Name=ViewPageLaunchGameIslandHidePlayerInfoDescription}"
+                                                    Visibility="{x:Bind DataContext.IsDeveloperAndLoggedIn, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                                                    <wl:LiquidGlassToggleSwitch
+                                                        MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
+                                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                                        IsOn="{x:Bind DataContext.LaunchOptions.HidePlayerInfo.Value, Mode=TwoWay}"/>
+                                                </cwc:SettingsCard>
+                                                <cwc:SettingsCard
+                                                    Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandFastSkipTalkHeader}"
+                                                    Description="{shuxm:ResourceString Name=ViewPageLaunchGameIslandFastSkipTalkDescription}"
+                                                    Visibility="{x:Bind DataContext.IsDeveloperAndLoggedIn, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                                                    <wl:LiquidGlassToggleSwitch
+                                                        x:Name="FastSkipTalkToggleSwitch"
+                                                        MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
+                                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                                        Checked="FastSkipTalkToggleSwitch_Toggled"
+                                                        IsOn="{x:Bind DataContext.LaunchOptions.FastSkipTalk.Value, Mode=TwoWay}"/>
+                                                </cwc:SettingsCard>
                                             </cwc:SettingsExpander.Items>
                                         </cwc:SettingsExpander>
                                     </Border>
                                 </Border>
 
-                                <!--  树脂领取  -->
+                                <!--  副本奖励  -->
                                 <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                                     <Border Style="{ThemeResource AcrylicBorderCardStyle}">
                                         <cwc:SettingsExpander
-                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupResinDescription}"
-                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupResinHeader}"
+                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupDungeonRewardDescription}"
+                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupDungeonRewardHeader}"
                                             HeaderIcon="{shuxm:FontIcon Glyph={StaticResource FontIconContentGiftboxOpen}}"
                                             IsExpanded="False">
                                             <cwc:SettingsExpander.Items>
@@ -1515,48 +1513,6 @@
                                                         shuxcth:ControlMaterialState.IsManaged="True"
                                                         IsOn="{x:Bind DataContext.LaunchOptions.ResinListItemId220007Allowed.Value, Mode=TwoWay}"
                                                         Unchecked="ResinListItemToggle_Toggled"/>
-                                                </cwc:SettingsCard>
-                                            </cwc:SettingsExpander.Items>
-                                        </cwc:SettingsExpander>
-                                    </Border>
-                                </Border>
-
-                                <!--  实验性功能  -->
-                                <Border cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
-                                    <Border Style="{ThemeResource AcrylicBorderCardStyle}">
-                                        <cwc:SettingsExpander
-                                            Description="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupExperimentalDescription}"
-                                            Header="{shuxm:ResourceString Name=ViewPageLaunchGameInjectionGroupExperimentalHeader}"
-                                            HeaderIcon="{shuxm:FontIcon Glyph={StaticResource FontIconContentDeveloperTools}}"
-                                            IsExpanded="False">
-                                            <cwc:SettingsExpander.Items>
-                                                <cwc:SettingsCard
-                                                    Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandDebugModeHeader}"
-                                                    Description="{shuxm:ResourceString Name=ViewPageLaunchGameIslandDebugModeDescription}">
-                                                    <wl:LiquidGlassToggleSwitch
-                                                        MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
-                                                        shuxcth:ControlMaterialState.IsManaged="True"
-                                                        IsOn="{x:Bind DataContext.LaunchOptions.DebugMode.Value, Mode=TwoWay}"/>
-                                                </cwc:SettingsCard>
-                                                <cwc:SettingsCard
-                                                    Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandHidePlayerInfoHeader}"
-                                                    Description="{shuxm:ResourceString Name=ViewPageLaunchGameIslandHidePlayerInfoDescription}"
-                                                    Visibility="{x:Bind DataContext.IsDeveloperAndLoggedIn, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-                                                    <wl:LiquidGlassToggleSwitch
-                                                        MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
-                                                        shuxcth:ControlMaterialState.IsManaged="True"
-                                                        IsOn="{x:Bind DataContext.LaunchOptions.HidePlayerInfo.Value, Mode=TwoWay}"/>
-                                                </cwc:SettingsCard>
-                                                <cwc:SettingsCard
-                                                    Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandFastSkipTalkHeader}"
-                                                    Description="{shuxm:ResourceString Name=ViewPageLaunchGameIslandFastSkipTalkDescription}"
-                                                    Visibility="{x:Bind DataContext.IsDeveloperAndLoggedIn, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-                                                    <wl:LiquidGlassToggleSwitch
-                                                        x:Name="FastSkipTalkToggleSwitch"
-                                                        MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
-                                                        shuxcth:ControlMaterialState.IsManaged="True"
-                                                        Checked="FastSkipTalkToggleSwitch_Toggled"
-                                                        IsOn="{x:Bind DataContext.LaunchOptions.FastSkipTalk.Value, Mode=TwoWay}"/>
                                                 </cwc:SettingsCard>
                                             </cwc:SettingsExpander.Items>
                                         </cwc:SettingsExpander>
