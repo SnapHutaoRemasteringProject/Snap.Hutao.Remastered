@@ -137,12 +137,18 @@ jobs:
         id: signed-msix
         shell: pwsh
         run: |
-          $zip = @(Get-ChildItem 'src/output/signed-msix' -Recurse -File -Filter '*.zip')
-          if ($zip.Count -ne 1) { throw "Expected exactly one signed MSIX archive, found $($zip.Count)." }
-          $extract = 'src/output/signed-msix/extracted'
-          if (Test-Path -LiteralPath $extract) { Remove-Item -LiteralPath $extract -Recurse -Force }
-          Expand-Archive -LiteralPath $zip[0].FullName -DestinationPath $extract
-          $msix = @(Get-ChildItem $extract -Recurse -File -Filter '*.msix')
+          $signedDir = 'src/output/signed-msix'
+          # The SignPath action extracts the signed ZIP by default, but handle the
+          # unextracted archive too so the step does not depend on that behavior.
+          $msix = @(Get-ChildItem $signedDir -Recurse -File -Filter '*.msix')
+          if ($msix.Count -eq 0) {
+            $zip = @(Get-ChildItem $signedDir -Recurse -File -Filter '*.zip')
+            if ($zip.Count -ne 1) { throw "Expected exactly one signed MSIX archive, found $($zip.Count)." }
+            $extract = Join-Path $signedDir 'extracted'
+            if (Test-Path -LiteralPath $extract) { Remove-Item -LiteralPath $extract -Recurse -Force }
+            Expand-Archive -LiteralPath $zip[0].FullName -DestinationPath $extract
+            $msix = @(Get-ChildItem $extract -Recurse -File -Filter '*.msix')
+          }
           if ($msix.Count -ne 1) { throw "Expected exactly one signed MSIX, found $($msix.Count)." }
           $target = Join-Path 'src/output' "Snap.Hutao.Remastered-${{ steps.build.outputs.version }}.msix"
           Copy-Item -LiteralPath $msix[0].FullName -Destination $target -Force
