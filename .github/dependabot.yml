@@ -6,7 +6,7 @@
 version: 2
 updates:
   - package-ecosystem: "nuget"
-    directory: "/src/Snap.Hutao" # Snap.Hutao.csproj
+    directory: "/src/Snap.Hutao.Remastered" # Snap.Hutao.Remastered.slnx
     target-branch: "dev"
     schedule:
       interval: "weekly"
