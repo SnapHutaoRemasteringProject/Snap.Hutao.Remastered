@@ -12,6 +12,7 @@ import "byd_material.proto";
 import "chapter.proto";
 import "combine.proto";
 import "cook_recipe.proto";
+import "cutscene.proto";
 import "display_item.proto";
 import "furniture.proto";
 import "furniture_make.proto";
@@ -88,4 +89,5 @@ message LanguageMetadata {
   repeated Weapon weapons = 34;
   repeated WeaponCurve weapon_curves = 35;
   repeated WeaponPromote weapon_promotes = 36;
+  repeated Cutscene cutscenes = 37;
 }

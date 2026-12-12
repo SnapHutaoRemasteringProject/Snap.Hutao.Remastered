@@ -531,6 +531,12 @@ enum GroupRecordType {
   GROUP_RECORD_EXPLOSION = 5;
 }
 
+enum CutsceneTraveler {
+  CUTSCENE_TRAVELER_NONE = 0;
+  CUTSCENE_TRAVELER_BOY = 1;
+  CUTSCENE_TRAVELER_GIRL = 2;
+}
+
 enum GachaType {
   GACHA_NONE = 0;
   GACHA_NEWBIE = 100;

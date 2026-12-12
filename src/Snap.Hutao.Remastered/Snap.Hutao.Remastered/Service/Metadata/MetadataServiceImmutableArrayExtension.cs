@@ -32,6 +32,11 @@ public static class MetadataServiceImmutableArrayExtension
             return metadataService.FromCacheOrSourceAsync<CookRecipe>(MetadataCategories.CookRecipe, token);
         }
 
+        public ValueTask<ImmutableArray<Cutscene>> GetCutsceneArrayAsync(CancellationToken token = default)
+        {
+            return metadataService.FromCacheOrSourceAsync<Cutscene>(MetadataCategories.Cutscene, token);
+        }
+
         public ValueTask<ImmutableArray<AchievementGoal>> GetAchievementGoalArrayAsync(CancellationToken token = default)
         {
             return metadataService.FromCacheOrSourceAsync<AchievementGoal>(MetadataCategories.AchievementGoal, token);

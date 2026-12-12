@@ -20,6 +20,7 @@ public static class MetadataCategories
     public static readonly MetadataCategory Chapter = new("Chapter");
     public static readonly MetadataCategory Combine = new("Combine");
     public static readonly MetadataCategory CookRecipe = new("CookRecipe");
+    public static readonly MetadataCategory Cutscene = new("Cutscene");
     public static readonly MetadataCategory DisplayItem = new("DisplayItem");
     public static readonly MetadataCategory GachaEvent = new("GachaEvent");
     public static readonly MetadataCategory HardChallengeSchedule = new("HardChallengeSchedule");
@@ -56,6 +57,7 @@ public static class MetadataCategories
         Chapter,
         Combine,
         CookRecipe,
+        Cutscene,
         DisplayItem,
         GachaEvent,
         HardChallengeSchedule,

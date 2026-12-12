@@ -147,4 +147,7 @@ public sealed class LanguageMetadata
 
     [ProtoMember(36)]
     public ImmutableArray<Promote> WeaponPromotes { get; init; } = [];
+
+    [ProtoMember(37)]
+    public ImmutableArray<Cutscene> Cutscenes { get; init; } = [];
 }

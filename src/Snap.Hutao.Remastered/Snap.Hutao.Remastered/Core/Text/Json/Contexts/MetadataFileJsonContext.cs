@@ -15,6 +15,7 @@ namespace Snap.Hutao.Remastered.Core.Text.Json;
 [JsonSerializable(typeof(global::System.Collections.Immutable.ImmutableArray<global::Snap.Hutao.Remastered.Model.Metadata.Chapter>), TypeInfoPropertyName = "MetadataFile005")]
 [JsonSerializable(typeof(global::System.Collections.Immutable.ImmutableArray<global::Snap.Hutao.Remastered.Model.Metadata.Combine>), TypeInfoPropertyName = "MetadataFile006")]
 [JsonSerializable(typeof(global::System.Collections.Immutable.ImmutableArray<global::Snap.Hutao.Remastered.Model.Metadata.CookRecipe>), TypeInfoPropertyName = "MetadataFile007")]
+[JsonSerializable(typeof(global::System.Collections.Immutable.ImmutableArray<global::Snap.Hutao.Remastered.Model.Metadata.Cutscene>), TypeInfoPropertyName = "MetadataFile028")]
 [JsonSerializable(typeof(global::System.Collections.Immutable.ImmutableArray<global::Snap.Hutao.Remastered.Model.Metadata.GachaEvent>), TypeInfoPropertyName = "MetadataFile008")]
 [JsonSerializable(typeof(global::System.Collections.Immutable.ImmutableArray<global::Snap.Hutao.Remastered.Model.Metadata.GrowCurve>), TypeInfoPropertyName = "MetadataFile009")]
 [JsonSerializable(typeof(global::System.Collections.Immutable.ImmutableArray<global::Snap.Hutao.Remastered.Model.Metadata.HardChallengeSchedule>), TypeInfoPropertyName = "MetadataFile010")]

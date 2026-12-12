@@ -44,6 +44,11 @@ public static class MetadataServiceContextExtension
                     arrayCookRecipeSource.CookRecipes = await metadataService.GetCookRecipeArrayAsync(token).ConfigureAwait(false);
                 }
 
+                if (context is IMetadataArrayCutsceneSource arrayCutsceneSource)
+                {
+                    arrayCutsceneSource.Cutscenes = await metadataService.GetCutsceneArrayAsync(token).ConfigureAwait(false);
+                }
+
                 if (context is IMetadataArrayGachaEventSource arrayGachaEventSource)
                 {
                     arrayGachaEventSource.GachaEvents = await metadataService.GetGachaEventArrayAsync(token).ConfigureAwait(false);

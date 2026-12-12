@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package snap.hutao.remastered.metadata;
+
+import "enums.proto";
+
+// ============================================================================
+// Cutscene
+// ============================================================================
+
+message Cutscene {
+  string path = 1;
+  int64 size = 2;
+  string md5 = 3;
+  CutsceneTraveler traveler = 4;
+  uint32 quest_id = 5;
+  uint32 chapter_id = 6;
+  int32 version_major = 7;
+  int32 version_minor = 8;
+}

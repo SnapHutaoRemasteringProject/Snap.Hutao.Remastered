@@ -24,6 +24,7 @@ internal static class ProtoCategoryTable
         new ProtoCategoryAdapter<Chapter>(MetadataCategories.Chapter, static language => language.Chapters),
         new ProtoCategoryAdapter<Combine>(MetadataCategories.Combine, static language => language.Combines),
         new ProtoCategoryAdapter<CookRecipe>(MetadataCategories.CookRecipe, static language => language.CookRecipes),
+        new ProtoCategoryAdapter<Cutscene>(MetadataCategories.Cutscene, static language => language.Cutscenes),
         new ProtoCategoryAdapter<Model.Metadata.Item.DisplayItem>(MetadataCategories.DisplayItem, static language => language.DisplayItems),
         new ProtoCategoryAdapter<GachaEvent>(MetadataCategories.GachaEvent, static language => language.GachaEvents),
         new ProtoCategoryAdapter<HardChallengeSchedule>(MetadataCategories.HardChallengeSchedule, static language => language.HardChallengeSchedules),
