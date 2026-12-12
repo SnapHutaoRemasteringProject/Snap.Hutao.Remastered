@@ -478,6 +478,38 @@
   <data name="ModelMetadataAvatarPlayerName" xml:space="preserve">
     <value>Путешественник</value>
   </data>
+  <data name="ModelMetadataCityMondstadt" xml:space="preserve">
+    <value>Мондштадт</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityLiyue" xml:space="preserve">
+    <value>Ли Юэ</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityInazuma" xml:space="preserve">
+    <value>Инадзума</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCitySumeru" xml:space="preserve">
+    <value>Сумеру</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityFontaine" xml:space="preserve">
+    <value>Фонтейн</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityNatlan" xml:space="preserve">
+    <value>Натлан</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityNodKrai" xml:space="preserve">
+    <value>Нод-Край</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCitySnezhnaya" xml:space="preserve">
+    <value>Снежная</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
   <data name="ModelMetadataFetterInfoBirthday" xml:space="preserve">
     <value>{0} {1}</value>
   </data>
