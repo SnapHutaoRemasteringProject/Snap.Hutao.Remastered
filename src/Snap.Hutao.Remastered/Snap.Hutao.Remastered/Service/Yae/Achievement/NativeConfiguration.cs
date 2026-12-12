@@ -14,6 +14,9 @@ public sealed class NativeConfiguration
     [JsonPropertyName("avatarCmdId")]
     public required uint AvatarCmdId { get; init; }
 
+    [JsonPropertyName("parentQuestCmdId")]
+    public required uint ParentQuestCmdId { get; init; }
+
     [JsonPropertyName("methodRva")]
     public required MethodRvaWrapper MethodRva { get; init; }
 }
