@@ -107,12 +107,21 @@
                                     VerticalAlignment="Bottom"
                                     Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
                                     CornerRadius="{StaticResource ControlCornerRadius}"
-                                    IsHitTestVisible="False">
-                                    <TextBlock
-                                        FontWeight="SemiBold"
-                                        Text="{x:Bind TimeDescription, Mode=OneWay}"
-                                        Visibility="{x:Bind ShouldShowTimeDescription, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"/>
+                                    IsHitTestVisible="False"
+                                    Visibility="{x:Bind ShouldShowTimeDescription, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                                    <TextBlock FontWeight="SemiBold" Text="{x:Bind TimeDescription, Mode=OneWay}"/>
                                 </Border>
+                                <ProgressBar
+                                    Height="3"
+                                    MinHeight="3"
+                                    VerticalAlignment="Bottom"
+                                    AutomationProperties.Name="{x:Bind TimeDescription, Mode=OneWay}"
+                                    Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                                    Foreground="{x:Bind ActivityRemainingBrush, Mode=OneWay}"
+                                    IsHitTestVisible="False"
+                                    Maximum="1"
+                                    Value="{x:Bind ActivityRemainingFraction, Mode=OneWay}"
+                                    Visibility="{x:Bind ShouldShowActivityRemaining, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"/>
                             </Grid>
                         </Border>
                         <!--  General Description  -->
