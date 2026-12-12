@@ -478,6 +478,38 @@
   <data name="ModelMetadataAvatarPlayerName" xml:space="preserve">
     <value>여행자</value>
   </data>
+  <data name="ModelMetadataCityMondstadt" xml:space="preserve">
+    <value>몬드</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityLiyue" xml:space="preserve">
+    <value>리월</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityInazuma" xml:space="preserve">
+    <value>이나즈마</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCitySumeru" xml:space="preserve">
+    <value>수메르</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityFontaine" xml:space="preserve">
+    <value>폰타인</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityNatlan" xml:space="preserve">
+    <value>나타</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityNodKrai" xml:space="preserve">
+    <value>노드크라이</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCitySnezhnaya" xml:space="preserve">
+    <value>스네즈나야</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
   <data name="ModelMetadataFetterInfoBirthday" xml:space="preserve">
     <value>{0}월 {1}일</value>
   </data>

@@ -478,6 +478,38 @@
   <data name="ModelMetadataAvatarPlayerName" xml:space="preserve">
     <value>旅行者</value>
   </data>
+  <data name="ModelMetadataCityMondstadt" xml:space="preserve">
+    <value>蒙德</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityLiyue" xml:space="preserve">
+    <value>璃月</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityInazuma" xml:space="preserve">
+    <value>稻妻</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCitySumeru" xml:space="preserve">
+    <value>须弥</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityFontaine" xml:space="preserve">
+    <value>枫丹</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityNatlan" xml:space="preserve">
+    <value>纳塔</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCityNodKrai" xml:space="preserve">
+    <value>挪德卡莱</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
+  <data name="ModelMetadataCitySnezhnaya" xml:space="preserve">
+    <value>至冬</value>
+    <comment>Need EXACT same string in game</comment>
+  </data>
   <data name="ModelMetadataFetterInfoBirthday" xml:space="preserve">
     <value>{0} 月 {1} 日</value>
   </data>
