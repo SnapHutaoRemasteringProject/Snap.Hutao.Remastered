@@ -438,7 +438,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   local bundle atomically. It stores the response ETag beside the bundle and sends `If-None-Match` on
   later initialization; a `304` reuses the local bundle, while a network failure or invalid publish
   keeps the previous unexpired file. Cache freshness is measured from the last successful ETag
-  validation (or bundle download when no ETag is present) and expires after 7 days; expired bundles
+  validation (or bundle download when no ETag is present) and expires after 21 days; expired bundles
   and their ETags are removed and are not used as offline fallback. A cached refresh times out after
   30 seconds; an initial download gets two minutes. Missing/invalid ETags trigger an unconditional
   refresh.
@@ -750,6 +750,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-12-12 | The proto metadata bundle cache now expires after 21 days instead of 7 (`MetadataBundleConstants.MaxCacheAge`), so an offline client keeps a validated bundle for half a normal 42-day version cycle before it is removed and the source falls back to Git. §5.5 updated. |
 | 2026-12-11 | Fixed the Dependabot NuGet entry point in `.github/dependabot.yml`: `directory` pointed at the pre-rename path `/src/Snap.Hutao` (no such directory, so no NuGet updates ran) and now points at `/src/Snap.Hutao.Remastered`, which contains `Snap.Hutao.Remastered.slnx`; removed the resolved drift row from §8. |
 | 2026-12-05 | Generalized the Native AOT XAML connector rule in §5.3 beyond wiki views: a `DataTemplate` root must stay a framework type (wrap a custom root in a single-child `Grid`), and properties bound on custom controls use classic `{Binding}` with generated bindable accessors. Fixes the 幽境危战 page crash (#435, Sentry `SNAP-HUTAO-REMASTERED-16Z`). |
 | 2026-12-05 | Inner-loop builds no longer run ReadyToRun. `PublishReadyToRun` now defaults to `false` in the csproj, so `dotnet build`, F5/MSIX deploy and the MSIX `GetPackagingOutputs` optimization path skip crossgen; Cake publish paths already pass `/p:PublishReadyToRun=true` (`build-runtime.cake`), and Native AOT passes `false`. Measured on this repo: removes ~14 s from a one-file incremental build and ~2 min from a cold R2R cache rebuild. `Build/ReadyToRun.targets` still copies R2R images to `bin` whenever the property is explicitly `true`. |
