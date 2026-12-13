@@ -82,10 +82,10 @@ public sealed partial class Announcement : AnnouncementContent
     public bool ShouldShowActivityRemaining => ShouldShowTimeDescription && ActivityRemainingFraction > 0;
 
     [JsonIgnore]
-    public double ActivityRemainingFraction => GetActivityRemainingFraction(StartTime, EndTime, DateTimeOffset.UtcNow);
+    public double ActivityRemainingFraction => AnnouncementProgress.GetRemainingFraction(StartTime, EndTime, DateTimeOffset.UtcNow);
 
     [JsonIgnore]
-    public Brush ActivityRemainingBrush => new SolidColorBrush(GetActivityRemainingColor(EndTime - DateTimeOffset.UtcNow));
+    public Brush ActivityRemainingBrush => new SolidColorBrush(AnnouncementProgress.GetRemainingColor(EndTime - DateTimeOffset.UtcNow));
 
     public string TimeFormatted
     {
@@ -169,25 +169,5 @@ public sealed partial class Announcement : AnnouncementContent
         OnPropertyChanged(nameof(ActivityRemainingFraction));
         OnPropertyChanged(nameof(ActivityRemainingBrush));
         OnPropertyChanged(nameof(ShouldShowActivityRemaining));
-    }
-
-    private static double GetActivityRemainingFraction(DateTimeOffset start, DateTimeOffset end, DateTimeOffset now)
-    {
-        if (start == default || end <= start || now < start || now >= end)
-        {
-            return 0;
-        }
-
-        return (end - now) / (end - start);
-    }
-
-    private static global::Windows.UI.Color GetActivityRemainingColor(TimeSpan remaining)
-    {
-        return remaining.TotalDays switch
-        {
-            > 7 => global::Windows.UI.Color.FromArgb(255, 71, 189, 243),
-            >= 3 => global::Windows.UI.Color.FromArgb(255, 243, 161, 59),
-            _ => global::Windows.UI.Color.FromArgb(255, 241, 92, 99),
-        };
     }
 }
