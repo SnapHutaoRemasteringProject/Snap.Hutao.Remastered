@@ -355,7 +355,13 @@
                                         shuxcth:ControlMaterialState.IsManaged="True"
                                         PlaceholderText="{shuxm:ResourceString Name=ViewPageAchievementSearchPlaceholder}"
                                         QueryIcon="{shuxm:FontIcon Glyph=&#xE721;}"
-                                        Text="{x:Bind ViewModel.SearchText, Mode=TwoWay}"/>
+                                        Text="{x:Bind ViewModel.SearchText, Mode=TwoWay}">
+                                        <mxi:Interaction.Behaviors>
+                                            <shuxb:StaticEventTriggerBehavior EventName="QuerySubmitted">
+                                                <mxi:InvokeCommandAction Command="{x:Bind ViewModel.SearchAchievementCommand, Mode=OneWay}" CommandParameter="{x:Bind ViewModel.SearchText, Mode=OneWay}"/>
+                                            </shuxb:StaticEventTriggerBehavior>
+                                        </mxi:Interaction.Behaviors>
+                                    </wl:LiquidGlassSearchBox>
                                 </shuxcth:MaterialSwap.Glass>
                             </shuxcth:MaterialSwap>
                         </CommandBar.Content>
