@@ -58,7 +58,7 @@
                     Grid.Row="0"
                     Margin="1,0,0,0"
                     IsHitTestVisible="False"
-                    Style="{ThemeResource SubtitleTextBlockStyle}"
+                    IsTextSelectionEnabled="True"
                     Text="{x:Bind ViewModel.Title, Mode=OneWay}"/>
                 <shuxvs:SophonProgressBar
                     Grid.Row="1"
@@ -89,33 +89,33 @@
 
         <wl:LiquidGlassButton
             Grid.Row="2"
-            Margin="16"
             MinWidth="120"
+            Margin="16"
             HorizontalAlignment="Right"
             VerticalAlignment="Bottom"
-            Visibility="{x:Bind GetVisibility(ViewModel.CanCancel), Mode=OneWay}"
             shuxcth:ControlMaterialState.IsManaged="True"
             Command="{x:Bind ViewModel.CancelCommand, Mode=OneWay}"
-            Content="{shuxm:ResourceString Name=ContentDialogPauseButtonText}"/>
+            Content="{shuxm:ResourceString Name=ContentDialogPauseButtonText}"
+            Visibility="{x:Bind GetVisibility(ViewModel.CanCancel), Mode=OneWay}"/>
         <wl:LiquidGlassButton
             Grid.Row="2"
-            Margin="16"
             MinWidth="120"
+            Margin="16"
             HorizontalAlignment="Right"
             VerticalAlignment="Bottom"
-            Visibility="{x:Bind GetVisibility(ViewModel.CanContinue), Mode=OneWay}"
             shuxcth:ControlMaterialState.IsManaged="True"
             Command="{x:Bind ViewModel.ContinueCommand, Mode=OneWay}"
-            Content="{shuxm:ResourceString Name=ViewModelGamePackageOperationContinueDownloadButtonText}"/>
+            Content="{shuxm:ResourceString Name=ViewModelGamePackageOperationContinueDownloadButtonText}"
+            Visibility="{x:Bind GetVisibility(ViewModel.CanContinue), Mode=OneWay}"/>
         <wl:LiquidGlassButton
             Grid.Row="2"
-            Margin="16"
             MinWidth="120"
+            Margin="16"
             HorizontalAlignment="Right"
             VerticalAlignment="Bottom"
-            Visibility="{x:Bind GetVisibility(ViewModel.IsFinished), Mode=OneWay}"
             shuxcth:ControlMaterialState.IsManaged="True"
             Command="{x:Bind CloseCommand}"
-            Content="{shuxm:ResourceString Name=ContentDialogCompletePrimaryButtonText}"/>
+            Content="{shuxm:ResourceString Name=ContentDialogCompletePrimaryButtonText}"
+            Visibility="{x:Bind GetVisibility(ViewModel.IsFinished), Mode=OneWay}"/>
     </Grid>
 </Window>
