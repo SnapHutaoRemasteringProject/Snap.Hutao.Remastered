@@ -42,6 +42,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
     private long downloadTotalBytes;
     private long installTotalBytes;
     private string? titleBeforeCancel;
+    private bool isGameProcessPaused;
 
     [GeneratedConstructor]
     public partial GamePackageOperationViewModel(IServiceProvider serviceProvider);
@@ -138,6 +139,9 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
                 break;
             case GamePackageOperationReport.RetryableFailure failure:
                 RetryableFailureProgress(failure);
+                break;
+            case GamePackageOperationReport.GameProcessRunning running:
+                GameProcessRunningProgress(running);
                 break;
         }
     }
@@ -246,7 +250,16 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
         InstallSpeed = ZeroBytesPerSecondSpeed;
         InstallRemainingTime = UnknownRemainingTime;
         IsRetryableFailure = false;
-        Title = reset.Title;
+        if (isGameProcessPaused)
+        {
+            // Keep the pause and its message; show the new phase title once Continue resumes.
+            titleBeforeCancel = reset.Title;
+        }
+        else
+        {
+            Title = reset.Title;
+        }
+
         RefreshUI();
     }
 
@@ -265,6 +278,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
         IsFinished = true;
         IsRetryableFailure = false;
         IsCanceling = false;
+        isGameProcessPaused = false;
         RefreshUI();
     }
 
@@ -274,17 +288,12 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
         IsFinished = true;
         IsRetryableFailure = false;
         IsCanceling = false;
+        isGameProcessPaused = false;
         RefreshUI();
     }
 
     private void RetryableFailureProgress(GamePackageOperationReport.RetryableFailure failure)
     {
-        if (!IsRetryableFailure && !IsCanceling)
-        {
-            // Continue restores this title; a game-process pause resumes without a new Reset report.
-            titleBeforeCancel = Title;
-        }
-
         Title = failure.Reason;
         IsRetryableFailure = true;
         IsCanceling = false;
@@ -294,6 +303,21 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
         InstallSpeedBytesPerSecond = 0;
         InstallSpeed = ZeroBytesPerSecondSpeed;
         InstallRemainingTime = UnknownRemainingTime;
+        RefreshUI();
+    }
+
+    private void GameProcessRunningProgress(GamePackageOperationReport.GameProcessRunning running)
+    {
+        if (!isGameProcessPaused && !IsCanceling)
+        {
+            titleBeforeCancel = Title;
+        }
+
+        // Shown as the paused state: a phase Reset clears IsRetryableFailure but keeps IsCanceling, so Continue stays.
+        isGameProcessPaused = true;
+        Title = running.Reason;
+        IsRetryableFailure = false;
+        IsCanceling = true;
         RefreshUI();
     }
 
@@ -374,6 +398,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
 
         IsCanceling = false;
         IsRetryableFailure = false;
+        isGameProcessPaused = false;
         Title = titleBeforeCancel ?? Title;
         await gamePackageService.ContinueOperationAsync().ConfigureAwait(true);
     }

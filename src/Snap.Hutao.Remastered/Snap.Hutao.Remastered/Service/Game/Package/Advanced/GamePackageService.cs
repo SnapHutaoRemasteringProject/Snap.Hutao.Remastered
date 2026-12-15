@@ -55,6 +55,8 @@ public sealed partial class GamePackageService : IGamePackageService
     private TaskCompletionSource? operationTcs;
     private TaskCompletionSource? continueTcs;
     private AsyncManualResetEvent? operationResumeEvent;
+    private IProgress<GamePackageOperationReport>? operationProgress;
+    private bool isGameProcessPaused;
 
     [GeneratedConstructor]
     public partial GamePackageService(IServiceProvider serviceProvider);
@@ -136,6 +138,12 @@ public sealed partial class GamePackageService : IGamePackageService
                 });
 
             await taskContext.SwitchToBackgroundAsync();
+
+            lock (operationStateLock)
+            {
+                operationProgress = progress;
+                isGameProcessPaused = false;
+            }
 
             _ = window.CloseTask.ContinueWith(static (_, state) =>
             {
@@ -255,6 +263,12 @@ public sealed partial class GamePackageService : IGamePackageService
                         {
                             operationResumeEvent = null;
                         }
+
+                        if (ReferenceEquals(operationProgress, progress))
+                        {
+                            operationProgress = null;
+                            isGameProcessPaused = false;
+                        }
                     }
                 }
             }
@@ -274,15 +288,35 @@ public sealed partial class GamePackageService : IGamePackageService
         return ValueTask.CompletedTask;
     }
 
-    public ValueTask ContinueOperationAsync()
+    public async ValueTask ContinueOperationAsync()
     {
+        bool isPaused;
+        IProgress<GamePackageOperationReport>? progress;
         lock (operationStateLock)
         {
+            isPaused = isGameProcessPaused;
+            progress = operationProgress;
+        }
+
+        if (isPaused)
+        {
+            // Release the writers only once the game process is gone.
+            ITaskContext taskContext = serviceProvider.GetRequiredService<ITaskContext>();
+            bool isGameRunning = await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false);
+            await taskContext.SwitchToBackgroundAsync();
+            if (isGameRunning)
+            {
+                progress?.Report(new GamePackageOperationReport.GameProcessRunning(SH.ServicePackageAdvancedGameIsRunning));
+                return;
+            }
+        }
+
+        lock (operationStateLock)
+        {
+            isGameProcessPaused = false;
             operationResumeEvent?.Set();
             continueTcs?.TrySetResult();
         }
-
-        return ValueTask.CompletedTask;
     }
 
     private async Task KillGameProcessAsync(ITaskContext taskContext)
@@ -301,19 +335,26 @@ public sealed partial class GamePackageService : IGamePackageService
         }
     }
 
-    private static async Task WatchGameProcessAsync(ITaskContext taskContext, IProgress<GamePackageOperationReport> progress, AsyncManualResetEvent resumeEvent, CancellationToken token)
+    private async Task WatchGameProcessAsync(ITaskContext taskContext, IProgress<GamePackageOperationReport> progress, AsyncManualResetEvent resumeEvent, CancellationToken token)
     {
         try
         {
-            bool recheck = false;
             while (true)
             {
-                if (!recheck)
+                await Task.Delay(GameProcessWatchInterval, token).ConfigureAwait(false);
+
+                bool isPaused;
+                lock (operationStateLock)
                 {
-                    await Task.Delay(GameProcessWatchInterval, token).ConfigureAwait(false);
+                    isPaused = isGameProcessPaused;
                 }
 
-                recheck = false;
+                // While paused, ContinueOperationAsync decides when to release the writers.
+                if (isPaused)
+                {
+                    continue;
+                }
+
                 bool isGameRunning = await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false);
                 await taskContext.SwitchToBackgroundAsync();
                 token.ThrowIfCancellationRequested();
@@ -322,13 +363,14 @@ public sealed partial class GamePackageService : IGamePackageService
                     continue;
                 }
 
-                // Hold the writers at their next WaitForExecutionAsync until the user continues.
-                resumeEvent.Reset();
-                progress.Report(new GamePackageOperationReport.RetryableFailure(SH.ServicePackageAdvancedGameIsRunning));
-                await resumeEvent.WaitAsync().WaitAsync(token).ConfigureAwait(false);
+                // Hold the writers at their next WaitForExecutionAsync.
+                lock (operationStateLock)
+                {
+                    isGameProcessPaused = true;
+                    resumeEvent.Reset();
+                }
 
-                // Check again before the writers get far: the game may still be running.
-                recheck = true;
+                progress.Report(new GamePackageOperationReport.GameProcessRunning(SH.ServicePackageAdvancedGameIsRunning));
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
