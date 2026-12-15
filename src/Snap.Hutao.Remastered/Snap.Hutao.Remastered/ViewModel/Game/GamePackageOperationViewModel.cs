@@ -279,6 +279,12 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
 
     private void RetryableFailureProgress(GamePackageOperationReport.RetryableFailure failure)
     {
+        if (!IsRetryableFailure && !IsCanceling)
+        {
+            // Continue restores this title; a game-process pause resumes without a new Reset report.
+            titleBeforeCancel = Title;
+        }
+
         Title = failure.Reason;
         IsRetryableFailure = true;
         IsCanceling = false;
