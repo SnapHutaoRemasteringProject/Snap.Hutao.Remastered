@@ -1270,6 +1270,9 @@
   <data name="ServiceMetadataDecoding" xml:space="preserve">
     <value>正在解析元数据</value>
   </data>
+  <data name="ServicePackageAdvancedGameIsRunning" xml:space="preserve">
+    <value>游戏进程正在运行，无法修改游戏文件。请先完全退出游戏（游戏窗口关闭后进程可能仍在后台运行，可在启动游戏页面结束游戏进程），然后重试</value>
+  </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>游戏资源操作已取消</value>
   </data>

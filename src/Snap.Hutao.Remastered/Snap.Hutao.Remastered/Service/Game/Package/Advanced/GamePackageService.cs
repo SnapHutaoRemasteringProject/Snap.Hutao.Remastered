@@ -37,6 +37,10 @@ public sealed partial class GamePackageService : IGamePackageService
 {
     public const string HttpClientName = "SophonChunkRateLimited";
 
+    // HRESULT_FROM_WIN32(ERROR_SHARING_VIOLATION) and HRESULT_FROM_WIN32(ERROR_LOCK_VIOLATION)
+    private const int SharingViolationHResult = unchecked((int)0x80070020);
+    private const int LockViolationHResult = unchecked((int)0x80070021);
+
     private readonly GamePackageServiceOperationInformationTraits informationTraits;
     private readonly IMemoryStreamFactory memoryStreamFactory;
     private readonly IHttpClientFactory httpClientFactory;
@@ -64,6 +68,20 @@ public sealed partial class GamePackageService : IGamePackageService
                 return false;
             }
         }
+
+        // Update and Verify write into the existing installation; a running game keeps its asset files open.
+        if (operationContext.Kind is GamePackageOperationKind.Update or GamePackageOperationKind.Verify)
+        {
+            ITaskContext checkTaskContext = serviceProvider.GetRequiredService<ITaskContext>();
+            bool isGameRunning = await GameLifeCycle.IsGameRunningAsync(checkTaskContext).ConfigureAwait(false);
+            await checkTaskContext.SwitchToBackgroundAsync();
+            if (isGameRunning)
+            {
+                serviceProvider.GetRequiredService<IMessenger>().Send(InfoBarMessage.Warning(SH.ServicePackageAdvancedGameIsRunning));
+                return false;
+            }
+        }
+
         await StopOperationAsync().ConfigureAwait(false);
 
         CancellationTokenSource operationCtsLocal = new();
@@ -163,6 +181,14 @@ public sealed partial class GamePackageService : IGamePackageService
                             {
                                 messageBuilder.AppendLine(ex.Message);
                             }
+
+                            // A file-in-use failure usually means the game (possibly a leftover background process) holds the asset files.
+                            if (ex is IOException { HResult: SharingViolationHResult or LockViolationHResult } && await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false))
+                            {
+                                messageBuilder.Insert(0, SH.ServicePackageAdvancedGameIsRunning + Environment.NewLine);
+                            }
+
+                            await taskContext.SwitchToBackgroundAsync();
 
                             progress.Report(new GamePackageOperationReport.RetryableFailure(messageBuilder.ToString().Trim()));
 

@@ -1225,6 +1225,9 @@ Space Available: {2}</value>
   <data name="ServiceMetadataVersionNotSupported" xml:space="preserve">
     <value>Your Snap Hutao is outdated. Please update as soon as possible.</value>
   </data>
+  <data name="ServicePackageAdvancedGameIsRunning" xml:space="preserve">
+    <value>The game process is running, so game files cannot be modified. Fully exit the game first (the process can stay in the background after the window closes; you can end it from the Launch Game page), then try again</value>
+  </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>Game resource operation canceled</value>
   </data>
