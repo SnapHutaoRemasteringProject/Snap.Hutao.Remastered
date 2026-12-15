@@ -1,6 +1,7 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
+using CommunityToolkit.Mvvm.Input;
 using Snap.Hutao.Remastered.Core.DependencyInjection.Abstraction;
 using Snap.Hutao.Remastered.Core.Diagnostics;
 using Snap.Hutao.Remastered.Core.IO.Compression.Zstandard;
@@ -79,7 +80,13 @@ public sealed partial class GamePackageService : IGamePackageService
             await checkTaskContext.SwitchToBackgroundAsync();
             if (isGameRunning)
             {
-                serviceProvider.GetRequiredService<IMessenger>().Send(InfoBarMessage.Warning(SH.ServicePackageAdvancedGameIsRunning));
+                // A leftover background process never exits by itself, so offer to end it here.
+                AsyncRelayCommand killCommand = new(() => KillGameProcessAsync(checkTaskContext));
+                serviceProvider.GetRequiredService<IMessenger>().Send(InfoBarMessage.Warning(
+                    SH.ServicePackageAdvancedGameIsRunningTitle,
+                    SH.ServicePackageAdvancedGameIsRunning,
+                    SH.ViewPageLaunchGameKillGameProcessAction,
+                    killCommand));
                 return false;
             }
         }
@@ -276,6 +283,22 @@ public sealed partial class GamePackageService : IGamePackageService
         }
 
         return ValueTask.CompletedTask;
+    }
+
+    private async Task KillGameProcessAsync(ITaskContext taskContext)
+    {
+        try
+        {
+            // TryKillGameProcessAsync reports its own failures, such as access denied.
+            if (await GameLifeCycle.TryKillGameProcessAsync(taskContext).ConfigureAwait(false))
+            {
+                serviceProvider.GetRequiredService<IMessenger>().Send(InfoBarMessage.Information(SH.ServiceGameLaunchPhaseProcessExited));
+            }
+        }
+        catch (Exception ex)
+        {
+            serviceProvider.GetRequiredService<IMessenger>().Send(InfoBarMessage.Error(ex));
+        }
     }
 
     private static async Task WatchGameProcessAsync(ITaskContext taskContext, IProgress<GamePackageOperationReport> progress, AsyncManualResetEvent resumeEvent, CancellationToken token)
