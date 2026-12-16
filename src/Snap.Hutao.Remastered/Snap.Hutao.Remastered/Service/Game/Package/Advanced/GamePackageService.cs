@@ -1,12 +1,13 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
-using CommunityToolkit.Mvvm.Input;
+using Snap.Hutao.Remastered.Core.LifeCycle;
 using Snap.Hutao.Remastered.Core.DependencyInjection.Abstraction;
 using Snap.Hutao.Remastered.Core.Diagnostics;
 using Snap.Hutao.Remastered.Core.IO.Compression.Zstandard;
 using Snap.Hutao.Remastered.Core.IO.Hashing;
 using Snap.Hutao.Remastered.Core.Threading.RateLimiting;
+using Snap.Hutao.Remastered.Factory.ContentDialog;
 using Snap.Hutao.Remastered.Factory.IO;
 using Snap.Hutao.Remastered.Factory.Progress;
 using Snap.Hutao.Remastered.Service.Game.FileSystem;
@@ -82,14 +83,18 @@ public sealed partial class GamePackageService : IGamePackageService
             await checkTaskContext.SwitchToBackgroundAsync();
             if (isGameRunning)
             {
-                // A leftover background process never exits by itself, so offer to end it here.
-                AsyncRelayCommand killCommand = new(() => KillGameProcessAsync(checkTaskContext));
-                serviceProvider.GetRequiredService<IMessenger>().Send(InfoBarMessage.Warning(
-                    SH.ServicePackageAdvancedGameIsRunningTitle,
-                    SH.ServicePackageAdvancedGameIsRunning,
-                    SH.ViewPageLaunchGameKillGameProcessAction,
-                    killCommand));
-                return false;
+                // A leftover background process never exits by itself, so offer to end it here and go on.
+                ICurrentXamlWindowReference windowReference = serviceProvider.GetRequiredService<ICurrentXamlWindowReference>();
+                await checkTaskContext.SwitchToMainThreadAsync();
+                Microsoft.UI.Xaml.XamlRoot? xamlRoot = windowReference.XamlRoot;
+                Microsoft.UI.Xaml.ElementTheme theme = xamlRoot is null ? Microsoft.UI.Xaml.ElementTheme.Default : windowReference.RequestedTheme;
+                IContentDialogFactory contentDialogFactory = serviceProvider.GetRequiredService<IContentDialogFactory>();
+                bool isEnded = await GameProcessRunningDialog.ShowAndTryEndProcessAsync(contentDialogFactory, xamlRoot, theme, isMainWindow: true).ConfigureAwait(false);
+                await checkTaskContext.SwitchToBackgroundAsync();
+                if (!isEnded)
+                {
+                    return false;
+                }
             }
         }
 
@@ -316,22 +321,6 @@ public sealed partial class GamePackageService : IGamePackageService
             isGameProcessPaused = false;
             operationResumeEvent?.Set();
             continueTcs?.TrySetResult();
-        }
-    }
-
-    private async Task KillGameProcessAsync(ITaskContext taskContext)
-    {
-        try
-        {
-            // TryKillGameProcessAsync reports its own failures, such as access denied.
-            if (await GameLifeCycle.TryKillGameProcessAsync(taskContext).ConfigureAwait(false))
-            {
-                serviceProvider.GetRequiredService<IMessenger>().Send(InfoBarMessage.Information(SH.ServiceGameLaunchPhaseProcessExited));
-            }
-        }
-        catch (Exception ex)
-        {
-            serviceProvider.GetRequiredService<IMessenger>().Send(InfoBarMessage.Error(ex));
         }
     }
 

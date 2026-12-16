@@ -3,9 +3,11 @@
 
 using CommunityToolkit.Common;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.UI.Xaml;
 using Snap.Hutao.Remastered.Core;
 using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Core.Logging;
+using Snap.Hutao.Remastered.Factory.ContentDialog;
 using Snap.Hutao.Remastered.Service;
 using Snap.Hutao.Remastered.Service.Game.Package.Advanced;
 using System.Collections.Frozen;
@@ -31,6 +33,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
     private readonly ILogger<GamePackageOperationViewModel> logger;
     private readonly IGamePackageService gamePackageService;
     private readonly ITaskContext taskContext;
+    private readonly IContentDialogFactory contentDialogFactory;
     private readonly CancellationTokenSource lifetimeCts = new();
 
     private long bytesDownloadedSinceLastUpdate;
@@ -43,6 +46,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
     private long installTotalBytes;
     private string? titleBeforeCancel;
     private bool isGameProcessPaused;
+    private bool isGameProcessDialogShowing;
 
     [GeneratedConstructor]
     public partial GamePackageOperationViewModel(IServiceProvider serviceProvider);
@@ -373,6 +377,35 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
                     InstallRemainingTime = UnknownRemainingTime;
                 });
             }
+        }
+    }
+
+    /// <summary>Offers to end the game process that paused the operation, and resumes once it is gone.</summary>
+    public async Task ShowGameProcessRunningDialogAsync(XamlRoot xamlRoot, ElementTheme theme)
+    {
+        if (isGameProcessDialogShowing)
+        {
+            return;
+        }
+
+        isGameProcessDialogShowing = true;
+        try
+        {
+            bool isEnded = await GameProcessRunningDialog.ShowAndTryEndProcessAsync(contentDialogFactory, xamlRoot, theme, isMainWindow: false).ConfigureAwait(false);
+            await taskContext.SwitchToMainThreadAsync();
+            if (isEnded && isGameProcessPaused && !IsFinished)
+            {
+                await ContinueAsync().ConfigureAwait(true);
+            }
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+        }
+        finally
+        {
+            await taskContext.SwitchToMainThreadAsync();
+            isGameProcessDialogShowing = false;
         }
     }
 

@@ -1274,7 +1274,7 @@
     <value>游戏进程正在运行</value>
   </data>
   <data name="ServicePackageAdvancedGameIsRunning" xml:space="preserve">
-    <value>游戏进程正在运行，无法修改游戏文件。请先完全退出游戏（游戏窗口关闭后进程可能仍在后台运行，可在启动游戏页面结束游戏进程），然后重试</value>
+    <value>游戏进程正在运行，无法修改游戏文件。游戏窗口关闭后，进程可能仍在后台运行。结束游戏进程后即可继续；也可以取消，完全退出游戏后再试</value>
   </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>游戏资源操作已取消</value>

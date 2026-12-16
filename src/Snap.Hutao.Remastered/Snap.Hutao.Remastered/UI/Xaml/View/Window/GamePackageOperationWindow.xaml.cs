@@ -83,6 +83,12 @@ public sealed partial class GamePackageOperationWindow : Microsoft.UI.Xaml.Windo
         GamePackageOperationViewModel? viewModel = RootGrid.DataContext<GamePackageOperationViewModel>();
         viewModel?.HandleProgressUpdate(status);
         UpdateSpeedGraphsSafely(viewModel, status);
+
+        // The operation is paused for a running game: ask here, in this window, whether to end it.
+        if (status is GamePackageOperationReport.GameProcessRunning && viewModel is not null && RootGrid.XamlRoot is { } xamlRoot)
+        {
+            _ = viewModel.ShowGameProcessRunningDialogAsync(xamlRoot, RootGrid.ActualTheme);
+        }
     }
 
     [Command("CloseCommand")]
