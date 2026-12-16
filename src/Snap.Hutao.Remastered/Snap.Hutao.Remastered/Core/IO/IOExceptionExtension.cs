@@ -7,7 +7,7 @@ using System.IO;
 
 namespace Snap.Hutao.Remastered.Core.IO;
 
-public static class IOExceptionExtension
+internal static class IOExceptionExtension
 {
     extension(IOException exception)
     {

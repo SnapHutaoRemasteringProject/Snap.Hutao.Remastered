@@ -234,7 +234,7 @@ public sealed partial class GamePackageService : IGamePackageService
                             string message = FormatFailureMessage(ex);
                             if (await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false))
                             {
-                                message = SH.ServicePackageAdvancedGameIsRunning + Environment.NewLine + message;
+                                message = SH.FormatServicePackageAdvancedGameIsRunningWithFailure(message);
                             }
 
                             if (!await WaitForRetryAsync(message).ConfigureAwait(false))
@@ -374,6 +374,9 @@ public sealed partial class GamePackageService : IGamePackageService
 
                 bool isGameRunning = await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false);
                 await taskContext.SwitchToBackgroundAsync();
+
+                // The operation may have ended during the check; a finished operation must not look paused.
+                token.ThrowIfCancellationRequested();
                 if (!isGameRunning)
                 {
                     continue;
@@ -383,7 +386,7 @@ public sealed partial class GamePackageService : IGamePackageService
                 lock (operationStateLock)
                 {
                     // A resume during the check is newer than this result; do not undo it.
-                    if (generation == gameProcessResumeGeneration && !isGameProcessPaused)
+                    if (!token.IsCancellationRequested && generation == gameProcessResumeGeneration && !isGameProcessPaused)
                     {
                         // Hold the writers at their next WaitForExecutionAsync.
                         isGameProcessPaused = true;
