@@ -4,7 +4,9 @@
 using Microsoft.UI.Xaml.Controls;
 using Snap.Hutao.Remastered.Core;
 using Snap.Hutao.Remastered.Core.Diagnostics;
+using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Core.LifeCycle;
+using Snap.Hutao.Remastered.Core.Logging;
 using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Factory.ContentDialog;
 using Snap.Hutao.Remastered.Factory.Process;
@@ -254,8 +256,21 @@ public sealed partial class UpdateService : IUpdateService
                     LocalSetting.Set(SettingKeys.MirrorChyanCdk, cdk);
                     if (!isUnpackaged)
                     {
-                        await updateProgress.RunAsync(progress =>
-                            InstallMirrorMsixAsync(cdk, isAlphaPackage, result.PackageInformation?.Version, progress, token)).ConfigureAwait(false);
+                        using CancellationTokenSource lifetime = CancellationTokenSource.CreateLinkedTokenSource(token, XamlApplicationLifetime.ShutdownToken);
+                        try
+                        {
+                            await updateProgress.RunAsync(progress =>
+                                InstallMirrorMsixAsync(cdk, isAlphaPackage, result.PackageInformation?.Version, progress, lifetime.Token)).ConfigureAwait(false);
+                        }
+                        catch (OperationCanceledException) when (!token.IsCancellationRequested && XamlApplicationLifetime.ShutdownToken.IsCancellationRequested)
+                        {
+                            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateDebug("Mirror Chyan download cancelled on shutdown", "update"));
+                        }
+                        catch (HutaoException ex)
+                        {
+                            messenger.Send(InfoBarMessage.Error(ex.Message.TrimEnd()));
+                        }
+
                         return;
                     }
                 }
@@ -270,10 +285,6 @@ public sealed partial class UpdateService : IUpdateService
             catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
                 throw;
-            }
-            catch (MirrorChyanException ex)
-            {
-                messenger.Send(InfoBarMessage.Error(ex.Message));
             }
             catch (Exception ex)
             {

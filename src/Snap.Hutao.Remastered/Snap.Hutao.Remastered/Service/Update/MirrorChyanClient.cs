@@ -1,6 +1,7 @@
 // Copyright (c) Snap Hutao RP. All rights reserved.
 // Licensed under the MIT license.
 
+using Snap.Hutao.Remastered.Core.ExceptionService;
 using System.IO;
 using System.Net.Http;
 using System.Net.Http.Json;
@@ -8,13 +9,11 @@ using System.Security.Cryptography;
 
 namespace Snap.Hutao.Remastered.Service.Update;
 
-internal sealed class MirrorChyanApiException(int code) : Exception
-{
-    public int Code => code;
-}
-
 internal static class MirrorChyanClient
 {
+    public const string ApiClientName = nameof(MirrorChyanClient);
+    public const string DownloadClientName = nameof(MirrorChyanClient) + ".Download";
+
     public static async Task<MirrorChyanMsixPackage> GetPackageAsync(HttpClient client, string? cdk, bool isAlpha, CancellationToken token)
     {
         string channel = isAlpha ? "alpha" : "stable";
@@ -83,7 +82,19 @@ internal static class MirrorChyanClient
 
         if (result is { Code: not 0 })
         {
-            throw new MirrorChyanApiException(result.Code);
+            string reason = result.Code switch
+            {
+                7001 => SH.ServiceUpdateMirrorChyanExpired,
+                7002 => SH.ServiceUpdateMirrorChyanInvalid,
+                7003 => SH.ServiceUpdateMirrorChyanQuota,
+                7004 => SH.ServiceUpdateMirrorChyanMismatch,
+                7005 => SH.ServiceUpdateMirrorChyanBlocked,
+                8001 => SH.ServiceUpdateMirrorChyanMissing,
+                1001 or 8002 or 8003 or 8004 => SH.ServiceUpdateMirrorChyanParameters,
+                8009 => SH.ServiceUpdateMirrorChyanTestKey,
+                _ => SH.ServiceUpdateMirrorChyanUnknown,
+            };
+            throw HutaoException.Throw(SH.FormatServiceUpdateMirrorChyanApiError(result.Code, reason));
         }
 
         response.EnsureSuccessStatusCode();

@@ -45,6 +45,31 @@ public static partial class ServiceCollectionExtension
                 })
                 .AddHttpClients();
 
+            // The API consumes quota and the CDN URL can carry a signature. Keep both
+            // requests out of automatic retries, domain rewriting and request logging.
+            foreach (string name in new[] { MirrorChyanClient.ApiClientName, MirrorChyanClient.DownloadClientName })
+            {
+                bool download = name == MirrorChyanClient.DownloadClientName;
+                services.AddHttpClient(name, client => client.Timeout = download ? Timeout.InfiniteTimeSpan : TimeSpan.FromSeconds(15))
+                    .RemoveAllLoggers()
+                    .ConfigureAdditionalHttpMessageHandlers((handlers, _) =>
+                    {
+                        for (int i = handlers.Count - 1; i >= 0; i--)
+                        {
+                            if (handlers[i] is RetryHttpHandler or ServerDomainRedirectHandler or SentryTracingHttpMessageHandler)
+                            {
+                                handlers.RemoveAt(i);
+                            }
+                        }
+                    })
+                    .ConfigurePrimaryHttpMessageHandler((handler, _) =>
+                    {
+                        SocketsHttpHandler sockets = (SocketsHttpHandler)handler;
+                        sockets.AllowAutoRedirect = download;
+                        sockets.UseCookies = false;
+                    });
+            }
+
             services.AddHttpClient(AlphaUpdateHistoryClient.HttpClientName, client =>
             {
                 client.BaseAddress = new($"https://api.github.com/{AlphaUpdateHistoryClient.RepositoryPath}/");
