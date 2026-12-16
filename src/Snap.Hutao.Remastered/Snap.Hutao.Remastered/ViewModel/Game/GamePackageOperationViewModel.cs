@@ -381,7 +381,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
     }
 
     /// <summary>Offers to end the game process that paused the operation, and resumes once it is gone.</summary>
-    public async Task ShowGameProcessRunningDialogAsync(XamlRoot xamlRoot, ElementTheme theme)
+    internal async Task ShowGameProcessRunningDialogAsync(XamlRoot xamlRoot, ElementTheme theme)
     {
         if (isGameProcessDialogShowing)
         {
