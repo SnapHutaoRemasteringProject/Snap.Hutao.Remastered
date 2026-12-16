@@ -4,12 +4,14 @@
 using CommunityToolkit.Common;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Snap.Hutao.Remastered.Core;
 using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Core.Logging;
-using Snap.Hutao.Remastered.Factory.ContentDialog;
 using Snap.Hutao.Remastered.Service;
+using Snap.Hutao.Remastered.Service.Game;
 using Snap.Hutao.Remastered.Service.Game.Package.Advanced;
+using Snap.Hutao.Remastered.UI.Xaml.View.Dialog;
 using System.Collections.Frozen;
 using System.Diagnostics;
 
@@ -33,7 +35,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
     private readonly ILogger<GamePackageOperationViewModel> logger;
     private readonly IGamePackageService gamePackageService;
     private readonly ITaskContext taskContext;
-    private readonly IContentDialogFactory contentDialogFactory;
+    private readonly IServiceProvider serviceProvider;
     private readonly CancellationTokenSource lifetimeCts = new();
 
     private long bytesDownloadedSinceLastUpdate;
@@ -381,6 +383,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
     }
 
     /// <summary>Offers to end the game process that paused the operation, and resumes once it is gone.</summary>
+    [SuppressMessage("", "RS0030", Justification = "ContentDialogFactory and ContentDialogQueue only serve the main window; this dialog belongs to the operation window.")]
     internal async Task ShowGameProcessRunningDialogAsync(XamlRoot xamlRoot, ElementTheme theme)
     {
         if (isGameProcessDialogShowing)
@@ -391,7 +394,22 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
         isGameProcessDialogShowing = true;
         try
         {
-            bool isEnded = await GameProcessRunningDialog.ShowAndTryEndProcessAsync(contentDialogFactory, xamlRoot, theme, isMainWindow: false).ConfigureAwait(false);
+            // ContentDialogFactory and its queue only serve the main window: a dialog they create is bound to the
+            // main window's XamlRoot, which cannot be changed afterwards. This one belongs to the operation window.
+            await taskContext.SwitchToMainThreadAsync();
+            GameProcessRunningDialog dialog = new(serviceProvider)
+            {
+                XamlRoot = xamlRoot,
+                RequestedTheme = theme,
+            };
+
+            if (await dialog.ShowAsync() is not ContentDialogResult.Primary)
+            {
+                return;
+            }
+
+            // Reports its own failure, such as access denied.
+            bool isEnded = await GameLifeCycle.TryKillGameProcessAsync(taskContext).ConfigureAwait(false);
             await taskContext.SwitchToMainThreadAsync();
             if (isEnded && isGameProcessPaused && !IsFinished)
             {

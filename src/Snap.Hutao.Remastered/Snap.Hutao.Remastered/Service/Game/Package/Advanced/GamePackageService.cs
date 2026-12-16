@@ -1,9 +1,9 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
-using Snap.Hutao.Remastered.Core.LifeCycle;
 using Snap.Hutao.Remastered.Core.DependencyInjection.Abstraction;
 using Snap.Hutao.Remastered.Core.Diagnostics;
+using Snap.Hutao.Remastered.Core.IO;
 using Snap.Hutao.Remastered.Core.IO.Compression.Zstandard;
 using Snap.Hutao.Remastered.Core.IO.Hashing;
 using Snap.Hutao.Remastered.Core.Threading.RateLimiting;
@@ -15,6 +15,7 @@ using Snap.Hutao.Remastered.Service.Game.Configuration;
 using Snap.Hutao.Remastered.Service.Game.Package.Advanced.Model;
 using Snap.Hutao.Remastered.Service.Game.Package.Advanced.PackageOperation;
 using Snap.Hutao.Remastered.Service.Notification;
+using Snap.Hutao.Remastered.UI.Xaml.View.Dialog;
 using Snap.Hutao.Remastered.UI.Xaml.View.Window;
 using Snap.Hutao.Remastered.Web;
 using Snap.Hutao.Remastered.Web.Hoyolab.Downloader;
@@ -39,12 +40,6 @@ public sealed partial class GamePackageService : IGamePackageService
 {
     public const string HttpClientName = "SophonChunkRateLimited";
 
-    // HRESULT_FROM_WIN32(ERROR_SHARING_VIOLATION) and HRESULT_FROM_WIN32(ERROR_LOCK_VIOLATION)
-    private const int SharingViolationHResult = unchecked((int)0x80070020);
-    private const int LockViolationHResult = unchecked((int)0x80070021);
-
-    private static readonly TimeSpan GameProcessWatchInterval = TimeSpan.FromSeconds(2);
-
     private readonly GamePackageServiceOperationInformationTraits informationTraits;
     private readonly IMemoryStreamFactory memoryStreamFactory;
     private readonly IHttpClientFactory httpClientFactory;
@@ -58,6 +53,7 @@ public sealed partial class GamePackageService : IGamePackageService
     private AsyncManualResetEvent? operationResumeEvent;
     private IProgress<GamePackageOperationReport>? operationProgress;
     private bool isGameProcessPaused;
+    private long gameProcessResumeGeneration;
 
     [GeneratedConstructor]
     public partial GamePackageService(IServiceProvider serviceProvider);
@@ -84,17 +80,20 @@ public sealed partial class GamePackageService : IGamePackageService
             if (isGameRunning)
             {
                 // A leftover background process never exits by itself, so offer to end it here and go on.
-                ICurrentXamlWindowReference windowReference = serviceProvider.GetRequiredService<ICurrentXamlWindowReference>();
-                await checkTaskContext.SwitchToMainThreadAsync();
-                Microsoft.UI.Xaml.XamlRoot? xamlRoot = windowReference.XamlRoot;
-                Microsoft.UI.Xaml.ElementTheme theme = xamlRoot is null ? Microsoft.UI.Xaml.ElementTheme.Default : windowReference.RequestedTheme;
                 IContentDialogFactory contentDialogFactory = serviceProvider.GetRequiredService<IContentDialogFactory>();
-                bool isEnded = await GameProcessRunningDialog.ShowAndTryEndProcessAsync(contentDialogFactory, xamlRoot, theme, isMainWindow: true).ConfigureAwait(false);
-                await checkTaskContext.SwitchToBackgroundAsync();
-                if (!isEnded)
+                GameProcessRunningDialog dialog = await contentDialogFactory.CreateInstanceAsync<GameProcessRunningDialog>(serviceProvider).ConfigureAwait(false);
+                if (await contentDialogFactory.EnqueueAndShowAsync(dialog).ShowTask.ConfigureAwait(false) is not Microsoft.UI.Xaml.Controls.ContentDialogResult.Primary)
                 {
                     return false;
                 }
+
+                // Reports its own failure, such as access denied.
+                if (!await GameLifeCycle.TryKillGameProcessAsync(checkTaskContext).ConfigureAwait(false))
+                {
+                    return false;
+                }
+
+                await checkTaskContext.SwitchToBackgroundAsync();
             }
         }
 
@@ -176,6 +175,37 @@ public sealed partial class GamePackageService : IGamePackageService
                     ? WatchGameProcessAsync(taskContext, progress, operationResumeEventLocal, gameWatchCts.Token)
                     : Task.CompletedTask;
 
+                string FormatFailureMessage(Exception ex)
+                {
+                    StringBuilder messageBuilder = new();
+                    if (!HttpRequestExceptionHandling.FormatException(messageBuilder, ex, null, serverDomain))
+                    {
+                        messageBuilder.AppendLine(ex.Message);
+                    }
+
+                    return messageBuilder.ToString().Trim();
+                }
+
+                // Shows the failure with Continue; true when the user continues, false when the window closes or the operation is cancelled.
+                async ValueTask<bool> WaitForRetryAsync(string message)
+                {
+                    await taskContext.SwitchToBackgroundAsync();
+
+                    // Continue after a game-process pause also completes this signal; start each failure with a fresh one.
+                    continueTcsLocal = new(TaskCreationOptions.RunContinuationsAsynchronously);
+                    lock (operationStateLock)
+                    {
+                        continueTcs = continueTcsLocal;
+                    }
+
+                    progress.Report(new GamePackageOperationReport.RetryableFailure(message.Trim()));
+
+                    Task retryTask = continueTcsLocal.Task;
+                    Task cancelTask = Task.Delay(Timeout.Infinite, operationCtsLocal.Token);
+                    Task completedTask = await Task.WhenAny(retryTask, window.CloseTask, cancelTask).ConfigureAwait(false);
+                    return completedTask == retryTask;
+                }
+
                 try
                 {
                     while (true)
@@ -197,6 +227,22 @@ public sealed partial class GamePackageService : IGamePackageService
 
                             throw;
                         }
+                        catch (IOException ex) when (ex.IsSharingOrLockViolation())
+                        {
+                            // A file-in-use failure usually means the game (possibly a leftover background process) holds the asset files.
+                            // The game check is async, so it cannot be part of the filter.
+                            string message = FormatFailureMessage(ex);
+                            if (await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false))
+                            {
+                                message = SH.ServicePackageAdvancedGameIsRunning + Environment.NewLine + message;
+                            }
+
+                            if (!await WaitForRetryAsync(message).ConfigureAwait(false))
+                            {
+                                result = false;
+                                break;
+                            }
+                        }
                         catch (Exception ex)
                         {
                             if (ex is HttpRequestException httpRequestException && HttpRequestExceptionHandling.HttpRequestExceptionToNetworkError(httpRequestException) is Web.NetworkError.NULL)
@@ -204,34 +250,7 @@ public sealed partial class GamePackageService : IGamePackageService
                                 SentrySdk.CaptureException(ex);
                             }
 
-                            StringBuilder messageBuilder = new();
-                            if (!HttpRequestExceptionHandling.FormatException(messageBuilder, ex, null, serverDomain))
-                            {
-                                messageBuilder.AppendLine(ex.Message);
-                            }
-
-                            // A file-in-use failure usually means the game (possibly a leftover background process) holds the asset files.
-                            if (ex is IOException { HResult: SharingViolationHResult or LockViolationHResult } && await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false))
-                            {
-                                messageBuilder.Insert(0, SH.ServicePackageAdvancedGameIsRunning + Environment.NewLine);
-                            }
-
-                            await taskContext.SwitchToBackgroundAsync();
-
-                            // Continue after a game-process pause also completes this signal; start each failure with a fresh one.
-                            continueTcsLocal = new(TaskCreationOptions.RunContinuationsAsynchronously);
-                            lock (operationStateLock)
-                            {
-                                continueTcs = continueTcsLocal;
-                            }
-
-                            progress.Report(new GamePackageOperationReport.RetryableFailure(messageBuilder.ToString().Trim()));
-
-                            Task retryTask = continueTcsLocal.Task;
-                            Task closeTask = window.CloseTask;
-                            Task cancelTask = Task.Delay(Timeout.Infinite, operationCtsLocal.Token);
-                            Task completedTask = await Task.WhenAny(retryTask, closeTask, cancelTask).ConfigureAwait(false);
-                            if (completedTask != retryTask)
+                            if (!await WaitForRetryAsync(FormatFailureMessage(ex)).ConfigureAwait(false))
                             {
                                 result = false;
                                 break;
@@ -319,6 +338,7 @@ public sealed partial class GamePackageService : IGamePackageService
         lock (operationStateLock)
         {
             isGameProcessPaused = false;
+            gameProcessResumeGeneration++;
             operationResumeEvent?.Set();
             continueTcs?.TrySetResult();
         }
@@ -326,50 +346,66 @@ public sealed partial class GamePackageService : IGamePackageService
 
     private async Task WatchGameProcessAsync(ITaskContext taskContext, IProgress<GamePackageOperationReport> progress, AsyncManualResetEvent resumeEvent, CancellationToken token)
     {
-        try
+        while (!token.IsCancellationRequested)
         {
-            while (true)
+            // One failed check must not stop the watching; only the operation ending does.
+            try
             {
-                await Task.Delay(GameProcessWatchInterval, token).ConfigureAwait(false);
-
                 bool isPaused;
                 lock (operationStateLock)
                 {
                     isPaused = isGameProcessPaused;
                 }
 
-                // While paused, ContinueOperationAsync decides when to release the writers.
                 if (isPaused)
                 {
+                    // ContinueOperationAsync releases the pause only once the game has exited.
+                    await resumeEvent.WaitAsync().WaitAsync(token).ConfigureAwait(false);
                     continue;
+                }
+
+                await Task.Delay(TimeSpan.FromSeconds(2), token).ConfigureAwait(false);
+
+                long generation;
+                lock (operationStateLock)
+                {
+                    generation = gameProcessResumeGeneration;
                 }
 
                 bool isGameRunning = await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false);
                 await taskContext.SwitchToBackgroundAsync();
-                token.ThrowIfCancellationRequested();
                 if (!isGameRunning)
                 {
                     continue;
                 }
 
-                // Hold the writers at their next WaitForExecutionAsync.
+                bool isNewPause = false;
                 lock (operationStateLock)
                 {
-                    isGameProcessPaused = true;
-                    resumeEvent.Reset();
+                    // A resume during the check is newer than this result; do not undo it.
+                    if (generation == gameProcessResumeGeneration && !isGameProcessPaused)
+                    {
+                        // Hold the writers at their next WaitForExecutionAsync.
+                        isGameProcessPaused = true;
+                        resumeEvent.Reset();
+                        isNewPause = true;
+                    }
                 }
 
-                progress.Report(new GamePackageOperationReport.GameProcessRunning(SH.ServicePackageAdvancedGameIsRunning));
+                if (isNewPause)
+                {
+                    progress.Report(new GamePackageOperationReport.GameProcessRunning(SH.ServicePackageAdvancedGameIsRunning));
+                }
             }
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
-        {
-            // The operation finished, failed or was closed.
-        }
-        catch (Exception ex)
-        {
-            // Watching is best effort; never fail the operation because of it.
-            SentrySdk.CaptureException(ex);
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+                // The operation finished, failed or was closed.
+                break;
+            }
+            catch (Exception ex)
+            {
+                SentrySdk.CaptureException(ex);
+            }
         }
     }
 
