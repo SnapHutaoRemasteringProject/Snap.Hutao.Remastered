@@ -30,6 +30,8 @@ public sealed partial class UpdateService : IUpdateService
     private const string AlphaPackageName = "7f0db578-026f-4e0b-a75b-d5d06bb0a74c";
     private const string UpdaterFilename = "Snap.Hutao.Remastered.Deployment.exe";
 
+    private int updatePromptActive;
+
     // Avoid injecting services directly
     private readonly IServiceProvider serviceProvider;
 
@@ -161,7 +163,7 @@ public sealed partial class UpdateService : IUpdateService
             MsixUpdateProgress updateProgress = scope.ServiceProvider.GetRequiredService<MsixUpdateProgress>();
 
             await contentDialogFactory.TaskContext.SwitchToMainThreadAsync();
-            if (currentXamlWindowReference.Window is null)
+            if (currentXamlWindowReference.Window is null || Interlocked.Exchange(ref updatePromptActive, 1) != 0)
             {
                 return;
             }
@@ -269,6 +271,10 @@ public sealed partial class UpdateService : IUpdateService
             {
                 throw;
             }
+            catch (MirrorChyanException ex)
+            {
+                messenger.Send(InfoBarMessage.Error(ex.Message));
+            }
             catch (Exception ex)
             {
                 // Access to the path '?' is denied.
@@ -276,6 +282,10 @@ public sealed partial class UpdateService : IUpdateService
                 // The process cannot access the file '?' because it is being used by another process.
                 // 0x80070005 Attempted to perform an unauthorized operation.
                 messenger.Send(InfoBarMessage.Error(ex));
+            }
+            finally
+            {
+                Volatile.Write(ref updatePromptActive, 0);
             }
         }
     }
