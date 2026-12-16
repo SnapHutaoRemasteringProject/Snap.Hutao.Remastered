@@ -6348,49 +6348,4 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   <data name="ViewShortcutEditorWarningToolTip" xml:space="preserve">
     <value>It's recommended to use a modifier key (like Ctrl, Alt, or Win) along with it.</value>
   </data>
-  <data name="ServiceUpdateMirrorChyanApiError" xml:space="preserve">
-    <value>MirrorChyan (error {0}) — {1}</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanExpired" xml:space="preserve">
-    <value>Your CDK has expired. Renew or replace it.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanInvalid" xml:space="preserve">
-    <value>Invalid CDK. Check it and enter it again.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanQuota" xml:space="preserve">
-    <value>Daily download limit reached. Try again tomorrow.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanMismatch" xml:space="preserve">
-    <value>Use a CDK valid for this package.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanBlocked" xml:space="preserve">
-    <value>This CDK is blocked. Contact MirrorChyan support.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanMissing" xml:space="preserve">
-    <value>No package is available for this platform and channel. Try again later.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanParameters" xml:space="preserve">
-    <value>Invalid update parameters. Contact the app developers.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanTestKey" xml:space="preserve">
-    <value>Test CDKs cannot download packages. Use a regular CDK.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanUnknown" xml:space="preserve">
-    <value>Update service error. Try later or contact MirrorChyan support.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanForbidden" xml:space="preserve">
-    <value>MirrorChyan denied the request (HTTP 403). Check your CDK and remaining quota before retrying.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanNetwork" xml:space="preserve">
-    <value>MirrorChyan request failed. Check your connection and try again.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanStorage" xml:space="preserve">
-    <value>Cannot save the MirrorChyan package. Check disk space and write permissions.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanIntegrity" xml:space="preserve">
-    <value>MirrorChyan package failed SHA-256 verification. Installation stopped.</value>
-  </data>
-  <data name="ServiceUpdateMirrorChyanPackageUnavailable" xml:space="preserve">
-    <value>No valid MirrorChyan package received. Check your CDK or try again later.</value>
-  </data>
 </root>
