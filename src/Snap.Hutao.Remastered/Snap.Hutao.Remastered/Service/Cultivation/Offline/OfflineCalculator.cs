@@ -42,21 +42,19 @@ public static class OfflineCalculator
         {
             ArgumentNullException.ThrowIfNull(delta.Weapon);
 
-            // A character or weapon newer than the local metadata has no material data to calculate with.
             MetadataAvatar avatar = context.GetAvatar(delta.AvatarId);
             MetadataWeapon weapon = context.GetWeapon(delta.Weapon.Id);
-            if (UnknownMetadata.IsUnknown(avatar) || UnknownMetadata.IsUnknown(weapon))
-            {
-                continue;
-            }
 
+            // Callers pair each result with its delta by position, so an entry is never dropped.
+            // A character or weapon newer than the local metadata has no material data, and its
+            // part stays empty; callers check UnknownMetadata.IsUnknown before saving that part.
             CalculateConsumption consumption = new()
             {
                 // Since we will merge skill consume into avatar consume when saving to db
                 // We just calculate them altogether.
-                AvatarConsume = CalculateAvatarConsumption(delta, avatar),
+                AvatarConsume = UnknownMetadata.IsUnknown(avatar) ? [] : CalculateAvatarConsumption(delta, avatar),
                 AvatarSkillConsume = [],
-                WeaponConsume = CalculateWeaponConsumption(delta, weapon),
+                WeaponConsume = UnknownMetadata.IsUnknown(weapon) ? [] : CalculateWeaponConsumption(delta, weapon),
             };
 
             consumptions.Add(consumption);
