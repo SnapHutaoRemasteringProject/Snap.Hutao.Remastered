@@ -28,6 +28,12 @@ public sealed partial class WeaponTypeIconConverter : ValueConverter<WeaponType,
 
     public static Uri WeaponTypeToIconUri(WeaponType type)
     {
+        // A weapon newer than the local metadata (UnknownMetadata) has no type to show.
+        if (type is WeaponType.WEAPON_NONE)
+        {
+            return StaticResourcesEndpoints.UIIconNone;
+        }
+
         string weapon = type switch
         {
             WeaponType.WEAPON_SWORD_ONE_HAND => "01",

@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using Snap.Hutao.Remastered.Model.Intrinsic;
+using Snap.Hutao.Remastered.Model.Metadata;
 using Snap.Hutao.Remastered.Model.Metadata.Converter;
 using Snap.Hutao.Remastered.Model.Metadata.Item;
 using Snap.Hutao.Remastered.Service.AvatarInfo.Factory;
@@ -41,7 +42,10 @@ public static class OfflineCalculator
         {
             ArgumentNullException.ThrowIfNull(delta.Weapon);
 
-            if (context.GetAvatar(delta.AvatarId) is not { } avatar || context.GetWeapon(delta.Weapon.Id) is not { } weapon)
+            // A character or weapon newer than the local metadata has no material data to calculate with.
+            MetadataAvatar avatar = context.GetAvatar(delta.AvatarId);
+            MetadataWeapon weapon = context.GetWeapon(delta.Weapon.Id);
+            if (UnknownMetadata.IsUnknown(avatar) || UnknownMetadata.IsUnknown(weapon))
             {
                 continue;
             }
