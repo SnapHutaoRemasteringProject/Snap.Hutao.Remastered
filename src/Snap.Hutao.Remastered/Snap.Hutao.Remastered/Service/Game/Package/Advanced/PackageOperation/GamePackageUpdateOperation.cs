@@ -41,11 +41,16 @@ public sealed class GamePackageUpdateOperation : GamePackageOperation
 
         await PrivateVerifyAndRepairAsync(context, remoteBuild, remoteBuild.UncompressedTotalBytes, remoteBuild.TotalChunks).ConfigureAwait(false);
 
+        // The version files and the chunk cleanup are writes too: hold them while the operation is paused.
+        await context.WaitForExecutionAsync().ConfigureAwait(false);
         GameInstallationMetadataRepair.Commit(context.Operation.GameFileSystem.GameConfigurationFilePath, context.Operation.GameFileSystem.ScriptVersionFilePath, Version.Parse(remoteBuild.Tag));
 
         if (Directory.Exists(context.Operation.EffectiveChunksDirectory))
         {
             Directory.Delete(context.Operation.EffectiveChunksDirectory, true);
         }
+
+        // Only now is the update complete; reporting Finish earlier showed completion while files were still written.
+        context.Progress.Report(new GamePackageOperationReport.Finish(context.Operation.Kind));
     }
 }

@@ -5,12 +5,14 @@
 
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Snap.Hutao.Remastered.Core.Graphics;
 using Snap.Hutao.Remastered.Core.Logging;
 using Snap.Hutao.Remastered.Service.Game.Package.Advanced;
 using Snap.Hutao.Remastered.UI.Windowing;
 using Snap.Hutao.Remastered.UI.Windowing.Abstraction;
 using Snap.Hutao.Remastered.UI.Xaml.Media.Backdrop;
+using Snap.Hutao.Remastered.UI.Xaml.View.Dialog;
 using Snap.Hutao.Remastered.ViewModel.Game;
 using System.Collections.Immutable;
 using System.Diagnostics;
@@ -26,6 +28,8 @@ public sealed partial class GamePackageOperationWindow : Microsoft.UI.Xaml.Windo
     private static readonly TimeSpan SpeedGraphUpdateInterval = TimeSpan.FromMilliseconds(200);
 
     private readonly TaskCompletionSource closeTcs = new();
+    private readonly IServiceProvider scopedServiceProvider;
+    private GameProcessRunningDialog? gameProcessDialog;
     private ulong downloadMaxSpeed = 1;
     private ulong installMaxSpeed = 1;
     private long downloadSpeedGraphLastUpdateTimestamp;
@@ -57,6 +61,7 @@ public sealed partial class GamePackageOperationWindow : Microsoft.UI.Xaml.Windo
         }
 
         IServiceScope scope = serviceProvider.CreateScope();
+        scopedServiceProvider = scope.ServiceProvider;
         this.InitializeController(scope.ServiceProvider);
         RootGrid.InitializeDataContext<GamePackageOperationViewModel>(scope.ServiceProvider);
         Bindings.Update();
@@ -84,10 +89,48 @@ public sealed partial class GamePackageOperationWindow : Microsoft.UI.Xaml.Windo
         viewModel?.HandleProgressUpdate(status);
         UpdateSpeedGraphsSafely(viewModel, status);
 
-        // The operation is paused for a running game: ask here, in this window, whether to end it.
-        if (status is GamePackageOperationReport.GameProcessRunning && viewModel is not null && RootGrid.XamlRoot is { } xamlRoot)
+        switch (status)
         {
-            _ = viewModel.ShowGameProcessRunningDialogAsync(xamlRoot, RootGrid.ActualTheme);
+            // The operation is paused for a running game: ask here, in this window, whether to end it.
+            case GamePackageOperationReport.GameProcessRunning when viewModel is { IsFinished: false }:
+                _ = ShowGameProcessRunningDialogAsync(viewModel);
+                break;
+
+            // An operation that ended no longer waits for the answer.
+            case GamePackageOperationReport.Finish or GamePackageOperationReport.Abort:
+                gameProcessDialog?.Hide();
+                break;
+        }
+    }
+
+    [SuppressMessage("", "RS0030", Justification = "ContentDialogFactory and its queue serve only the main window's XamlRoot; this dialog belongs to the operation window.")]
+    private async Task ShowGameProcessRunningDialogAsync(GamePackageOperationViewModel viewModel)
+    {
+        if (gameProcessDialog is not null || RootGrid.XamlRoot is not { } xamlRoot)
+        {
+            return;
+        }
+
+        try
+        {
+            gameProcessDialog = new(scopedServiceProvider)
+            {
+                XamlRoot = xamlRoot,
+                RequestedTheme = RootGrid.ActualTheme,
+            };
+
+            if (await gameProcessDialog.ShowAsync() is ContentDialogResult.Primary && !viewModel.IsFinished)
+            {
+                await viewModel.EndGameProcessAndResumeAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+        }
+        finally
+        {
+            gameProcessDialog = null;
         }
     }
 

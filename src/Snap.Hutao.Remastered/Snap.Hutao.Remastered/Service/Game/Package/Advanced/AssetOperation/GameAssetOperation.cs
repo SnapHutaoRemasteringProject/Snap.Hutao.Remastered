@@ -197,17 +197,16 @@ public abstract partial class GameAssetOperation : IGameAssetOperation
         }
     }
 
-    protected static ValueTask DeleteAssetAsync(GamePackageServiceContext context, AssetProperty asset)
+    protected static async ValueTask DeleteAssetAsync(GamePackageServiceContext context, AssetProperty asset)
     {
-        context.CancellationToken.ThrowIfCancellationRequested();
+        // Paused operations, such as for a running game, must not delete game files either.
+        await context.WaitForExecutionAsync().ConfigureAwait(false);
         string assetPath = Path.Combine(context.Operation.EffectiveGameDirectory, asset.AssetName);
 
         if (File.Exists(assetPath))
         {
             File.Delete(assetPath);
         }
-
-        return ValueTask.CompletedTask;
     }
 
     protected static async ValueTask DownloadChunkAsync(GamePackageServiceContext context, SophonChunk sophonChunk)

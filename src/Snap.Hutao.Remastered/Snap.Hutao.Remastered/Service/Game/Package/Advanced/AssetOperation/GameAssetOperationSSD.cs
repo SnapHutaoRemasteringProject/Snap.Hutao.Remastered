@@ -168,16 +168,15 @@ public sealed partial class GameAssetOperationSSD : GameAssetOperation
         {
             token.ThrowIfCancellationRequested();
             IEnumerable<string> assetNames = manifest.Data.DeleteFilesEntries.SingleOrDefault(fd => fd.Key == manifest.OriginalTag)?.DeleteFiles.Infos.Select(i => i.Name) ?? [];
-            await Parallel.ForEachAsync(assetNames, context.ParallelOptions, (assetName, token) =>
+            await Parallel.ForEachAsync(assetNames, context.ParallelOptions, async (assetName, token) =>
             {
-                token.ThrowIfCancellationRequested();
+                // Paused operations, such as for a running game, must not delete game files either.
+                await context.WaitForExecutionAsync().ConfigureAwait(false);
                 string assetPath = Path.Combine(context.Operation.EffectiveGameDirectory, assetName);
                 if (File.Exists(assetPath))
                 {
                     File.Delete(assetPath);
                 }
-
-                return ValueTask.CompletedTask;
             }).ConfigureAwait(false);
         }).ConfigureAwait(false);
     }

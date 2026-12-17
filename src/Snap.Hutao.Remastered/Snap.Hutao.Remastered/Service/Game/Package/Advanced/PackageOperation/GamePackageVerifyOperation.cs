@@ -12,6 +12,7 @@ public sealed class GamePackageVerifyOperation : GamePackageOperation
     {
         SophonDecodedBuild? localBuild = context.Operation.LocalBuild;
         ArgumentNullException.ThrowIfNull(localBuild);
-        await PrivateVerifyAndRepairAsync(context, localBuild, localBuild.UncompressedTotalBytes, localBuild.TotalChunks).ConfigureAwait(false);
+        bool repaired = await PrivateVerifyAndRepairAsync(context, localBuild, localBuild.UncompressedTotalBytes, localBuild.TotalChunks).ConfigureAwait(false);
+        context.Progress.Report(new GamePackageOperationReport.Finish(context.Operation.Kind, repaired));
     }
 }
