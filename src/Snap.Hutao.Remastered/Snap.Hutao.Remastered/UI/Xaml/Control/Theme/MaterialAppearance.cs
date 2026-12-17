@@ -253,7 +253,7 @@ internal static class MaterialAppearance
         ElementCompositionPreview.SetIsTranslationEnabled(element, true);
         Visual visual = ElementCompositionPreview.GetElementVisual(element);
         visual.StopAnimation("Scale");
-        visual.StopAnimation("Translation");
+        visual.Properties.StopAnimation("Translation");
         visual.Scale = scale;
         // Translation is the library's enabled XAML translation channel; unlike
         // Scale it is reset through UIElement after stopping the Visual animation.
