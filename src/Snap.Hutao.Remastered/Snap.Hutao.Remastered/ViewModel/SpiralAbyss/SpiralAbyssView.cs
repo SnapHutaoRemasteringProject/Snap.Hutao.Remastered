@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Snap.Hutao.Remastered.Model.Entity;
 using Snap.Hutao.Remastered.Model.Metadata.Tower;
 using Snap.Hutao.Remastered.Model;
+using Snap.Hutao.Remastered.Service.Metadata.ContextAbstraction;
 using Snap.Hutao.Remastered.UI.Xaml.Data;
 using Snap.Hutao.Remastered.Web.Hoyolab;
 using System.Collections.Immutable;
@@ -102,12 +103,12 @@ public sealed partial class SpiralAbyssView : ObservableObject, IEntityAccess<Sp
 
     private static ImmutableArray<RankAvatar> ToRankAvatars(ImmutableArray<Web.Hoyolab.Takumi.GameRecord.SpiralAbyss.SpiralAbyssRank> ranks, SpiralAbyssMetadataContext context)
     {
-        return [.. ranks.Where(r => r.AvatarId != 0U).Select(r => new RankAvatar(r.Value, context.IdAvatarMap[r.AvatarId]))];
+        return [.. ranks.Where(r => r.AvatarId != 0U).Select(r => new RankAvatar(r.Value, context.GetAvatar(r.AvatarId)))];
     }
 
     private static RankAvatar? ToRankAvatar(ImmutableArray<Web.Hoyolab.Takumi.GameRecord.SpiralAbyss.SpiralAbyssRank> ranks, SpiralAbyssMetadataContext context)
     {
-        return ranks.Where(r => r.AvatarId != 0U).Select(r => new RankAvatar(r.Value, context.IdAvatarMap[r.AvatarId])).SingleOrDefault();
+        return ranks.Where(r => r.AvatarId != 0U).Select(r => new RankAvatar(r.Value, context.GetAvatar(r.AvatarId))).SingleOrDefault();
     }
 
     protected override void OnPropertyChanged(PropertyChangedEventArgs e)

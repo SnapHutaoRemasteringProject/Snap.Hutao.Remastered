@@ -12,7 +12,6 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using MetadataAvatar = Snap.Hutao.Remastered.Model.Metadata.Avatar.Avatar;
-using MetadataCostume = Snap.Hutao.Remastered.Model.Metadata.Avatar.Costume;
 using MetadataSkill = Snap.Hutao.Remastered.Model.Metadata.Avatar.Skill;
 
 namespace Snap.Hutao.Remastered.Service.AvatarInfo.Factory.Builder;
@@ -22,10 +21,9 @@ public static class AvatarViewBuilderExtension
     public static TBuilder SetCostumeIconOrDefault<TBuilder>(this TBuilder builder, DetailedCharacter detailedCharacter, MetadataAvatar avatar)
         where TBuilder : IAvatarViewBuilder
     {
-        if (detailedCharacter.Costumes is [{ Id: { } id }, ..])
+        // A costume newer than the local metadata falls back to the default icon.
+        if (detailedCharacter.Costumes is [{ Id: { } id }, ..] && avatar.Costumes.SingleOrDefault(c => c.Id == id) is { } costume)
         {
-            MetadataCostume costume = avatar.Costumes.Single(c => c.Id == id);
-
             ArgumentNullException.ThrowIfNull(costume.FrontIcon);
             ArgumentNullException.ThrowIfNull(costume.SideIcon);
 

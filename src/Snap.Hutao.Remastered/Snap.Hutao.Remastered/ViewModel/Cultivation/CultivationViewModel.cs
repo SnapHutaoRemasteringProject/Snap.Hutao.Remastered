@@ -764,7 +764,7 @@ public sealed partial class CultivationViewModel : Abstraction.ViewModel
         {
             case Model.Entity.Primitive.CultivateType.AvatarAndSkill:
                 {
-                    Model.Metadata.Avatar.Avatar avatar = metadataContext.IdAvatarMap[entry.Id];
+                    Model.Metadata.Avatar.Avatar avatar = metadataContext.GetAvatar(entry.Id);
 
                     batchConsumption = OfflineCalculator.CalculateWikiAvatarConsumption(delta, avatar);
 
@@ -788,7 +788,7 @@ public sealed partial class CultivationViewModel : Abstraction.ViewModel
 
             case Model.Entity.Primitive.CultivateType.Weapon:
                 {
-                    Model.Metadata.Weapon.Weapon weapon = metadataContext.IdWeaponMap[entry.Id];
+                    Model.Metadata.Weapon.Weapon weapon = metadataContext.GetWeapon(entry.Id);
 
                     batchConsumption = OfflineCalculator.CalculateWikiWeaponConsumption(delta, weapon);
 

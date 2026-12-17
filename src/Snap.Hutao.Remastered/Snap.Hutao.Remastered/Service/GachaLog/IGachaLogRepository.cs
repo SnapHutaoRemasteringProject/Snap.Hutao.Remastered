@@ -19,6 +19,8 @@ public interface IGachaLogRepository : IRepository<GachaArchive>, IRepository<Ga
 
     void RemoveGachaItemRangeByArchiveIdAndQueryTypeNewerThanEndId(Guid archiveId, GachaType queryType, long endId);
 
+    void ReplaceGachaItemRangeByArchiveIdAndQueryTypeInRange(Guid archiveId, GachaType queryType, long fromId, long beforeId, IEnumerable<GachaItem> items);
+
     GachaArchive? GetGachaArchiveById(Guid archiveId);
 
     GachaArchive? GetGachaArchiveByUid(string uid);

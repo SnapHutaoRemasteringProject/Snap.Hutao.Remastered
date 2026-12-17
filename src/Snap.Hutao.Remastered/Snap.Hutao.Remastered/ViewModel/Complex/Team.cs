@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using System.Collections.ObjectModel;
+using Snap.Hutao.Remastered.Model.Metadata;
 using Snap.Hutao.Remastered.Model.Metadata.Avatar;
 using Snap.Hutao.Remastered.Model.Primitive;
 using Snap.Hutao.Remastered.Web.Hutao.SpiralAbyss;
@@ -19,7 +20,7 @@ public sealed partial class Team : ObservableCollection<AvatarView>
         foreach (Range range in itemSpan.Split(','))
         {
             uint id = uint.Parse(itemSpan[range], CultureInfo.InvariantCulture);
-            Add(new(idAvatarMap[id], 0));
+            Add(new(idAvatarMap.GetValueOrDefault(id) ?? UnknownMetadata.GetAvatar(id), 0));
         }
 
         foreach (AvatarView avatar in new AvatarView[4 - Count]) Add(avatar);

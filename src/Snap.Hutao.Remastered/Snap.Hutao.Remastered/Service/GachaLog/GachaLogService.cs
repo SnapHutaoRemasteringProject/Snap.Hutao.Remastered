@@ -7,6 +7,7 @@ using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Model.Entity;
 using Snap.Hutao.Remastered.Service.GachaLog.Factory;
 using Snap.Hutao.Remastered.Service.GachaLog.QueryProvider;
+using Snap.Hutao.Remastered.Service.Notification;
 using Snap.Hutao.Remastered.ViewModel.GachaLog;
 using Snap.Hutao.Remastered.Web.Hoyolab.Hk4e.Event.GachaInfo;
 using Snap.Hutao.Remastered.Web.Response;
@@ -23,6 +24,7 @@ public sealed partial class GachaLogService : IGachaLogService
     private readonly IServiceProvider serviceProvider;
     private readonly ILogger<GachaLogService> logger;
     private readonly ITaskContext taskContext;
+    private readonly IMessenger messenger;
 
     private readonly AsyncLock archivesLock = new();
     private IAdvancedDbCollectionView<GachaArchive>? archives;
@@ -224,6 +226,11 @@ public sealed partial class GachaLogService : IGachaLogService
                 // Delay between query types
                 await Task.Delay(Random.Shared.Next(1000, 2000), token).ConfigureAwait(false);
             }
+        }
+
+        if (fetchContext.MissingMetadataNames.Count > 0)
+        {
+            messenger.Send(InfoBarMessage.Warning(SH.FormatServiceGachaLogFetchMetadataMissing(string.Join(", ", fetchContext.MissingMetadataNames))));
         }
 
         return new(!fetchContext.Status.AuthKeyTimeout, fetchContext.TargetArchive);
