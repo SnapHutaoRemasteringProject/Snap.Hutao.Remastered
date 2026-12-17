@@ -259,8 +259,9 @@ public sealed partial class UpdateService : IUpdateService
                         using CancellationTokenSource lifetime = CancellationTokenSource.CreateLinkedTokenSource(token, XamlApplicationLifetime.ShutdownToken);
                         try
                         {
-                            await updateProgress.RunAsync(progress =>
-                                InstallMirrorMsixAsync(cdk, isAlphaPackage, result.PackageInformation?.Version, progress, lifetime.Token)).ConfigureAwait(false);
+                            await updateProgress.RunAsync((IProgress<DeploymentProgress> progress) =>
+                                InstallMirrorMsixAsync(cdk, isAlphaPackage, result.PackageInformation?.Version, progress, lifetime.Token),
+                                downloadProgressLimit: MirrorChyanClient.DownloadProgressLimit).ConfigureAwait(false);
                         }
                         catch (OperationCanceledException) when (!token.IsCancellationRequested && XamlApplicationLifetime.ShutdownToken.IsCancellationRequested)
                         {

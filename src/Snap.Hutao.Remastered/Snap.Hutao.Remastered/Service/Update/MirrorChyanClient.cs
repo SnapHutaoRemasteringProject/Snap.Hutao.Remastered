@@ -11,6 +11,8 @@ namespace Snap.Hutao.Remastered.Service.Update;
 
 internal static class MirrorChyanClient
 {
+    public const int BufferSize = 81920;
+    public const uint DownloadProgressLimit = 80;
     public const string ApiClientName = nameof(MirrorChyanClient);
     public const string DownloadClientName = nameof(MirrorChyanClient) + ".Download";
 
@@ -28,7 +30,7 @@ internal static class MirrorChyanClient
         throw new InvalidDataException();
     }
 
-    public static async Task DownloadAsync(HttpClient client, Uri uri, string? sha256, Stream destination, Action<uint> report, CancellationToken token)
+    public static async Task DownloadAsync(HttpClient client, Uri uri, string? sha256, Stream destination, Action<uint?> report, CancellationToken token)
     {
         if (sha256 is not { Length: 64 } || !sha256.All(Uri.IsHexDigit))
         {
@@ -47,17 +49,15 @@ internal static class MirrorChyanClient
         await using Stream input = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
         long? length = response.Content.Headers.ContentLength;
         long received = 0;
-        byte[] buffer = new byte[81920];
+        byte[] buffer = new byte[BufferSize];
         int count;
         while ((count = await input.ReadAsync(buffer, token).ConfigureAwait(false)) > 0)
         {
             hash.AppendData(buffer, 0, count);
             await destination.WriteAsync(buffer.AsMemory(0, count), token).ConfigureAwait(false);
             received += count;
-            if (length is > 0)
-            {
-                report((uint)Math.Min(80, received * 80 / length.Value));
-            }
+            // Report every write, even when the total is unknown or the percentage has not changed.
+            report(length is > 0 ? (uint)Math.Min(DownloadProgressLimit, received * DownloadProgressLimit / length.Value) : null);
         }
 
         if (received == 0 || !string.Equals(Convert.ToHexString(hash.GetHashAndReset()), sha256, StringComparison.OrdinalIgnoreCase))

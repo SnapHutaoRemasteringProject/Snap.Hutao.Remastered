@@ -39,6 +39,25 @@ public sealed partial class UpdateService
         }
     }
 
+    private static Uri GetMirrorPackageUri(MirrorChyanMsixPackage package, bool isAlpha, Version? offeredVersion)
+    {
+        if (isAlpha)
+        {
+            Version version = package.Version ?? throw new InvalidDataException();
+            if (version <= HutaoRuntime.Version || (offeredVersion is not null && version < offeredVersion))
+            {
+                throw new InvalidDataException();
+            }
+        }
+
+        if (!Uri.TryCreate(package.Url, UriKind.Absolute, out Uri? uri) || uri.Scheme != Uri.UriSchemeHttps || uri.UserInfo.Length != 0)
+        {
+            throw new InvalidDataException();
+        }
+
+        return uri;
+    }
+
     private async Task DownloadMirrorMsixAsync(string cdk, bool isAlpha, Version? offeredVersion, string path, IProgress<DeploymentProgress> progress, CancellationToken token)
     {
         try
@@ -48,21 +67,19 @@ public sealed partial class UpdateService
                 throw HutaoException.Throw(SH.ServiceUpdateMirrorChyanInvalid);
             }
 
-            await using FileStream file = new(path, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
+            await using FileStream file = new(path, FileMode.Create, FileAccess.Write, FileShare.None, MirrorChyanClient.BufferSize, useAsync: true);
             MirrorChyanMsixPackage package = await GetMirrorMsixPackageAsync(cdk.Trim(), isAlpha, token).ConfigureAwait(false);
-            if ((isAlpha && (package.Version is not { } version || version <= HutaoRuntime.Version || (offeredVersion is not null && version < offeredVersion)))
-                || !Uri.TryCreate(package.Url, UriKind.Absolute, out Uri? packageUri)
-                || packageUri.Scheme != Uri.UriSchemeHttps
-                || packageUri.UserInfo.Length != 0)
-            {
-                throw new InvalidDataException();
-            }
+            Uri packageUri = GetMirrorPackageUri(package, isAlpha, offeredVersion);
 
             using HttpClient client = serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient(MirrorChyanClient.DownloadClientName);
             using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
             timeout.CancelAfter(TimeSpan.FromMinutes(30));
             await MirrorChyanClient.DownloadAsync(client, packageUri, package.Sha256, file,
-                (uint value) => progress.Report(new DeploymentProgress { state = DeploymentProgressState.Processing, percentage = value }), timeout.Token).ConfigureAwait(false);
+                (uint? value) => progress.Report(new DeploymentProgress
+                {
+                    state = value.HasValue ? DeploymentProgressState.Processing : DeploymentProgressState.Queued,
+                    percentage = value.GetValueOrDefault(),
+                }), timeout.Token).ConfigureAwait(false);
         }
         catch (InvalidDataException)
         {
@@ -113,7 +130,8 @@ public sealed partial class UpdateService
     {
         public void Report(DeploymentProgress value)
         {
-            value.percentage = 80 + (value.percentage / 5);
+            const uint Start = MirrorChyanClient.DownloadProgressLimit;
+            value.percentage = Start + (value.percentage * (100 - Start) / 100);
             progress.Report(value);
         }
     }

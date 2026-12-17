@@ -65,7 +65,7 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
         windowsUpdate = null;
     }
 
-    public async ValueTask RunAsync(Func<IProgress<DeploymentProgress>, Task<DeploymentResult>> deploy)
+    public async ValueTask RunAsync(Func<IProgress<DeploymentProgress>, Task<DeploymentResult>> deploy, uint downloadProgressLimit = 0)
     {
         await taskContext.SwitchToMainThreadAsync();
         if (IsUpdating || XamlApplicationLifetime.Exiting)
@@ -90,7 +90,8 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
                 }
                 else if (progress.TakeLatest() is { } value)
                 {
-                    UpdateCardProgress(progressCard, value.percentage, isQueued: value.state == DeploymentProgressState.Queued);
+                    UpdateCardProgress(progressCard, value.percentage, isQueued: value.state == DeploymentProgressState.Queued,
+                        downloadActive: value.percentage < downloadProgressLimit);
                 }
             };
             progressTimer.Start();
@@ -217,7 +218,7 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
         UpdateCardProgress(card, progress, isQueued: false);
     }
 
-    private void UpdateCardProgress(GrowlHandle? progressCard, double progress, bool isQueued)
+    private void UpdateCardProgress(GrowlHandle? progressCard, double progress, bool isQueued, bool downloadActive = false)
     {
         if (progressIdleTimer is not { } idleTimer || progressCard is null || !ReferenceEquals(progressCard, card))
         {
@@ -230,16 +231,21 @@ public sealed class MsixUpdateProgress(ITaskContext taskContext)
         // percent below 100 when rounding a catalog estimate.
         double percentage = Math.Floor(progress);
         bool awaitingResult = percentage >= 100;
-        var sample = (percentage, isQueued && !awaitingResult);
+        (double, bool) sample = (percentage, isQueued && !awaitingResult);
+        // Only a fresh download sample proves bytes arrived. Repeated Windows
+        // deployment reports must not extend the wait for a result.
+        if (downloadActive || lastProgress != sample)
+        {
+            idleTimer.Stop();
+            idleTimer.Start();
+        }
+
         if (lastProgress == sample)
         {
-            // Repeated 100% reports must not extend the visible wait.
             return;
         }
 
         lastProgress = sample;
-        idleTimer.Stop();
-        idleTimer.Start();
         progressCard.Update(
             subTitle: awaitingResult ? SH.ServiceUpdateMsixAwaitingDeploymentResult : string.Empty,
             progress: percentage,

@@ -50,9 +50,9 @@ public static partial class ServiceCollectionExtension
             foreach (string name in new[] { MirrorChyanClient.ApiClientName, MirrorChyanClient.DownloadClientName })
             {
                 bool download = name == MirrorChyanClient.DownloadClientName;
-                services.AddHttpClient(name, client => client.Timeout = download ? Timeout.InfiniteTimeSpan : TimeSpan.FromSeconds(15))
+                services.AddHttpClient(name, (HttpClient client) => client.Timeout = download ? Timeout.InfiniteTimeSpan : TimeSpan.FromSeconds(15))
                     .RemoveAllLoggers()
-                    .ConfigureAdditionalHttpMessageHandlers((handlers, _) =>
+                    .ConfigureAdditionalHttpMessageHandlers((IList<DelegatingHandler> handlers, IServiceProvider _) =>
                     {
                         for (int i = handlers.Count - 1; i >= 0; i--)
                         {
@@ -62,7 +62,7 @@ public static partial class ServiceCollectionExtension
                             }
                         }
                     })
-                    .ConfigurePrimaryHttpMessageHandler((handler, _) =>
+                    .ConfigurePrimaryHttpMessageHandler((HttpMessageHandler handler, IServiceProvider _) =>
                     {
                         SocketsHttpHandler sockets = (SocketsHttpHandler)handler;
                         sockets.AllowAutoRedirect = download;
