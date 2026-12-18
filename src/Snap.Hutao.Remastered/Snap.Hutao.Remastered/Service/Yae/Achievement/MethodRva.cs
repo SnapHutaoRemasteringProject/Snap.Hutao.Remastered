@@ -23,8 +23,12 @@ public sealed class MethodRva
     [JsonPropertyName("simulatePointerClick")]
     public required uint SimulatePointerClick { get; init; }
 
+    [JsonPropertyName("toUInt16")]
+    public uint? ToUInt16 { get; init; }
+
+    // Older client configs named the 7th RVA "toInt32" even after upstream switched the hook to ToUInt16.
     [JsonPropertyName("toInt32")]
-    public required uint ToInt32 { get; init; }
+    public uint? LegacyToInt32 { get; init; }
 
     [JsonPropertyName("tcpStatePtr")]
     public required uint TcpStatePtr { get; init; }
