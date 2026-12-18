@@ -8,6 +8,8 @@ using Snap.Hutao.Remastered.Service.Metadata.ContextAbstraction;
 using Snap.Hutao.Remastered.Web.Enka;
 using Snap.Hutao.Remastered.Web.Enka.Model;
 using Snap.Hutao.Remastered.Web.Hoyolab.Takumi.Binding;
+using System.Collections.Immutable;
+using ProfilePicture = Snap.Hutao.Remastered.Model.Metadata.Avatar.ProfilePicture;
 
 namespace Snap.Hutao.Remastered.Service.User;
 
@@ -95,34 +97,28 @@ public sealed partial class ProfilePictureService : IProfilePictureService
 
         await taskContext.SwitchToMainThreadAsync();
 
-        // Most common to most rare
-        if (cache.ProfilePictureId is not 0U)
-        {
-            userGameRole.ProfilePictureIcon = context.ProfilePictures
-                .Single(p => p.Id == cache.ProfilePictureId)
-                .Icon;
+        // Game data can reference a picture before it appears in local metadata.
+        ImmutableArray<ProfilePicture> pictures = context.ProfilePictures;
+        ProfilePicture? picture = cache.ProfilePictureId is not 0U
+            ? pictures.FirstOrDefault(p => p.Id == cache.ProfilePictureId)
+            : null;
 
-            return true;
+        if (picture is null && cache.AvatarId is not 0U)
+        {
+            picture = pictures.FirstOrDefault(p => p.UnlockType is ProfilePictureUnlockBy.Avatar && p.UnlockParameter == cache.AvatarId);
         }
 
-        if (cache.AvatarId is not 0U)
+        if (picture is null && cache.CostumeId is not 0U)
         {
-            userGameRole.ProfilePictureIcon = context.ProfilePictures
-                .Single(p => p.UnlockType is ProfilePictureUnlockBy.Avatar && p.UnlockParameter == cache.AvatarId)
-                .Icon;
-
-            return true;
+            picture = pictures.FirstOrDefault(p => p.UnlockType is ProfilePictureUnlockBy.Costume && p.UnlockParameter == cache.CostumeId);
         }
 
-        if (cache.CostumeId is not 0U)
+        if (picture is null)
         {
-            userGameRole.ProfilePictureIcon = context.ProfilePictures
-                .Single(p => p.UnlockType is ProfilePictureUnlockBy.Costume && p.UnlockParameter == cache.CostumeId)
-                .Icon;
-
-            return true;
+            return false;
         }
 
-        return false;
+        userGameRole.ProfilePictureIcon = picture.Icon;
+        return true;
     }
 }
