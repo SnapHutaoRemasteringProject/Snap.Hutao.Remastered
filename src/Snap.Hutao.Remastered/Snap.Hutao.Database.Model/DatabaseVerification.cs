@@ -25,7 +25,7 @@ internal static partial class DatabaseVerification
         {
             DatabaseSchema.Upgrade(connectionString);
             using AppDbContext context = new(new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connectionString).Options);
-            Require(context.Model.GetEntityTypes().Count() == 25 && ReferenceEquals(context.Model, AppDbContextModel.Instance), "Use the real compiled 25-entity production model");
+            Require(context.Model.GetEntityTypes().Count() == 26 && ReferenceEquals(context.Model, AppDbContextModel.Instance), "Use the real compiled 26-entity production model");
             Console.WriteLine($"Dynamic code supported: {RuntimeFeature.IsDynamicCodeSupported}; compiled: {RuntimeFeature.IsDynamicCodeCompiled}; JSON reflection: {JsonSerializer.IsReflectionEnabledByDefault}.");
 #if HUTAO_NATIVEAOT
             Require(!RuntimeFeature.IsDynamicCodeSupported && !RuntimeFeature.IsDynamicCodeCompiled, "Must execute as native code");
@@ -106,7 +106,8 @@ internal static partial class DatabaseVerification
                 new AvatarStrategy { AvatarId = 10000001, ChineseStrategyId = 15 },
                 new HardChallengeEntry { Uid = "100000001", ScheduleId = 125, HardChallengeData = hardChallenge },
                 new BackpackReliquaryScoreConfig { InnerId = Guid.NewGuid(), Name = "AOT custom score", CritWeight = 1.5 },
-                new AvatarReliquaryScoreSetting { AvatarId = 10000001 }
+                new AvatarReliquaryScoreSetting { AvatarId = 10000001 },
+                new LaunchGamePresetConfig { InnerId = Guid.NewGuid(), Name = "AOT launch preset", SettingsJson = "{}" }
             ];
             context.AddRange(rows);
             Require(context.SaveChanges() == rows.Length, "Insert remaining production types");
@@ -136,6 +137,7 @@ internal static partial class DatabaseVerification
             Require(AppDbQueries.All<HardChallengeEntry>(context).Length > 0, "Materialize HardChallengeEntry");
             Require(AppDbQueries.All<BackpackReliquaryScoreConfig>(context).Length > 0, "Materialize BackpackReliquaryScoreConfig");
             Require(AppDbQueries.All<AvatarReliquaryScoreSetting>(context).Length > 0, "Materialize AvatarReliquaryScoreSetting");
+            Require(AppDbQueries.All<LaunchGamePresetConfig>(context).Length > 0, "Materialize LaunchGamePresetConfig");
             Require(!context.ChangeTracker.Entries().Any(), "Untracked queries");
             Require(AppDbQueries.GetUsers(context).Single().SToken!.ToString() == user.SToken.ToString(), "Cookie converter");
             Require(AppDbQueries.GetBackpackItems(context).Single().EquippedAvatarId is null, "Nullable scalar");
@@ -158,7 +160,7 @@ internal static partial class DatabaseVerification
             Require(AppDbQueries.GetUsers(context).Single().Aid == "updated-aid", "Update persisted");
             context.Remove(AppDbQueries.GetObjectCache(context).Single());
             Require(context.SaveChanges() == 1 && AppDbQueries.GetObjectCache(context).Length == 0, "Disconnected delete");
-            Console.WriteLine("PASS: 25 real entity types, CRUD, JSON converter CRUD, cookies, parameterized settings.");
+            Console.WriteLine("PASS: 26 real entity types, CRUD, JSON converter CRUD, cookies, parameterized settings.");
         }
         finally
         {

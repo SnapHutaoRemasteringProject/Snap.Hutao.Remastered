@@ -512,8 +512,9 @@ the build fails with `CS9275`); write a normal constructor in that case.
   Our hosts call EF Design services directly, so no separate CLI tool is required.
   At the user's request, use Debug for local builds and Native AOT validation.
 - Database startup uses `DatabaseSchema.Upgrade`, not EF's runtime migration discovery. Generated
-  SQL is derived from the 48 registered migration snapshots, including restored published
-  migration `20261022144006_MakeBackpackEquippedAvatarIdNullable`; migration source changes require
+  SQL is derived from the 49 registered migration snapshots, including restored published
+  migration `20261022144006_MakeBackpackEquippedAvatarIdNullable` and the launch preset migration
+  `20261219021228_AddLaunchGamePresetConfig`; migration source changes require
   regeneration through the application build or `scripts/Generate-DatabaseAot.ps1`. Do not edit the generated SQL/catalog.
   The schema host regenerates SQL on build; runtime validates SQL hashes, history and foreign keys
   within one write transaction. See [database implementation and verification](https://snaphutaorp.org/en/development/maintainers/database-aot).
@@ -750,6 +751,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-12-19 | Added game launch preset configs (#422): `launch_game_preset_config` stores named snapshots (`LaunchGamePresetConfig.SettingsJson`) mirrored after the backpack reliquary score config flow (`IsActive`, `InnerId`, repository/service CRUD and preset dialog). Presets cover only display/performance/window/platform/touch/injection settings; changing one of those launch options auto-saves the active preset (`LaunchGamePresetSettings.Subscribe`). The launch page preset combo applies a saved snapshot immediately and the gear dialog supports new/delete/apply. Added migration `20261219021228_AddLaunchGamePresetConfig` (49 migrations, 26 database entities) and regenerated the database SQL/catalog/model. |
 | 2026-12-12 | The proto metadata bundle cache now expires after 21 days instead of 7 (`MetadataBundleConstants.MaxCacheAge`), so an offline client keeps a validated bundle for half a normal 42-day version cycle before it is removed and the source falls back to Git. §5.5 updated. |
 | 2026-12-11 | Fixed the Dependabot NuGet entry point in `.github/dependabot.yml`: `directory` pointed at the pre-rename path `/src/Snap.Hutao` (no such directory, so no NuGet updates ran) and now points at `/src/Snap.Hutao.Remastered`, which contains `Snap.Hutao.Remastered.slnx`; removed the resolved drift row from §8. |
 | 2026-12-05 | Generalized the Native AOT XAML connector rule in §5.3 beyond wiki views: a `DataTemplate` root must stay a framework type (wrap a custom root in a single-child `Grid`), and properties bound on custom controls use classic `{Binding}` with generated bindable accessors. Fixes the 幽境危战 page crash (#435, Sentry `SNAP-HUTAO-REMASTERED-16Z`). |

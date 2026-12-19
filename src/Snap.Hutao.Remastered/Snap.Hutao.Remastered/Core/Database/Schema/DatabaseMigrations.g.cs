@@ -57,5 +57,6 @@ internal static class DatabaseMigrations
         new("20260919084443_AddBackpackItemEquippedAvatarId", "Hutao.Database.Schema.20260919084443_AddBackpackItemEquippedAvatarId.sql", "ADCD04075A2E958F009D340AB45985F720030CAF63E786E820A42B51D9D87515"),
         new("20260925133234_AddAvatarReliquaryScoreSetting", "Hutao.Database.Schema.20260925133234_AddAvatarReliquaryScoreSetting.sql", "240CBDEFA15E335DEE7D559FB6119A30630611464E1D2ECFF2956C28EEF854ED"),
         new("20261022144006_MakeBackpackEquippedAvatarIdNullable", "Hutao.Database.Schema.20261022144006_MakeBackpackEquippedAvatarIdNullable.sql", "D6FB86D16DB9893011335863CFCBD6B2E76E7F36F66877E81897BF3BD8F603D6"),
+        new("20261219021228_AddLaunchGamePresetConfig", "Hutao.Database.Schema.20261219021228_AddLaunchGamePresetConfig.sql", "780A1925941AC616E5FCAD012FF070F26C732DF313B26A4921F1D9E94210747F"),
     ];
 }

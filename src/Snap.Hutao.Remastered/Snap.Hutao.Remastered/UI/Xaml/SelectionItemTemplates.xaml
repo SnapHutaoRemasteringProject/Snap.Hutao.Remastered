@@ -29,6 +29,9 @@
     <DataTemplate x:Key="PresetDisplayNameTemplate" x:DataType="shuxvd:PresetComboItem">
         <TextBlock Text="{x:Bind DisplayName, Mode=OneTime}"/>
     </DataTemplate>
+    <DataTemplate x:Key="LaunchGamePresetNameTemplate" x:DataType="shme:LaunchGamePresetConfig">
+        <TextBlock Text="{x:Bind Name, Mode=OneTime}"/>
+    </DataTemplate>
     <DataTemplate x:Key="ScoreOptionNameTemplate" x:DataType="shva:AvatarReliquaryScoreOption">
         <TextBlock Text="{x:Bind Name, Mode=OneTime}"/>
     </DataTemplate>

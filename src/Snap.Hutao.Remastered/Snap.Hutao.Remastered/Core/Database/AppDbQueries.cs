@@ -36,6 +36,7 @@ internal static partial class AppDbQueries
         if (typeof(TEntity) == typeof(HardChallengeEntry)) return (TEntity[])(object)GetHardChallenges(context);
         if (typeof(TEntity) == typeof(BackpackReliquaryScoreConfig)) return (TEntity[])(object)GetBackpackReliquaryScoreConfigs(context);
         if (typeof(TEntity) == typeof(AvatarReliquaryScoreSetting)) return (TEntity[])(object)GetAvatarReliquaryScoreSettings(context);
+        if (typeof(TEntity) == typeof(LaunchGamePresetConfig)) return (TEntity[])(object)GetLaunchGamePresetConfigs(context);
         throw new NotSupportedException("Unregistered database entity: " + typeof(TEntity));
     }
 
@@ -187,6 +188,12 @@ internal static partial class AppDbQueries
     {
         AppDbContext context = dbContext;
         return context.AvatarReliquaryScoreSettings.AsNoTracking().ToArray();
+    }
+
+    public static LaunchGamePresetConfig[] GetLaunchGamePresetConfigs(AppDbContext dbContext)
+    {
+        AppDbContext context = dbContext;
+        return context.LaunchGamePresetConfigs.AsNoTracking().ToArray();
     }
 
     public static SettingEntry? ReadSetting(AppDbContext dbContext, string key)

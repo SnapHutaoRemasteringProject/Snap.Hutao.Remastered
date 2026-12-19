@@ -37,7 +37,7 @@ internal static class BackpackMigrationVerification
 
             string items = Items(connectionString);
             string archives = Rows(connectionString, "SELECT * FROM backpack_archives ORDER BY InnerId;");
-            string history = Rows(connectionString, "SELECT MigrationId,ProductVersion FROM __EFMigrationsHistory WHERE MigrationId!='" + Repair + "' ORDER BY MigrationId;");
+            string history = Rows(connectionString, "SELECT MigrationId,ProductVersion FROM __EFMigrationsHistory WHERE MigrationId<='" + Repair + "' AND MigrationId!='" + Repair + "' ORDER BY MigrationId;");
             string indexes = Rows(connectionString, "SELECT name,sql FROM sqlite_schema WHERE type='index' AND tbl_name='backpack_items' ORDER BY name;");
             string foreignKeys = Rows(connectionString, "PRAGMA foreign_key_list(backpack_items);");
             if (variant == "released-not-null")
@@ -52,10 +52,11 @@ internal static class BackpackMigrationVerification
                 Require(Rows(connectionString, "SELECT MigrationId,ProductVersion FROM __EFMigrationsHistory ORDER BY MigrationId;") == history, "History write failure retains complete old history");
                 Execute(connectionString, "DROP TRIGGER reject_repair;");
             }
-            Require(DatabaseSchema.Upgrade(connectionString) == (variant == "already-applied" ? 0 : 1), variant + " pending count");
+            int expectedPending = variant == "already-applied" ? 1 : 2;
+            Require(DatabaseSchema.Upgrade(connectionString) == expectedPending, variant + " pending count");
             Require(Items(connectionString) == items, variant + " complete item data retained");
             Require(Rows(connectionString, "SELECT * FROM backpack_archives ORDER BY InnerId;") == archives, variant + " archive retained");
-            Require(Rows(connectionString, "SELECT MigrationId,ProductVersion FROM __EFMigrationsHistory WHERE MigrationId!='" + Repair + "' ORDER BY MigrationId;") == history, variant + " old history and EF versions retained");
+            Require(Rows(connectionString, "SELECT MigrationId,ProductVersion FROM __EFMigrationsHistory WHERE MigrationId<='" + Repair + "' AND MigrationId!='" + Repair + "' ORDER BY MigrationId;") == history, variant + " old history and EF versions retained");
             Require(Rows(connectionString, "SELECT name,sql FROM sqlite_schema WHERE type='index' AND tbl_name='backpack_items' ORDER BY name;") == indexes, variant + " indexes retained");
             Require(Rows(connectionString, "PRAGMA foreign_key_list(backpack_items);") == foreignKeys, variant + " foreign keys retained");
             Require(Rows(connectionString, "PRAGMA foreign_key_check;") == "", variant + " foreign key check");
@@ -77,7 +78,7 @@ internal static class BackpackMigrationVerification
             Require(Rows(connectionString, "SELECT COUNT(*) FROM backpack_items;") == "2", variant + " cascade rollback restores items");
             Require(DatabaseSchema.Upgrade(connectionString) == 0, variant + " second startup no-op");
         }
-        Console.WriteLine("PASS: released NOT NULL/edited nullable 47-record databases and already-applied 48-record rc.2 history; item data, null/zero/owned states, archives, indexes, foreign keys, old EF versions and cascade rollback retained.");
+        Console.WriteLine("PASS: released NOT NULL/edited nullable 47-record databases and already-applied 48-record rc.2 history upgraded through the latest migration; item data, null/zero/owned states, archives, indexes, foreign keys, old EF versions and cascade rollback retained.");
     }
 
     private static void RestoreReleasedColumn(string connectionString)

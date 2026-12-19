@@ -225,6 +225,32 @@ internal static partial class AppDbQueries
         return context.BackpackReliquaryScoreConfigs.AsNoTracking().FirstOrDefault(c => c.InnerId == configId);
     }
 
+    public static LaunchGamePresetConfig? ActiveLaunchGamePresetConfig(AppDbContext dbContext)
+    {
+        AppDbContext context = dbContext;
+        return context.LaunchGamePresetConfigs.AsNoTracking().FirstOrDefault(c => c.IsActive);
+    }
+
+    public static LaunchGamePresetConfig[] OrderedLaunchGamePresetConfigs(AppDbContext dbContext)
+    {
+        AppDbContext context = dbContext;
+        return context.LaunchGamePresetConfigs.AsNoTracking().OrderBy(c => c.Name).ToArray();
+    }
+
+    public static LaunchGamePresetConfig[] OtherActiveLaunchGamePresetConfigs(AppDbContext dbContext, Guid configIdArgument)
+    {
+        AppDbContext context = dbContext;
+        Guid configId = configIdArgument;
+        return context.LaunchGamePresetConfigs.AsNoTracking().Where(c => c.IsActive && c.InnerId != configId).ToArray();
+    }
+
+    public static LaunchGamePresetConfig? LaunchGamePresetConfigById(AppDbContext dbContext, Guid configIdArgument)
+    {
+        AppDbContext context = dbContext;
+        Guid configId = configIdArgument;
+        return context.LaunchGamePresetConfigs.AsNoTracking().FirstOrDefault(c => c.InnerId == configId);
+    }
+
     public static SpiralAbyssEntry[] SpiralAbyssByUid(AppDbContext dbContext, string uidArgument)
     {
         AppDbContext context = dbContext;

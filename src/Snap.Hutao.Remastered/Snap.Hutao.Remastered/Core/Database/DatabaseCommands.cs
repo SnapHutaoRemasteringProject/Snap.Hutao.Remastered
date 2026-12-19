@@ -35,6 +35,7 @@ internal static partial class AppDbQueries
         if (typeof(TEntity) == typeof(GameAccount)) return "game_accounts";
         if (typeof(TEntity) == typeof(HardChallengeEntry)) return "hard_challenges";
         if (typeof(TEntity) == typeof(InventoryItem)) return "inventory_items";
+        if (typeof(TEntity) == typeof(LaunchGamePresetConfig)) return "launch_game_preset_config";
         if (typeof(TEntity) == typeof(ObjectCacheEntry)) return "object_cache";
         if (typeof(TEntity) == typeof(RoleCombatEntry)) return "role_combats";
         if (typeof(TEntity) == typeof(SettingEntry)) return "settings";

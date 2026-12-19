@@ -6,7 +6,7 @@
 | 工具 | 解决什么问题 | 输入 → 输出 | 什么时候用 |
 |---|---|---|---|
 | Snap.Hutao.Database.Schema | Native AOT 不能依赖 EF 在启动时反射发现、执行迁移 | 应用 Migrations 中的原迁移/快照 → Core/Database/Schema 下的 SQL 与迁移目录 | 增删改迁移、升级 EF 后重新生成；提交前检查和历史库对照 |
-| Snap.Hutao.Database.Model | EF 原生程序不能在运行时构造模型、编译 LINQ 查询 | 真实生产上下文/25 个实体/查询/JSON DTO → Compiled 下的模型、访问器、官方查询拦截器 | 实体映射、查询、持久化 JSON 或 EF 版本变化后生成并实际原生运行 |
+| Snap.Hutao.Database.Model | EF 原生程序不能在运行时构造模型、编译 LINQ 查询 | 真实生产上下文/26 个实体/查询/JSON DTO → Compiled 下的模型、访问器、官方查询拦截器 | 实体映射、查询、持久化 JSON 或 EF 版本变化后生成并实际原生运行 |
 
 
 
@@ -57,7 +57,7 @@ ProductVersion 是 EF 生成器的完整版本，MigrationId 才标识应用过�
 本项目选择保留原 C# 迁移为事实来源，由 EF 官方 SQL 生成器提前生成并嵌入 SQL，以便纯原生主进程启动时自动升级个人 SQLite 库，不引入额外 CoreCLR 迁移进程。SQL 是生成结果，不是另一套手工维护的数据库定义；结构变化的差异应能审查，版本号变化已集中处理。
 查询方面仍使用官方 compiled model/UnsafeAccessors/预编译查询拦截器；它们解决模型和查询运行，不会令 Database.Migrate 自动获得 AOT 支持。
 
-当前验证覆盖登记的 48 条迁移，以及已发布过的旧 NOT NULL 列变体。它不等于覆盖 Git 历史中所有被删除、改写的迁移分支；其他未知 ID 仍拒绝修改，并给出具体不匹配记录。
+当前验证覆盖登记的 49 条迁移，以及已发布过的旧 NOT NULL 列变体。它不等于覆盖 Git 历史中所有被删除、改写的迁移分支；其他未知 ID 仍拒绝修改，并给出具体不匹配记录。
 实现与详细验证见 [数据库说明](https://snaphutaorp.org/zh/development/maintainers/database-aot)，应用交付见 [AOT 报告](https://snaphutaorp.org/zh/development/maintainers/aot-readiness)。
 
 Fixtures、样本生成器及文件格式基准检查已按用户要求移除。Model 保留真实实体 CRUD 和基本 JSON 往返；不再声称覆盖原先五份深层旧格式样本。

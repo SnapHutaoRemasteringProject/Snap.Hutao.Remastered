@@ -1687,6 +1687,72 @@
   <data name="ViewDialogLaunchGameAccountTitle" xml:space="preserve">
     <value>为账号命名</value>
   </data>
+  <data name="ViewDialogLaunchGamePresetApply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetCurrent" xml:space="preserve">
+    <value>当前配置</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDefaultName" xml:space="preserve">
+    <value>预设 {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDefaultValue" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDeleteConfig" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDisabled" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetEnabled" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetHeader" xml:space="preserve">
+    <value>预设</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetHint" xml:space="preserve">
+    <value>选择预设后点击应用即可切换启动配置；新建配置会保存当前启动器设置，修改启动选项时会自动保存到当前预设</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetNameHeader" xml:space="preserve">
+    <value>配置名称</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetNewConfig" xml:space="preserve">
+    <value>新建配置</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryHeader" xml:space="preserve">
+    <value>配置内容</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryPlatform" xml:space="preserve">
+    <value>平台：{0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryResolution" xml:space="preserve">
+    <value>分辨率：{0} × {1}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryTargetFps" xml:space="preserve">
+    <value>目标帧率：{0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryTouch" xml:space="preserve">
+    <value>启用触屏：{0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryWindowMode" xml:space="preserve">
+    <value>窗口模式：{0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetTitle" xml:space="preserve">
+    <value>启动配置预设</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeBorderless" xml:space="preserve">
+    <value>无边框窗口</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeExclusive" xml:space="preserve">
+    <value>独占全屏</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeFullScreen" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeWindowed" xml:space="preserve">
+    <value>窗口</value>
+  </data>
   <data name="ViewDialogLaunchGameConfigurationFixDialogHint" xml:space="preserve">
     <value>请选择当前游戏路径对应的游戏服务器</value>
   </data>
@@ -3279,6 +3345,15 @@
   </data>
   <data name="ViewPageLaunchGameAction" xml:space="preserve">
     <value>启动游戏</value>
+  </data>
+  <data name="ViewPageLaunchGamePresetConfigure" xml:space="preserve">
+    <value>管理预设</value>
+  </data>
+  <data name="ViewPageLaunchGamePresetHeader" xml:space="preserve">
+    <value>启动配置预设</value>
+  </data>
+  <data name="ViewPageLaunchGamePresetPlaceholder" xml:space="preserve">
+    <value>当前配置</value>
   </data>
   <data name="ViewPageLaunchGameAppearanceAspectRatioDescription" xml:space="preserve">
     <value>快速切换到指定的分辨率，启动游戏以保存当前分辨率</value>

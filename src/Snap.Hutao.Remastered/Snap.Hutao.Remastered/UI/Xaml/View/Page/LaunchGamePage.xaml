@@ -223,6 +223,35 @@
                                 VerticalAlignment="Center"
                                 Text="{x:Bind DataContext.LaunchStatusOptions.LaunchStatus.Description, Mode=OneWay}"/>
                         </CommandBar.Content>
+                        <AppBarElementContainer AllowFocusOnInteraction="True">
+                            <StackPanel
+                                Margin="2,6,8,6"
+                                Orientation="Horizontal"
+                                Spacing="6">
+                                <shuxc:SizeRestrictedContentControl VerticalAlignment="Center">
+                                    <wl:LiquidGlassComboBox
+                                        MinWidth="140"
+                                        shuxcth:ComboBoxPopupLifetime.IsManaged="True"
+                                        shuxcth:ControlMaterialState.IsManaged="True"
+                                        ItemTemplate="{StaticResource LaunchGamePresetNameTemplate}"
+                                        ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.PresetConfigs, DataContext.PresetConfigs.IsDefaultOrEmpty), Mode=OneWay}"
+                                        PlaceholderText="{shuxm:ResourceString Name=ViewPageLaunchGamePresetPlaceholder}"
+                                        SelectedItem="{x:Bind DataContext.SelectedPresetConfig, Mode=TwoWay}"
+                                        Style="{ThemeResource CommandBarComboBoxStyle}"
+                                        ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGamePresetHeader}"/>
+                                </shuxc:SizeRestrictedContentControl>
+                                <wl:LiquidGlassButton
+                                    Width="36"
+                                    Height="36"
+                                    Padding="0"
+                                    VerticalAlignment="Center"
+                                    shuxcth:ControlMaterialState.IsManaged="True"
+                                    Command="{x:Bind DataContext.ConfigureLaunchPresetCommand, Mode=OneWay}"
+                                    ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGamePresetConfigure}">
+                                    <FontIcon FontSize="14" Glyph="&#xE70F;"/>
+                                </wl:LiquidGlassButton>
+                            </StackPanel>
+                        </AppBarElementContainer>
                         <AppBarButton
                             Command="{x:Bind DataContext.OpenScreenshotFolderCommand, Mode=OneWay}"
                             Icon="{shuxm:FontIcon Glyph=&#xED25;}"
@@ -496,6 +525,7 @@
                                         IsEnabled="{x:Bind DataContext.LaunchOptions.AreCommandLineArgumentsEnabled.Value, Mode=OneWay}">
                                         <wl:LiquidGlassToggleSwitch
                                             MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
+                                            Margin="0 0 28 0"
                                             shuxcth:ControlMaterialState.IsManaged="True"
                                             IsOn="{x:Bind DataContext.LaunchOptions.UsingHoyolabAccount.Value, Mode=TwoWay}"/>
                                     </cwc:SettingsCard>
@@ -545,6 +575,7 @@
                                         HeaderIcon="{shuxm:FontIcon Glyph=&#xE7F7;}">
                                         <wl:LiquidGlassToggleSwitch
                                             MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
+                                            Margin="0 0 28 0"
                                             shuxcth:ControlMaterialState.IsManaged="True"
                                             IsOn="{x:Bind DataContext.LaunchOptions.IsWindowsHDREnabled.Value, Mode=TwoWay}"/>
                                     </cwc:SettingsCard>
@@ -585,6 +616,7 @@
                                                                 MinWidth="{ThemeResource SettingsCardContentControlMinWidth2}"
                                                                 shuxcth:ComboBoxPopupLifetime.IsManaged="True"
                                                                 shuxcth:ControlMaterialState.IsManaged="True"
+                                                                HorizontalAlignment="Right"
                                                                 IsEnabled="{x:Bind DataContext.LaunchOptions.IsPlatformTypeEnabled.Value, Mode=OneWay}"
                                                                 ItemTemplate="{StaticResource NameValueItemTemplate}"
                                                                 ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.LaunchOptions.PlatformTypes, DataContext.LaunchOptions.PlatformTypes.IsDefaultOrEmpty), Mode=OneWay}"
@@ -710,6 +742,7 @@
                                         HeaderIcon="{shuxm:FontIcon Glyph=&#xEC92;}">
                                         <wl:LiquidGlassToggleSwitch
                                             MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
+                                            Margin="0 0 28 0"
                                             shuxcth:ControlMaterialState.IsManaged="True"
                                             IsOn="{x:Bind DataContext.LaunchOptions.UsingStarwardPlayTimeStatistics.Value, Mode=TwoWay}"/>
                                     </cwc:SettingsCard>
