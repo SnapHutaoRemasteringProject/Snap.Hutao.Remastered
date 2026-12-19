@@ -102,6 +102,14 @@ public sealed class TypedWishSummaryBuilder
                     ++totalBluePullTracker;
                     break;
                 }
+
+            case QualityType.QUALITY_NONE:
+                {
+                    // An item newer than the local metadata: its rarity is not known, so it is listed with
+                    // the pulls since the last known 5-star and does not reset or add to any rarity count.
+                    summaryItems.Add(source.ToSummaryItem(lastOrangePullTracker, item.Time, isUp));
+                    break;
+                }
         }
     }
 

@@ -458,7 +458,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   material can exist in the game before the metadata has it. Resolve such ids through `GetAvatar` /
   `GetWeapon` / `GetMaterial` (`MetadataServiceContextExtension`), never `IdAvatarMap[id]` and the
   like: those helpers return a `UnknownMetadata` stand-in that keeps the id, is named 未知物品 and
-  uses the `Item_Locked` icon, instead of throwing. A stand-in has no skills, constellations,
+  uses the `Item_Unknown` icon, instead of throwing. A stand-in has no skills, constellations,
   ascension or grow curves, so code that reads those checks `UnknownMetadata.IsUnknown` first
   (`SummaryAvatarFactory` is the example). Wish records keep the item id the game sends; only a
   record with neither a known name nor an id is held back until the metadata catches up.

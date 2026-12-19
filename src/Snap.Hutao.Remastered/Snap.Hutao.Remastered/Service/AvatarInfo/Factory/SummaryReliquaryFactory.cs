@@ -68,7 +68,7 @@ public sealed class SummaryReliquaryFactory
         {
             reliquaryViewBuilder
                 .SetName(string.IsNullOrEmpty(reliquary.Name) ? SH.ModelMetadataUnknownItemName : reliquary.Name)
-                .SetIcon(RelicIconConverter.IconNameToUri(UnknownMetadata.LockedIconName))
+                .SetIcon(RelicIconConverter.IconNameToUri(UnknownMetadata.UnknownIconName))
                 .SetDescription(string.Empty)
                 .SetQuality(reliquary.Rarity)
                 .SetEquipType(reliquary.Position)

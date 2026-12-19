@@ -1423,6 +1423,9 @@
   <data name="ViewControlStatisticsCardPurpleText" xml:space="preserve">
     <value>四星</value>
   </data>
+  <data name="ViewControlStatisticsCardUnknownText" xml:space="preserve">
+    <value>未知（元数据尚未收录）</value>
+  </data>
   <data name="ViewControlStatisticsCardToLastOrangeText" xml:space="preserve">
     <value>距上个五星</value>
   </data>

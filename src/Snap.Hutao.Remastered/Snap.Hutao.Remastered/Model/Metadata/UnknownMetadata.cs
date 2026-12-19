@@ -20,7 +20,7 @@ namespace Snap.Hutao.Remastered.Model.Metadata;
 /// </remarks>
 internal static class UnknownMetadata
 {
-    public const string LockedIconName = "Item_Locked";
+    public const string UnknownIconName = "Item_Unknown";
 
     private static readonly ConcurrentDictionary<AvatarId, MetadataAvatar> Avatars = [];
     private static readonly ConcurrentDictionary<WeaponId, MetadataWeapon> Weapons = [];
@@ -59,8 +59,8 @@ internal static class UnknownMetadata
             Id = id,
             Name = name,
             Description = string.Empty,
-            Icon = LockedIconName,
-            SideIcon = LockedIconName,
+            Icon = UnknownIconName,
+            SideIcon = UnknownIconName,
             Quality = QualityType.QUALITY_NONE,
             BaseValue = new(),
             GrowCurves = new(),
@@ -70,7 +70,7 @@ internal static class UnknownMetadata
                 {
                     Name = name,
                     Description = string.Empty,
-                    Icon = LockedIconName,
+                    Icon = UnknownIconName,
                     Proud = new() { Parameters = new() },
                 },
             },
@@ -90,7 +90,7 @@ internal static class UnknownMetadata
             {
                 Name = name,
                 Description = string.Empty,
-                Icon = LockedIconName,
+                Icon = UnknownIconName,
                 PicturePrefix = string.Empty,
             },
         };
@@ -103,8 +103,8 @@ internal static class UnknownMetadata
             Id = id,
             Name = SH.ModelMetadataUnknownItemName,
             Description = string.Empty,
-            Icon = LockedIconName,
-            AwakenIcon = LockedIconName,
+            Icon = UnknownIconName,
+            AwakenIcon = UnknownIconName,
             RankLevel = QualityType.QUALITY_NONE,
             GrowCurves = new(),
         };
@@ -116,7 +116,7 @@ internal static class UnknownMetadata
         {
             Id = id,
             Name = SH.ModelMetadataUnknownItemName,
-            Icon = LockedIconName,
+            Icon = UnknownIconName,
             Description = string.Empty,
             TypeDescription = string.Empty,
         };
