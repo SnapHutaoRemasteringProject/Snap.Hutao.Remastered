@@ -1270,6 +1270,17 @@
   <data name="ServiceMetadataDecoding" xml:space="preserve">
     <value>正在解析元数据</value>
   </data>
+  <data name="ServicePackageAdvancedGameIsRunningTitle" xml:space="preserve">
+    <value>游戏进程正在运行</value>
+  </data>
+  <data name="ServicePackageAdvancedGameIsRunning" xml:space="preserve">
+    <value>游戏进程正在运行，无法修改游戏文件。游戏窗口关闭后，进程可能仍在后台运行。结束进程会关闭所有正在运行的原神（包括其他区服的安装），之后即可继续；也可以取消，完全退出游戏后再试</value>
+  </data>
+  <data name="ServicePackageAdvancedGameIsRunningWithFailure" xml:space="preserve">
+    <value>游戏进程正在运行，无法修改游戏文件。游戏窗口关闭后，进程可能仍在后台运行。结束进程会关闭所有正在运行的原神（包括其他区服的安装），之后即可继续；也可以取消，完全退出游戏后再试
+{0}</value>
+    <comment>{0}: the error message of the failed file operation</comment>
+  </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>游戏资源操作已取消</value>
   </data>

@@ -25,9 +25,12 @@ public sealed class GamePackageInstallOperation : GamePackageOperation
 
         await PrivateVerifyAndRepairAsync(context, remoteBuild, totalBytes, totalChunksCount).ConfigureAwait(false);
 
+        await context.WaitForExecutionAsync().ConfigureAwait(false);
         if (Directory.Exists(context.Operation.EffectiveChunksDirectory))
         {
             Directory.Delete(context.Operation.EffectiveChunksDirectory, true);
         }
+
+        context.Progress.Report(new GamePackageOperationReport.Finish(context.Operation.Kind));
     }
 }

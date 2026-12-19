@@ -11,4 +11,5 @@ public enum GamePackageOperationReportKind
     Finish,
     Abort,
     RetryableFailure,
+    GameProcessRunning,
 }

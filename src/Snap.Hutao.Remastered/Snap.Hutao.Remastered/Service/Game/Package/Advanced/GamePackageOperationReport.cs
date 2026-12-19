@@ -121,6 +121,17 @@ public abstract class GamePackageOperationReport
         public string Reason { get; }
     }
 
+    public sealed class GameProcessRunning : GamePackageOperationReport
+    {
+        public GameProcessRunning(string reason)
+        {
+            Kind = GamePackageOperationReportKind.GameProcessRunning;
+            Reason = reason;
+        }
+
+        public string Reason { get; }
+    }
+
     public sealed class RetryableFailure : GamePackageOperationReport
     {
         public RetryableFailure(string reason)

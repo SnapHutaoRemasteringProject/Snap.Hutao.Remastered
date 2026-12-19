@@ -14,7 +14,11 @@ public interface IGamePackageService
 
     ValueTask CancelOperationAsync();
 
-    ValueTask ContinueOperationAsync();
+    /// <summary>Continues after a pause, a failure or a game-process pause. False when the operation stays paused, such as while the game still runs.</summary>
+    ValueTask<bool> ContinueOperationAsync();
+
+    /// <summary>Clears only the game-process pause, once the game is gone. False when nothing was resumed.</summary>
+    ValueTask<bool> ResumeAfterGameProcessEndedAsync();
 
     ValueTask<SophonDecodedBuild?> DecodeManifestsAsync(IGameFileSystemView gameFileSystem, BranchWrapper? branch, CancellationToken token = default);
 
