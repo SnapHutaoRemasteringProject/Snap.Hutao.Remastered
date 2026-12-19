@@ -25,6 +25,19 @@ public sealed class GameAssetExclusionTest
     }
 
     [TestMethod]
+    public void ToRemovableVideoPathAcceptsOnlyFilesInTheVideoFolder()
+    {
+        Assert.AreEqual(Video, GameAssetExclusion.ToRemovableVideoPath(Video));
+        Assert.AreEqual(Video, GameAssetExclusion.ToRemovableVideoPath(Video.Replace('/', '\\')));
+        Assert.IsNull(GameAssetExclusion.ToRemovableVideoPath("../config.ini"));
+        Assert.IsNull(GameAssetExclusion.ToRemovableVideoPath("StreamingAssets/VideoAssets/../../config.ini"));
+        Assert.IsNull(GameAssetExclusion.ToRemovableVideoPath("C:/Windows/notepad.exe"));
+        Assert.IsNull(GameAssetExclusion.ToRemovableVideoPath("StreamingAssets/AssetBundles/blocks.blk"));
+        Assert.IsNull(GameAssetExclusion.ToRemovableVideoPath("StreamingAssets/VideoAssets/"));
+        Assert.IsNull(GameAssetExclusion.ToRemovableVideoPath($"{Video}:stream"));
+    }
+
+    [TestMethod]
     public void ToDataRelativePathStripsEitherDataFolder()
     {
         Assert.AreEqual(Video, GameAssetExclusion.ToDataRelativePath($"YuanShen_Data/{Video}"));
@@ -34,17 +47,17 @@ public sealed class GameAssetExclusionTest
     }
 
     [TestMethod]
-    public void MissingFileReadsAsEmpty()
+    public async Task MissingFileReadsAsEmpty()
     {
-        Assert.IsTrue(GameAssetExclusion.Read(gameDirectory).IsEmpty);
+        Assert.IsTrue((await GameAssetExclusion.ReadAsync(gameDirectory)).IsEmpty);
     }
 
     [TestMethod]
-    public void WriteThenReadRoundTripsAndDropsUnsafePaths()
+    public async Task WriteThenReadRoundTripsAndDropsUnsafePaths()
     {
-        GameAssetExclusion.Write(gameDirectory, [Video, $"/{Video.ToUpperInvariant()}", "../outside.usm", "C:/absolute.usm", "  "]);
+        await GameAssetExclusion.WriteAsync(gameDirectory, [Video, $"/{Video.ToUpperInvariant()}", "../outside.usm", "C:/absolute.usm", "  "]);
 
-        GameAssetExclusion exclusion = GameAssetExclusion.Read(gameDirectory);
+        GameAssetExclusion exclusion = await GameAssetExclusion.ReadAsync(gameDirectory);
         Assert.AreEqual(1, exclusion.Paths.Count);
         Assert.IsTrue(exclusion.Contains($"YuanShen_Data/{Video}"));
         Assert.IsTrue(exclusion.Contains($"genshinimpact_data/{Video.ToUpperInvariant()}"));
@@ -52,20 +65,20 @@ public sealed class GameAssetExclusionTest
     }
 
     [TestMethod]
-    public void WritingEmptyListDeletesFile()
+    public async Task WritingEmptyListDeletesFile()
     {
-        GameAssetExclusion.Write(gameDirectory, [Video]);
+        await GameAssetExclusion.WriteAsync(gameDirectory, [Video]);
         Assert.IsTrue(File.Exists(Path.Combine(gameDirectory, GameAssetExclusion.FileName)));
 
-        GameAssetExclusion.Write(gameDirectory, []);
+        await GameAssetExclusion.WriteAsync(gameDirectory, []);
         Assert.IsFalse(File.Exists(Path.Combine(gameDirectory, GameAssetExclusion.FileName)));
     }
 
     [TestMethod]
-    public void RemoveFromManifestDropsExcludedAssetsAndReportsTheirSize()
+    public async Task RemoveFromManifestDropsExcludedAssetsAndReportsTheirSize()
     {
-        GameAssetExclusion.Write(gameDirectory, [Video]);
-        GameAssetExclusion exclusion = GameAssetExclusion.Read(gameDirectory);
+        await GameAssetExclusion.WriteAsync(gameDirectory, [Video]);
+        GameAssetExclusion exclusion = await GameAssetExclusion.ReadAsync(gameDirectory);
 
         SophonManifestProto manifest = new()
         {
@@ -85,7 +98,7 @@ public sealed class GameAssetExclusionTest
     }
 
     [TestMethod]
-    public void RemoveFromPatchKeepsSharedPatchFileUntilNoFileUsesIt()
+    public async Task RemoveFromPatchKeepsSharedPatchFileUntilNoFileUsesIt()
     {
         const string Second = "StreamingAssets/VideoAssets/StandaloneWindows64/Cs_Second.usm";
         PatchManifest manifest = new()
@@ -98,13 +111,13 @@ public sealed class GameAssetExclusionTest
             },
         };
 
-        GameAssetExclusion.Write(gameDirectory, [Video]);
-        GameAssetExclusion.ExcludedPatchTotals first = GameAssetExclusion.Read(gameDirectory).RemoveFrom(manifest, "7.1");
+        await GameAssetExclusion.WriteAsync(gameDirectory, [Video]);
+        GameAssetExclusion.ExcludedPatchTotals first = (await GameAssetExclusion.ReadAsync(gameDirectory)).RemoveFrom(manifest, "7.1");
         Assert.AreEqual(new GameAssetExclusion.ExcludedPatchTotals(0, 0, 100, 1), first);
         Assert.AreEqual(2, manifest.FileDatas.Count);
 
-        GameAssetExclusion.Write(gameDirectory, [Video, Second]);
-        GameAssetExclusion.ExcludedPatchTotals second = GameAssetExclusion.Read(gameDirectory).RemoveFrom(manifest, "7.1");
+        await GameAssetExclusion.WriteAsync(gameDirectory, [Video, Second]);
+        GameAssetExclusion.ExcludedPatchTotals second = (await GameAssetExclusion.ReadAsync(gameDirectory)).RemoveFrom(manifest, "7.1");
         Assert.AreEqual(new GameAssetExclusion.ExcludedPatchTotals(500, 1, 200, 1), second);
         Assert.AreEqual(1, manifest.FileDatas.Count);
     }

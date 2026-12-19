@@ -300,7 +300,8 @@ public sealed partial class PackageConverter : IPackageConverter
                     SophonManifestProto manifestData = SophonManifestProto.Parser.ParseFrom(inMemoryManifestStream);
 
                     // Assets the user removed must not come back through a server switch either.
-                    (long excludedDownloadBytes, long excludedBytes) = GameAssetExclusion.Read(context.GameFileSystem.GameDirectory).RemoveFrom(manifestData);
+                    GameAssetExclusion exclusion = await GameAssetExclusion.ReadAsync(context.GameFileSystem.GameDirectory).ConfigureAwait(false);
+                    (long excludedDownloadBytes, long excludedBytes) = exclusion.RemoveFrom(manifestData);
                     SophonDecodedManifest decodedManifest = new(sophonManifest.ChunkDownload.UrlPrefix, sophonManifest.ChunkDownload.UrlSuffix, manifestData);
                     return new(build.Tag, sophonManifest.Stats.CompressedSize - excludedDownloadBytes, sophonManifest.Stats.UncompressedSize - excludedBytes, [decodedManifest]);
                 }

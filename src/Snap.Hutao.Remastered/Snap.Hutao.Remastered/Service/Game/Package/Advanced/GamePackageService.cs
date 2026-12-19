@@ -295,7 +295,7 @@ public sealed partial class GamePackageService : IGamePackageService
         using SentrySpanScope span = SentrySpanScope.StartOperation("game.decode_manifests", "game");
         span.SetData("game.manifest_count", build.Manifests.Count);
 
-        GameAssetExclusion exclusion = GameAssetExclusion.Read(gameFileSystem.GameDirectory);
+        GameAssetExclusion exclusion = await GameAssetExclusion.ReadAsync(gameFileSystem.GameDirectory, token).ConfigureAwait(false);
         long downloadTotalBytes = 0L;
         long totalBytes = 0L;
         ImmutableArray<SophonDecodedManifest>.Builder decodedManifests = ImmutableArray.CreateBuilder<SophonDecodedManifest>();
@@ -425,7 +425,7 @@ public sealed partial class GamePackageService : IGamePackageService
         using SentrySpanScope span = SentrySpanScope.StartOperation("game.decode_diff_manifests", "game");
         span.SetData("game.manifest_count", patchBuild.Manifests.Count);
 
-        GameAssetExclusion exclusion = GameAssetExclusion.Read(gameFileSystem.GameDirectory);
+        GameAssetExclusion exclusion = await GameAssetExclusion.ReadAsync(gameFileSystem.GameDirectory, token).ConfigureAwait(false);
         long downloadTotalBytes = 0L;
         long downloadFileCount = 0L;
         long totalBytes = 0L;

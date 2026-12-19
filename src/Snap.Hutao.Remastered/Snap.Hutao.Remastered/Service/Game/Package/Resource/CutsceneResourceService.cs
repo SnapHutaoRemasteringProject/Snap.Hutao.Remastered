@@ -38,7 +38,7 @@ public sealed partial class CutsceneResourceService : ICutsceneResourceService
             mainQuestById.TryAdd(mainQuest.Id, mainQuest);
         }
 
-        GameAssetExclusion exclusion = GameAssetExclusion.Read(gameFileSystem.GameDirectory);
+        GameAssetExclusion exclusion = await GameAssetExclusion.ReadAsync(gameFileSystem.GameDirectory, token).ConfigureAwait(false);
         string dataDirectory = gameFileSystem.DataDirectory;
 
         ImmutableArray<CutsceneResource>.Builder builder = ImmutableArray.CreateBuilder<CutsceneResource>(cutscenes.Length);
@@ -75,21 +75,37 @@ public sealed partial class CutsceneResourceService : ICutsceneResourceService
             .ThenBy(static resource => resource.Path, StringComparer.OrdinalIgnoreCase)];
     }
 
-    public ValueTask<ImmutableArray<string>> RemoveAsync(IGameFileSystemView gameFileSystem, IReadOnlyCollection<string> paths)
+    public async ValueTask<ImmutableArray<string>> RemoveAsync(IGameFileSystemView gameFileSystem, IReadOnlyCollection<string> paths)
     {
         using SentrySpanScope span = SentrySpanScope.StartOperation("game.cutscene.remove", "game");
         span.SetData("game.cutscene.count", paths.Count);
 
         string gameDirectory = gameFileSystem.GameDirectory;
         string dataDirectory = gameFileSystem.DataDirectory;
-        ImmutableHashSet<string> previous = GameAssetExclusion.Read(gameDirectory).Paths;
+        ImmutableArray<string>.Builder failed = ImmutableArray.CreateBuilder<string>();
+
+        // Metadata is input: only a normalized path inside the video folder is recorded or deleted.
+        List<string> removable = [];
+        foreach (string path in paths)
+        {
+            if (GameAssetExclusion.ToRemovableVideoPath(path) is { } videoPath)
+            {
+                removable.Add(videoPath);
+            }
+            else
+            {
+                failed.Add(path);
+            }
+        }
+
+        ImmutableHashSet<string> previous = (await GameAssetExclusion.ReadAsync(gameDirectory).ConfigureAwait(false)).Paths;
 
         // Record the removal before deleting: if the process dies halfway, the files already
         // gone stay excluded instead of being downloaded again by the next verify.
-        GameAssetExclusion.Write(gameDirectory, previous.Union(paths));
+        await GameAssetExclusion.WriteAsync(gameDirectory, previous.Union(removable)).ConfigureAwait(false);
 
-        ImmutableArray<string>.Builder failed = ImmutableArray.CreateBuilder<string>();
-        foreach (string path in paths)
+        List<string> notDeleted = [];
+        foreach (string path in removable)
         {
             try
             {
@@ -98,30 +114,30 @@ public sealed partial class CutsceneResourceService : ICutsceneResourceService
             catch (IOException)
             {
                 // Locked or in use: the file stays, so it must not stay on the list.
-                failed.Add(path);
+                notDeleted.Add(path);
             }
             catch (UnauthorizedAccessException)
             {
-                failed.Add(path);
+                notDeleted.Add(path);
             }
         }
 
-        if (failed.Count > 0)
+        if (notDeleted.Count > 0)
         {
             // Keep the list truthful: a file still on disk would otherwise be skipped by
             // updates and go stale.
-            GameAssetExclusion.Write(gameDirectory, previous.Union(paths).Except(failed));
+            await GameAssetExclusion.WriteAsync(gameDirectory, previous.Union(removable).Except(notDeleted, StringComparer.OrdinalIgnoreCase)).ConfigureAwait(false);
+            failed.AddRange(notDeleted);
         }
 
-        return ValueTask.FromResult(failed.ToImmutable());
+        return failed.ToImmutable();
     }
 
-    public ValueTask UnmarkRemovedAsync(IGameFileSystemView gameFileSystem, IReadOnlyCollection<string> paths)
+    public async ValueTask UnmarkRemovedAsync(IGameFileSystemView gameFileSystem, IReadOnlyCollection<string> paths)
     {
         string gameDirectory = gameFileSystem.GameDirectory;
-        GameAssetExclusion exclusion = GameAssetExclusion.Read(gameDirectory);
-        GameAssetExclusion.Write(gameDirectory, exclusion.Paths.Except(paths));
-        return ValueTask.CompletedTask;
+        GameAssetExclusion exclusion = await GameAssetExclusion.ReadAsync(gameDirectory).ConfigureAwait(false);
+        await GameAssetExclusion.WriteAsync(gameDirectory, exclusion.Paths.Except(paths)).ConfigureAwait(false);
     }
 
     private static string FormatDescription(Chapter? chapter, MetadataCutscene cutscene)

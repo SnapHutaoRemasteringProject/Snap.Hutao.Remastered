@@ -21,6 +21,9 @@ public sealed class GameAssetExclusion
 {
     public const string FileName = "snap_hutao_excluded_assets.txt";
 
+    /// <summary>The only folder the cutscene manager deletes from, relative to the data folder.</summary>
+    public const string VideoFolder = "StreamingAssets/VideoAssets/";
+
     public static readonly GameAssetExclusion Empty = new(ImmutableHashSet<string>.Empty.WithComparer(StringComparer.OrdinalIgnoreCase));
 
     private GameAssetExclusion(ImmutableHashSet<string> paths)
@@ -33,7 +36,7 @@ public sealed class GameAssetExclusion
 
     public bool IsEmpty { get => Paths.IsEmpty; }
 
-    public static GameAssetExclusion Read(string gameDirectory)
+    public static async ValueTask<GameAssetExclusion> ReadAsync(string gameDirectory, CancellationToken token = default)
     {
         string filePath = Path.Combine(gameDirectory, FileName);
         if (!File.Exists(filePath))
@@ -41,8 +44,9 @@ public sealed class GameAssetExclusion
             return Empty;
         }
 
+        string[] lines = await File.ReadAllLinesAsync(filePath, Encoding.UTF8, token).ConfigureAwait(false);
         ImmutableHashSet<string>.Builder builder = ImmutableHashSet.CreateBuilder<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (string line in File.ReadLines(filePath, Encoding.UTF8))
+        foreach (string line in lines)
         {
             if (NormalizeDataRelativePath(line) is { } path)
             {
@@ -54,7 +58,7 @@ public sealed class GameAssetExclusion
     }
 
     /// <summary>Replaces the stored list. An empty list removes the file.</summary>
-    public static void Write(string gameDirectory, IEnumerable<string> dataRelativePaths)
+    public static async ValueTask WriteAsync(string gameDirectory, IEnumerable<string> dataRelativePaths, CancellationToken token = default)
     {
         string filePath = Path.Combine(gameDirectory, FileName);
         string[] lines = [.. dataRelativePaths
@@ -71,7 +75,7 @@ public sealed class GameAssetExclusion
 
         // Write beside the target and swap, so a crash never leaves a half-written list.
         string tempPath = $"{filePath}.tmp";
-        File.WriteAllLines(tempPath, lines, new UTF8Encoding(false));
+        await File.WriteAllLinesAsync(tempPath, lines, new UTF8Encoding(false), token).ConfigureAwait(false);
         File.Move(tempPath, filePath, true);
     }
 
@@ -95,6 +99,19 @@ public sealed class GameAssetExclusion
         }
 
         return normalized[(separator + 1)..];
+    }
+
+    /// <summary>
+    /// Returns the normalized path when it names a file inside <see cref="VideoFolder"/>, or
+    /// <see langword="null"/>. Anything else must never be deleted or recorded, whatever the metadata says.
+    /// </summary>
+    public static string? ToRemovableVideoPath(string path)
+    {
+        return NormalizeDataRelativePath(path) is { } normalized
+            && normalized.Length > VideoFolder.Length
+            && normalized.StartsWith(VideoFolder, StringComparison.OrdinalIgnoreCase)
+            ? normalized
+            : null;
     }
 
     public bool Contains(string assetName)
@@ -202,8 +219,8 @@ public sealed class GameAssetExclusion
 
         string normalized = path.Trim().Replace('\\', '/').TrimStart('/');
 
-        // Never let a listed path escape the data folder.
-        if (normalized.Length is 0 || Path.IsPathRooted(normalized) || normalized.Split('/').Any(segment => segment is ".."))
+        // Never let a listed path escape the data folder (no rooted paths, parent segments or NTFS streams).
+        if (normalized.Length is 0 || Path.IsPathRooted(normalized) || normalized.Contains(':', StringComparison.Ordinal) || normalized.Split('/').Any(segment => segment is ".." or "."))
         {
             return null;
         }
