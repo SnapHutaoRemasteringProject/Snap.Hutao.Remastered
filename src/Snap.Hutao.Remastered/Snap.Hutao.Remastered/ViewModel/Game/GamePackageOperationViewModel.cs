@@ -45,6 +45,10 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
     private string? titleBeforeCancel;
     private string? titleBeforeGamePause;
 
+    // Counted on the UI thread, so a command can tell that the service reported a newer pause or failure while it awaited.
+    private int retryableFailureReportCount;
+    private int gameProcessRunningReportCount;
+
     [GeneratedConstructor]
     public partial GamePackageOperationViewModel(IServiceProvider serviceProvider);
 
@@ -306,6 +310,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
 
     private void RetryableFailureProgress(GamePackageOperationReport.RetryableFailure failure)
     {
+        retryableFailureReportCount++;
         if (IsGameProcessPaused)
         {
             // The game message stays on top; the failure shows once the game pause ends.
@@ -329,6 +334,7 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
 
     private void GameProcessRunningProgress(GamePackageOperationReport.GameProcessRunning running)
     {
+        gameProcessRunningReportCount++;
         if (!IsGameProcessPaused)
         {
             titleBeforeGamePause = Title;
@@ -400,6 +406,8 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
     {
         SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateUI("EndGameProcess", "GamePackageOperationViewModel.Command"));
 
+        int gameReports = gameProcessRunningReportCount;
+
         // Reports its own failure, such as access denied.
         if (!await GameLifeCycle.TryKillGameProcessAsync(taskContext).ConfigureAwait(false))
         {
@@ -408,7 +416,9 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
 
         bool resumed = await gamePackageService.ResumeAfterGameProcessEndedAsync().ConfigureAwait(false);
         await taskContext.SwitchToMainThreadAsync();
-        if (resumed && IsGameProcessPaused && !IsFinished)
+
+        // The writers run again once the service resumes: a game pause they reported since then is the current state.
+        if (resumed && IsGameProcessPaused && !IsFinished && gameReports == gameProcessRunningReportCount)
         {
             // Only the game pause ends here: a pause by the user or a failure waiting for Continue stays shown.
             IsGameProcessPaused = false;
@@ -436,16 +446,32 @@ public sealed partial class GamePackageOperationViewModel : Abstraction.ViewMode
     {
         SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateUI("Continue", "GamePackageOperationViewModel.Command"));
 
+        int failureReports = retryableFailureReportCount;
+        int gameReports = gameProcessRunningReportCount;
+
         // Show the operation as running only once the service has resumed it; it stays paused while the game runs.
-        if (!await gamePackageService.ContinueOperationAsync().ConfigureAwait(true))
+        if (!await gamePackageService.ContinueOperationAsync().ConfigureAwait(true) || IsFinished)
         {
             return;
         }
 
-        string? title = IsGameProcessPaused ? titleBeforeGamePause : titleBeforeCancel;
-        IsGameProcessPaused = false;
+        // The writers run again before this line, and a failure or game pause they report first is newer than the
+        // state this Continue answered: clear only what the service cleared and keep the newer report.
+        bool hasNewFailure = failureReports != retryableFailureReportCount;
+        bool hasNewGamePause = gameReports != gameProcessRunningReportCount;
+
         IsCanceling = false;
-        IsRetryableFailure = false;
-        Title = title ?? Title;
+        if (!hasNewFailure)
+        {
+            IsRetryableFailure = false;
+        }
+
+        if (!hasNewGamePause)
+        {
+            // While game-paused, a new failure stored its reason in titleBeforeGamePause.
+            string? title = IsGameProcessPaused ? titleBeforeGamePause : hasNewFailure ? null : titleBeforeCancel;
+            IsGameProcessPaused = false;
+            Title = title ?? Title;
+        }
     }
 }
