@@ -5015,7 +5015,7 @@ Ruang Tersedia: {2}</value>
     <value>Pilih program untuk dijalankan</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartPickPathDescription" xml:space="preserve">
-    <value>Pilih jalur program yang ingin dijalankan, harus diakhiri dengan '.exe'</value>
+    <value>从已安装应用中选择，或浏览可执行文件（.exe）</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartOpenCommunityAction" xml:space="preserve">
     <value>Pergi ke komunitas untuk mendapatkan program yang dibagikan</value>
@@ -5052,6 +5052,21 @@ Ruang Tersedia: {2}</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartExtracting" xml:space="preserve">
     <value>Mengekstrak {0} ({1}/{2})</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerTitle" xml:space="preserve">
+    <value>选择启动程序</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerSearchPlaceholder" xml:space="preserve">
+    <value>搜索应用名称或路径</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerBrowse" xml:space="preserve">
+    <value>浏览可执行文件...</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerEmpty" xml:space="preserve">
+    <value>未找到匹配的应用</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerLoading" xml:space="preserve">
+    <value>正在加载应用列表...</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartTitle" xml:space="preserve">
     <value>Mengunduh program kustom dari sumber kustom</value>
@@ -5142,7 +5157,7 @@ Ruang Tersedia: {2}</value>
     <value>Jalur program peluncuran kustom belum diatur</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramNotExists" xml:space="preserve">
-    <value>Program peluncuran kustom tidak ada</value>
+    <value>自定义启动程序不存在或无法访问</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramLaunched" xml:space="preserve">
     <value>Program kustom telah dijalankan</value>
