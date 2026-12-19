@@ -919,6 +919,9 @@
   <data name="ServiceBackgroundActivityMetadataInitializationDescription" xml:space="preserve">
     <value>Подготовка, если долго не реагирует, попробуйте перезапустить или проверьте сеть и состояние сервера</value>
   </data>
+  <data name="ServiceBackgroundActivityMetadataInitializationCompleted" xml:space="preserve">
+    <value>Метаданные готовы</value>
+  </data>
   <data name="ServiceBackgroundImageDecodeFailed" xml:space="preserve">
     <value>Не удалось декодировать фоновое изображение: в системе отсутствуют доступные компоненты декодирования изображений, переключение обоев пропущено</value>
   </data>
@@ -967,6 +970,18 @@
   <data name="ServiceDailyNoteNotifierExpeditionHint" xml:space="preserve">
     <value>Экспедиции завершены</value>
   </data>
+  <data name="ServiceDailyNoteNotifierExpeditionCount" xml:space="preserve">
+    <value>Экспедиции {0}/{1}</value>
+  </data>
+  <data name="ServiceDailyNoteNotifierExpeditionProgress" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="ServiceDailyNoteTileLabelValue" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="ServiceDailyNoteTileImageDownloadFailed" xml:space="preserve">
+    <value>Не удалось загрузить изображение: {0}</value>
+  </data>
   <data name="ServiceDailyNoteNotifierHomeCoin" xml:space="preserve">
     <value>Сокровища обители</value>
   </data>
@@ -993,6 +1008,12 @@
   </data>
   <data name="ServiceDailyNoteNotifierTransformerHint" xml:space="preserve">
     <value>Параметрический преобразователь готов</value>
+  </data>
+  <data name="ServiceDailyNoteTileTransformerHours" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
+  <data name="ServiceDailyNoteTileTransformerMinutes" xml:space="preserve">
+    <value>{0} мин</value>
   </data>
   <data name="ServiceGachaLogFactoryAvatarWishName" xml:space="preserve">
     <value>Молитва события персонажа</value>
@@ -1225,6 +1246,30 @@
   <data name="ServiceMetadataVersionNotSupported" xml:space="preserve">
     <value>Ваша версия Snap Hutao устарела, пожалуйста, обновитесь</value>
   </data>
+  <data name="ServiceMetadataInitializationFailed" xml:space="preserve">
+    <value>Не удалось инициализировать метаданные; при восстановлении сети повтор будет выполнен автоматически</value>
+  </data>
+  <data name="ServiceMetadataSourceFallback" xml:space="preserve">
+    <value>Выполнен откат к источнику метаданных Git</value>
+  </data>
+  <data name="ServiceMetadataBundleDownloadFailed" xml:space="preserve">
+    <value>Не удалось загрузить пакет метаданных</value>
+  </data>
+  <data name="ServiceMetadataBundleInvalid" xml:space="preserve">
+    <value>Не удалось проверить пакет метаданных</value>
+  </data>
+  <data name="ServiceMetadataBundleDownloading" xml:space="preserve">
+    <value>Загрузка ({0}% {1}/{2})</value>
+  </data>
+  <data name="ServiceMetadataBundleDownloadingIndeterminate" xml:space="preserve">
+    <value>Загрузка (загружено {0})</value>
+  </data>
+  <data name="ServiceMetadataBundleValidating" xml:space="preserve">
+    <value>Проверка пакета метаданных</value>
+  </data>
+  <data name="ServiceMetadataDecoding" xml:space="preserve">
+    <value>Разбор метаданных</value>
+  </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>Операция с игровыми ресурсами отменена</value>
   </data>
@@ -1266,6 +1311,9 @@
   </data>
   <data name="ServiceUserProcessInputCookieDialogTitle" xml:space="preserve">
     <value>Получение информации о пользователе, пожалуйста, подождите...</value>
+  </data>
+  <data name="ServiceUserGameRolesInvalidResponse" xml:space="preserve">
+    <value>HoYoLAB вернул данные персонажей Genshin Impact в неверном формате, не удалось прочитать список персонажей.</value>
   </data>
   <data name="ServiceUserUserInfoContainsNoGameRole" xml:space="preserve">
     <value>Этот аккаунт ещё не привязан к персонажу Genshin Impact</value>
@@ -1639,6 +1687,72 @@
   <data name="ViewDialogLaunchGameAccountTitle" xml:space="preserve">
     <value>Назовите аккаунт</value>
   </data>
+  <data name="ViewDialogLaunchGamePresetApply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetCurrent" xml:space="preserve">
+    <value>Текущая конфигурация</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDefaultName" xml:space="preserve">
+    <value>Предустановка {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDefaultValue" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDeleteConfig" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDisabled" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetEnabled" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetHeader" xml:space="preserve">
+    <value>Предустановки</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetHint" xml:space="preserve">
+    <value>Выберите предустановку и нажмите «Применить», чтобы переключить конфигурацию запуска; новая конфигурация сохраняет текущие параметры лаунчера, а изменения параметров запуска автоматически сохраняются в текущей предустановке</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetNameHeader" xml:space="preserve">
+    <value>Название конфигурации</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetNewConfig" xml:space="preserve">
+    <value>Создать конфигурацию</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryHeader" xml:space="preserve">
+    <value>Содержимое конфигурации</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryPlatform" xml:space="preserve">
+    <value>Платформа: {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryResolution" xml:space="preserve">
+    <value>Разрешение: {0} × {1}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryTargetFps" xml:space="preserve">
+    <value>Целевая частота кадров: {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryTouch" xml:space="preserve">
+    <value>Сенсорное управление: {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryWindowMode" xml:space="preserve">
+    <value>Режим окна: {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetTitle" xml:space="preserve">
+    <value>Предустановки конфигурации запуска</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeBorderless" xml:space="preserve">
+    <value>Окно без рамки</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeExclusive" xml:space="preserve">
+    <value>Эксклюзивный полноэкранный режим</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeFullScreen" xml:space="preserve">
+    <value>Полноэкранный режим</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeWindowed" xml:space="preserve">
+    <value>Оконный режим</value>
+  </data>
   <data name="ViewDialogLaunchGameConfigurationFixDialogHint" xml:space="preserve">
     <value>Пожалуйста, выберите игровой сервер, соответствующий текущему пути игры</value>
   </data>
@@ -1785,6 +1899,30 @@
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
     <value>* Папка данных по умолчанию будет удалена при удалении программы, позже ее можно будет изменить в настройках</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
+    <value>Импорт старых данных</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
+    <value>Выберите папку со старыми данными, содержащую Userdata.db; база данных будет скопирована в папку данных, указанную выше.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
+    <value>Выбранная папка является текущей папкой данных. Выберите расположение старой базы данных.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
+    <value>После перезапуска будет использована импортированная база данных. Текущая база будет сохранена в текущей папке данных под именем, начинающимся с Userdata.before-import. Продолжить импорт?</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
+    <value>В выбранной папке не найден Userdata.db. Выберите папку, в которой находится база данных.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
+    <value>Старая база данных подготовлена и вступит в силу после перезапуска.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
+    <value>Не удалось импортировать старые данные. {0}</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
+    <value>В этот запуск используется текущая база данных. Данные для импорта сохранены, попытка будет повторена при следующем запуске. {0}</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Environments</value>
@@ -2064,6 +2202,42 @@
   </data>
   <data name="ViewModelDailyNoteRequestProgressTitle" xml:space="preserve">
     <value>Получение данных заметок в реальном времени, пожалуйста, подождите</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileCompleteHint" xml:space="preserve">
+    <value>Плитка обновлена: актуальные заметки отображаются только на широких и больших плитках</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileFailed" xml:space="preserve">
+    <value>Не удалось обновить плитку</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundFailed" xml:space="preserve">
+    <value>Не удалось установить фон плитки. Повторите попытку позже</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить список персонажей для фона плитки</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundSet" xml:space="preserve">
+    <value>Фон плитки успешно установлен</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundDownloading" xml:space="preserve">
+    <value>Загрузка фонового изображения «{0}»…</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundDownloadCompleted" xml:space="preserve">
+    <value>Фоновое изображение «{0}» обновлено</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundDownloadFallback" xml:space="preserve">
+    <value>Не удалось получить новое фоновое изображение для «{0}», используется прежний фон</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundDownloadFailed" xml:space="preserve">
+    <value>Не удалось загрузить фоновое изображение «{0}», плитка временно без фона</value>
+  </data>
+  <data name="ViewModelDailyNoteClearTileComplete" xml:space="preserve">
+    <value>Плитка удалена</value>
+  </data>
+  <data name="ViewModelDailyNoteClearTileFailed" xml:space="preserve">
+    <value>Не удалось удалить плитку</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundCleared" xml:space="preserve">
+    <value>Фон плитки очищен</value>
   </data>
   <data name="ViewModelExportSuccessMessage" xml:space="preserve">
     <value>Успешно сохранено в указанное место</value>
@@ -2356,6 +2530,36 @@
   <data name="ViewModelSettingStorageSetDataFolderDescription3" xml:space="preserve">
     <value>Выбранная папка '{0}' не пуста. Существующие файлы будут перезаписаны</value>
   </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>В текущей папке нет базы данных для переноса, а в выбранной папке уже есть старая база. Импортируйте старые данные в мастере первого запуска.</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationProgress" xml:space="preserve">
+    <value>Перенос данных</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationCompress" xml:space="preserve">
+    <value>Сжатие данных</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationTransfer" xml:space="preserve">
+    <value>Перемещение архива</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationExtract" xml:space="preserve">
+    <value>Распаковка в новую папку</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationConflict" xml:space="preserve">
+    <value>Во время переноса в целевом расположении появился объект с тем же именем: {0}. Выберите другой каталог и повторите попытку.</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationReplaceConfirmation" xml:space="preserve">
+    <value>Целевая папка уже содержит данные: {0}. При переносе одноимённые файлы и папки будут перемещены в папку Hutao.MigrationBackup. Продолжить изменение каталога данных?</value>
+  </data>
+  <data name="ViewModelSettingStorageBackupProgress" xml:space="preserve">
+    <value>Создание локальной резервной копии</value>
+  </data>
+  <data name="ViewModelSettingStorageBackupLocation" xml:space="preserve">
+    <value>Выберите расположение за пределами папки данных для сохранения резервной копии.</value>
+  </data>
+  <data name="ViewModelSettingStorageBackupSuccess" xml:space="preserve">
+    <value>Резервная копия сохранена в {0}</value>
+  </data>
   <data name="ViewModelSettingStorageSetDataFolderTitle" xml:space="preserve">
     <value>Копирование файлов данных</value>
   </data>
@@ -2418,6 +2622,9 @@
   </data>
   <data name="ViewModelUserInvalid" xml:space="preserve">
     <value>Этот Cookie недействительный, операция не удалась</value>
+  </data>
+  <data name="ViewModelUserSmsChallengeUnavailable" xml:space="preserve">
+    <value>В этом ответе отсутствует проверочный запрос. Повторите попытку позже или войдите по QR-коду.</value>
   </data>
   <data name="ViewModelUserRemoved" xml:space="preserve">
     <value>Пользователь [{0}] успешно удален</value>
@@ -2725,11 +2932,89 @@
   <data name="ViewPageDailyNoteRemoveToolTip" xml:space="preserve">
     <value>Удалить роли</value>
   </data>
+  <data name="ViewPageDailyNotePinTileToolTip" xml:space="preserve">
+    <value>Обновить плитку</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundDescription" xml:space="preserve">
+    <value>После выбора персонажа его именная карточка будет использоваться как фон плитки меню «Пуск»</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundHeader" xml:space="preserve">
+    <value>Фон плитки</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundSearchPlaceholder" xml:space="preserve">
+    <value>Поиск персонажа (пиньинь/английский)</value>
+  </data>
+  <data name="ViewPageDailyNoteTileMsixOnlyHint" xml:space="preserve">
+    <value>Функция плиток поддерживается только в версии MSIX. Закрепите Snap Hutao в меню «Пуск», затем щёлкните правой кнопкой по плитке и измените размер на «Широкая» или «Большая».</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundNone" xml:space="preserve">
+    <value>Без фона</value>
+  </data>
+  <data name="ViewPageDailyNoteUnpinTileToolTip" xml:space="preserve">
+    <value>Удалить плитку</value>
+  </data>
   <data name="ViewPageDailyNoteResinDiscountUsed" xml:space="preserve">
     <value>Использовано попыток сокращения смолы</value>
   </data>
   <data name="ViewPageDailyNoteSettingAutoRefresh" xml:space="preserve">
     <value>Автообновление</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundRefresh" xml:space="preserve">
+    <value>Фоновое обновление плитки</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundRefreshDescription" xml:space="preserve">
+    <value>Зарегистрировать системную задачу планировщика: плитка будет обновляться по расписанию даже при закрытом Snap Hutao (только для версии MSIX)</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleScriptMissing" xml:space="preserve">
+    <value>Задача фонового обновления не может найти скрипт. Если антивирус блокирует TileRefresh.ps1 или TileRefresh.vbs, добавьте их в исключения и снова включите эту функцию.</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleScriptHostDisabled" xml:space="preserve">
+    <value>Системный хост сценариев отключён (групповой политикой или средствами безопасности), фоновое обновление не может работать. Разрешите выполнение wscript.exe и снова включите эту функцию.</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleVerificationRequired" xml:space="preserve">
+    <value>Для фонового обновления требуется проверка «человек-робот»: откройте страницу ежедневных заметок и обновите её один раз, чтобы пройти проверку</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileNotPackaged" xml:space="preserve">
+    <value>Плитки поддерживаются только в версии MSIX: приложение запущено без упаковки, обновление плитки невозможно</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileElevated" xml:space="preserve">
+    <value>Система отклонила обновление плитки: запустите Snap Hutao с обычными правами и повторите попытку</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileRejected" xml:space="preserve">
+    <value>Система не приняла обновление плитки: возможно, уведомления отключены. Разрешите уведомления для Snap Hutao в разделе «Параметры — Система — Уведомления»</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileContentFailed" xml:space="preserve">
+    <value>Не удалось сформировать содержимое плитки: фоновое изображение или значки недоступны. Попробуйте выбрать другой фон</value>
+  </data>
+  <data name="ViewModelDailyNoteClearTileNotPackaged" xml:space="preserve">
+    <value>Плитки поддерживаются только в версии MSIX: приложение запущено без упаковки, удаление плитки невозможно</value>
+  </data>
+  <data name="ViewModelDailyNoteClearTileElevated" xml:space="preserve">
+    <value>Система отклонила удаление плитки: запустите Snap Hutao с обычными правами и повторите попытку</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleRefreshFailed" xml:space="preserve">
+    <value>Недавние попытки фонового обновления не удались. Проверьте подключение к сети и состояние входа</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleFailed" xml:space="preserve">
+    <value>Последний запуск задачи фонового обновления завершился ошибкой. Подробности см. в журнале</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundRefreshScriptHint" xml:space="preserve">
+    <value>Зависимые файлы: TileRefresh.ps1, TileRefresh.vbs (в каталоге данных приложения). Если их блокирует средство безопасности, добавьте их в исключения.</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshFailed" xml:space="preserve">
+    <value>Не удалось зарегистрировать задачу планировщика фонового обновления. Подробности см. в журнале</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshScheduledInterval" xml:space="preserve">
+    <value>Задача планировщика фонового обновления зарегистрирована (каждые {0} мин)</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshScheduled" xml:space="preserve">
+    <value>Задача планировщика фонового обновления зарегистрирована</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshUnscheduled" xml:space="preserve">
+    <value>Задача планировщика фонового обновления удалена</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshRequiresMsix" xml:space="preserve">
+    <value>Фоновое обновление плитки поддерживается только в версии MSIX</value>
   </data>
   <data name="ViewPageDailyNoteSettingAutoRefreshDescription" xml:space="preserve">
     <value>Обновление добавленных заметок через выбранное время</value>
@@ -3007,11 +3292,38 @@
   <data name="ViewPageHutaoPassportNewUserNameHint" xml:space="preserve">
     <value>Введите новый адрес электронной почты</value>
   </data>
+  <data name="ViewPageHutaoPassportPasswordGenerateAction" xml:space="preserve">
+    <value>Создать пароль</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordHideAction" xml:space="preserve">
+    <value>Скрыть пароль</value>
+  </data>
   <data name="ViewPageHutaoPassportPasswordHint" xml:space="preserve">
     <value>Введите пароль</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordRequirementHint" xml:space="preserve">
     <value>Требуется не менее 8 символов</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordRevealAction" xml:space="preserve">
+    <value>Показать пароль</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthNormal" xml:space="preserve">
+    <value>Средний</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthNotEnoughHint" xml:space="preserve">
+    <value>Пароль слишком слабый: используйте более длинный пароль со строчными и прописными буквами, цифрами или символами</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthStrong" xml:space="preserve">
+    <value>Надёжный</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthVeryStrong" xml:space="preserve">
+    <value>Очень надёжный</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthVeryWeak" xml:space="preserve">
+    <value>Очень слабый</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthWeak" xml:space="preserve">
+    <value>Слабый</value>
   </data>
   <data name="ViewPageHutaoPassportRedeemCodeHint" xml:space="preserve">
     <value>Введите код обмена</value>
@@ -3033,6 +3345,15 @@
   </data>
   <data name="ViewPageLaunchGameAction" xml:space="preserve">
     <value>Game Launcher</value>
+  </data>
+  <data name="ViewPageLaunchGamePresetConfigure" xml:space="preserve">
+    <value>Управление предустановками</value>
+  </data>
+  <data name="ViewPageLaunchGamePresetHeader" xml:space="preserve">
+    <value>Предустановки конфигурации запуска</value>
+  </data>
+  <data name="ViewPageLaunchGamePresetPlaceholder" xml:space="preserve">
+    <value>Текущая конфигурация</value>
   </data>
   <data name="ViewPageLaunchGameAppearanceAspectRatioDescription" xml:space="preserve">
     <value>Быстро переключитесь на указанное разрешение и запустите игру, чтобы сохранить текущее разрешение</value>
@@ -3255,6 +3576,15 @@
   </data>
   <data name="ViewPageLaunchGameTargetFpsHeader" xml:space="preserve">
     <value>Целевая частота кадров</value>
+  </data>
+  <data name="ViewPageLaunchGameBackgroundFpsToggleHeader" xml:space="preserve">
+    <value>Ограничение FPS в фоне</value>
+  </data>
+  <data name="ViewPageLaunchGameBackgroundFpsHeader" xml:space="preserve">
+    <value>Целевая частота кадров в фоне</value>
+  </data>
+  <data name="ViewPageLaunchGameBackgroundFpsDescription" xml:space="preserve">
+    <value>После включения быстрого переключателя частоты кадров при переходе в другое приложение используется целевая частота кадров в фоне, а при возврате в игру восстанавливается основная целевая частота кадров.</value>
   </data>
   <data name="ViewPageLaunchGameTargetFpsHotSwitchHeader" xml:space="preserve">
     <value>Горячее переключение частоты кадров</value>
@@ -3681,6 +4011,15 @@
   </data>
   <data name="ViewPageSettingSetDataFolderDescription" xml:space="preserve">
     <value>После смены каталога папка будет автоматически скопирована, программа перезапустится и автоматически удалит старую папку</value>
+  </data>
+  <data name="ViewPageSettingMigrateDataFolderDescription" xml:space="preserve">
+    <value>Скопировать данные в новую папку; после перезапуска будет использовано новое расположение. Исходная папка сохранится.</value>
+  </data>
+  <data name="ViewPageSettingUserDataBackupHeader" xml:space="preserve">
+    <value>Создать локальную резервную копию данных</value>
+  </data>
+  <data name="ViewPageSettingUserDataBackupDescription" xml:space="preserve">
+    <value>Упаковать базу данных и файлы данных в ZIP и сохранить в указанную папку.</value>
   </data>
   <data name="ViewPageSettingSetDataFolderHeader" xml:space="preserve">
     <value>Изменить каталог данных</value>
@@ -4390,6 +4729,12 @@
   <data name="ViewPageLaunchGameIslandRedirectCatherineTeachingTipSubtitle" xml:space="preserve">
     <value>Изменяет переход к Кэтрин из ежедневных поручений в Справочнике искателя приключений так, чтобы сразу открывалось окно подтверждения награды за поручение у Кэтрин. При первом нажатии «Получить награду» сначала откроется страница экспедиций; при втором нажатии, если поручение выполнено, откроется интерфейс получения награды.</value>
   </data>
+  <data name="ViewPageLaunchGameIslandLegacyPaimonMenuHeader" xml:space="preserve">
+    <value>Старое меню Паймон</value>
+  </data>
+  <data name="ViewPageLaunchGameIslandLegacyPaimonMenuDescription" xml:space="preserve">
+    <value>Восстановить расположение «Магазина тысячи звёзд» и «Популярных миров» в меню Паймон</value>
+  </data>
   <data name="ViewDialogFastSkipTalkConfirmTitle" xml:space="preserve">
     <value>Убрать задержку пропуска диалогов</value>
   </data>
@@ -4676,7 +5021,7 @@
     <value>Выберите программу для запуска</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartPickPathDescription" xml:space="preserve">
-    <value>Выберите путь к программе, который нужно запустить, он должен заканчиваться на '.exe'</value>
+    <value>Выберите из установленных приложений или укажите исполняемый файл (.exe)</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartOpenCommunityAction" xml:space="preserve">
     <value>Перейти в сообщество за программами, которыми поделились</value>
@@ -4713,6 +5058,21 @@
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartExtracting" xml:space="preserve">
     <value>Распаковка {0} ({1}/{2})</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerTitle" xml:space="preserve">
+    <value>Выберите программу для запуска</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerSearchPlaceholder" xml:space="preserve">
+    <value>Поиск по названию приложения или пути</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerBrowse" xml:space="preserve">
+    <value>Обзор исполняемых файлов...</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerEmpty" xml:space="preserve">
+    <value>Подходящие приложения не найдены</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerLoading" xml:space="preserve">
+    <value>Загрузка списка приложений...</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartTitle" xml:space="preserve">
     <value>Скачать пользовательскую программу из пользовательского источника</value>
@@ -4799,7 +5159,7 @@
     <value>Путь к пользовательской программе запуска не задан</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramNotExists" xml:space="preserve">
-    <value>Пользовательская программа запуска не существует</value>
+    <value>Пользовательская программа запуска не существует или недоступна</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramLaunched" xml:space="preserve">
     <value>Пользовательская программа запущена</value>
@@ -5262,6 +5622,54 @@
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyan" xml:space="preserve">
     <value>Источник Mirror酱</value>
+  </data>
+  <data name="ViewDialogDownloadSourceOfficialPackagedDescription" xml:space="preserve">
+    <value>Обновление через установщик приложений Windows из официального источника Snap Hutao Remastered</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanApiError" xml:space="preserve">
+    <value>Mirror酱 (код ошибки {0}): {1}</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanExpired" xml:space="preserve">
+    <value>Срок действия CDK истёк. Продлите или замените CDK.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanInvalid" xml:space="preserve">
+    <value>CDK недействителен. Проверьте и введите его снова.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanQuota" xml:space="preserve">
+    <value>Лимит загрузок на сегодня исчерпан. Повторите попытку завтра.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanMismatch" xml:space="preserve">
+    <value>Этот CDK не подходит для данного пакета обновления. Замените CDK.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanBlocked" xml:space="preserve">
+    <value>CDK заблокирован. Обратитесь в службу поддержки Mirror酱.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanMissing" xml:space="preserve">
+    <value>Для текущей платформы и канала обновления нет доступных пакетов установки. Повторите попытку позже.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanParameters" xml:space="preserve">
+    <value>Неверные параметры запроса обновления. Сообщите об этом разработчикам приложения.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanTestKey" xml:space="preserve">
+    <value>Тестовый CDK не позволяет выполнять загрузку. Используйте рабочий CDK.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanUnknown" xml:space="preserve">
+    <value>Сбой службы обновления. Повторите попытку позже или обратитесь в техническую поддержку Mirror酱.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanForbidden" xml:space="preserve">
+    <value>Mirror酱 отклонил запрос (HTTP 403). Проверьте статус CDK и оставшуюся квоту, не повторяйте попытки подряд.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanNetwork" xml:space="preserve">
+    <value>Не удалось выполнить запрос к Mirror酱. Проверьте подключение к сети и повторите попытку.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanStorage" xml:space="preserve">
+    <value>Не удалось сохранить пакет установки Mirror酱. Проверьте свободное место на диске и права на запись.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanIntegrity" xml:space="preserve">
+    <value>Пакет установки Mirror酱 не прошёл проверку SHA-256, установка остановлена.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanPackageUnavailable" xml:space="preserve">
+    <value>Не удалось получить действительный пакет установки Mirror酱. Проверьте CDK или повторите попытку позже.</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyanDescription" xml:space="preserve">
     <value>Загрузка через CDN Mirror-чан, отличное соединение в континентальном Китае (требуется CDK)</value>
@@ -6242,12 +6650,6 @@
 
 Обычный запуск не ограничивается поддерживаемой версией Island; при включении расширенных функций Island совместимость проверяется отдельно.</value>
   </data>
-  <data name="ServiceUpdateOpenStoreContent" xml:space="preserve">
-    <value>Открыть Microsoft Store для получения обновления? Эта версия обновляется через магазин. Если новая версия ещё проходит проверку или распространяется поэтапно, обновление может быть временно недоступно в магазине — повторите попытку позже.</value>
-  </data>
-  <data name="ServiceUpdateOpenStoreFailed" xml:space="preserve">
-    <value>Не удалось открыть Microsoft Store или страницу продукта. Найдите Snap Hutao Remastered в Microsoft Store и проверьте обновления.</value>
-  </data>
   <data name="ViewGuideBundledImagesHeader" xml:space="preserve">
     <value>Графические ресурсы</value>
   </data>
@@ -6271,5 +6673,155 @@
   </data>
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Временно не удаётся подключиться к службе проверки учётной записи Island, проверка не завершена, игра продолжит работу. Повторите попытку после восстановления сети.</value>
+  </data>
+  <data name="ServiceUpdateRecommendPackaged" xml:space="preserve">
+    <value>Рекомендуется установить MSIX-пакет, чтобы получить более плавный процесс установки и обновления. Вы также можете продолжить обновлять текущую распакованную версию с помощью EXE.</value>
+  </data>
+  <data name="ViewDialogDownloadSourceAppInstaller" xml:space="preserve">
+    <value>Установить MSIX-пакет (рекомендуется)</value>
+  </data>
+  <data name="ServiceUpdateAppInstallerUnavailable" xml:space="preserve">
+    <value>Не найден поддерживаемый источник обновлений для текущей программы. Переустановите её с помощью файла .appinstaller, предоставленного на странице релиза.</value>
+  </data>
+  <data name="ServiceUpdateSystemPackageVolumeUnavailable" xml:space="preserve">
+    <value>Не найден доступный системный том приложений Windows, невозможно установить MSIX-пакет.</value>
+  </data>
+  <data name="ServiceUpdateMovePackageToSystemVolume" xml:space="preserve">
+    <value>Пакет MSIX Hutao установлен на несистемном диске. Сначала переместите Hutao на системный диск в разделе Windows «Установленные приложения», затем выполните обновление.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateTitle" xml:space="preserve">
+    <value>Обновление Alpha успешно</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateOpenDev" xml:space="preserve">
+    <value>Открыть ветку dev на GitHub</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateOpenComparison" xml:space="preserve">
+    <value>Открыть сравнение версий на GitHub</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateNewCommits" xml:space="preserve">
+    <value>Текущее обновление</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateOlderCommits" xml:space="preserve">
+    <value>Предыдущее обновление и ранее</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateLoadOlder" xml:space="preserve">
+    <value>Загрузить более ранние коммиты</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateRetry" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateOpenCommit" xml:space="preserve">
+    <value>Открыть коммит на GitHub</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateChangedFiles" xml:space="preserve">
+    <value>Изменённые файлы</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateSelectCommit" xml:space="preserve">
+    <value>Выберите коммит слева, чтобы просмотреть различия файлов.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateMissingRevision" xml:space="preserve">
+    <value>В этом установочном пакете отсутствует коммит сборки, поэтому невозможно определить объём текущего обновления.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateLoadFailed" xml:space="preserve">
+    <value>Не удалось прочитать журнал коммитов GitHub. Проверьте подключение или повторите попытку позже при достижении лимита API</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateNoNewCommits" xml:space="preserve">
+    <value>В этом диапазоне нет новых коммитов.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateNoChangedFiles" xml:space="preserve">
+    <value>В этом коммите нет изменённых файлов.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateNoTextDiff" xml:space="preserve">
+    <value>Для этого файла нет текстовых различий для предпросмотра или файл превышает 256 КБ. Можно просмотреть на GitHub.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateDiffFailed" xml:space="preserve">
+    <value>Не удалось загрузить различия файлов. Можно просмотреть на GitHub.</value>
+  </data>
+  <data name="ViewShortcutEditorTitle" xml:space="preserve">
+    <value>Задать горячую клавишу</value>
+  </data>
+  <data name="ViewShortcutEditorClear" xml:space="preserve">
+    <value>Очистить горячую клавишу</value>
+  </data>
+  <data name="ViewShortcutEditorCombination" xml:space="preserve">
+    <value>Нажмите клавишу или сочетание клавиш, можно с Ctrl, Shift или Alt</value>
+  </data>
+  <data name="ViewShortcutEditorInvalid" xml:space="preserve">
+    <value>Недопустимая горячая клавиша: текущая комбинация не подходит для этой горячей клавиши</value>
+  </data>
+  <data name="ViewShortcutEditorWarningTitle" xml:space="preserve">
+    <value>Использование одиночной горячей клавиши может повлиять на обычные действия или системные функции</value>
+  </data>
+  <data name="ViewShortcutEditorWarningToolTip" xml:space="preserve">
+    <value>Рекомендуется использовать вместе с клавишами-модификаторами (например, Ctrl, Alt или Win)</value>
+  </data>
+  <data name="ServiceUpdateMsixDeploymentTitle" xml:space="preserve">
+    <value>Выполняется развёртывание обновления Hutao</value>
+  </data>
+  <data name="ServiceUpdateMsixAwaitingDeploymentResult" xml:space="preserve">
+    <value>Ожидание подтверждения развёртывания от Windows…</value>
+  </data>
+  <data name="ServiceUpdateMsixCheckAfterRestart" xml:space="preserve">
+    <value>Windows ещё не подтвердила результат обновления. После полного выхода из Hutao и повторного открытия можно проверить, завершено ли обновление версии</value>
+  </data>
+  <data name="ServiceUpdateMsixWindowsDeploymentTitle" xml:space="preserve">
+    <value>Windows обновляет Hutao в фоновом режиме</value>
+  </data>
+  <data name="ServiceUpdateMsixRestart" xml:space="preserve">
+    <value>Развёртывание завершено. Откройте Hutao заново, чтобы использовать новую версию</value>
+  </data>
+  <data name="ServiceUpdateMsixOpenPackaged" xml:space="preserve">
+    <value>Развёртывание завершено. Откройте Hutao из пакета</value>
+  </data>
+  <data name="ServiceUpdateMsixWindowsDeploymentFailed" xml:space="preserve">
+    <value>Windows не удалось завершить фоновое обновление. Можно повторить попытку в настройках</value>
+  </data>
+  <data name="ViewPagePluginUpdateButton" xml:space="preserve">
+    <value>Обновить плагин</value>
+  </data>
+  <data name="ViewPagePluginApplyUpdateButton" xml:space="preserve">
+    <value>Применить отложенное обновление</value>
+  </data>
+  <data name="ViewPagePluginRollbackButton" xml:space="preserve">
+    <value>Откатить плагин</value>
+  </data>
+  <data name="ViewPagePluginTrustTitle" xml:space="preserve">
+    <value>Доверять нативному плагину?</value>
+  </data>
+  <data name="ViewPagePluginTrustWarning" xml:space="preserve">
+    <value>Плагин будет выполнять произвольный нативный код в процессе этой программы с теми же правами, что и сама программа. Доверяйте только плагинам, источник которых вы подтвердили.</value>
+  </data>
+  <data name="ViewPagePluginElevatedWarning" xml:space="preserve">
+    <value>Текущий процесс запущен с правами администратора.</value>
+  </data>
+  <data name="ViewPagePluginTrustButton" xml:space="preserve">
+    <value>Доверять этому плагину</value>
+  </data>
+  <data name="ViewPagePluginKeepData" xml:space="preserve">
+    <value>Параметры и данные плагина будут сохранены.</value>
+  </data>
+  <data name="ViewPagePluginEnableFirst" xml:space="preserve">
+    <value>Сначала включите плагин.</value>
+  </data>
+  <data name="ViewPagePluginRecovery" xml:space="preserve">
+    <value>В прошлый раз хост плагинов завершился некорректно, поэтому автоматическое включение в этот раз пропущено.</value>
+  </data>
+  <data name="ViewPagePluginPendingRestart" xml:space="preserve">
+    <value>Обновление отложено, будет применено после перезапуска.</value>
+  </data>
+  <data name="ViewPagePluginGameLibrariesWarning" xml:space="preserve">
+    <value>Этот плагин также запрашивает загрузку сторонних DLL в игру. Совместимость с игрой или системой защиты от читов, а также безопасность аккаунта не гарантируются. Проверьте источник и правила использования игры.</value>
+  </data>
+  <data name="ViewPagePluginLegacyStatus" xml:space="preserve">
+    <value>Устаревший плагин (SDK 1.x)</value>
+  </data>
+  <data name="ViewPagePluginLegacyDescription" xml:space="preserve">
+    <value>Этот плагин использует устаревший SDK и не может работать в текущем хосте. Установите версию, собранную на Plugin SDK 2.0.</value>
+  </data>
+  <data name="ViewPagePluginMoreActions" xml:space="preserve">
+    <value>Дополнительные действия с плагинами</value>
+  </data>
+  <data name="ViewPagePluginSettingInvalidInteger" xml:space="preserve">
+    <value>Введите допустимое 32-битное целое число.</value>
   </data>
 </root>

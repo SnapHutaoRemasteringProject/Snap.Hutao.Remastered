@@ -919,6 +919,9 @@
   <data name="ServiceBackgroundActivityMetadataInitializationDescription" xml:space="preserve">
     <value>En préparation ; si cela dure longtemps, essayez de redémarrer ou vérifiez le réseau / l'état du serveur</value>
   </data>
+  <data name="ServiceBackgroundActivityMetadataInitializationCompleted" xml:space="preserve">
+    <value>Métadonnées prêtes</value>
+  </data>
   <data name="ServiceBackgroundImageDecodeFailed" xml:space="preserve">
     <value>Impossible de décoder l'image d'arrière-plan : le système ne dispose d'aucun composant de décodage d'image utilisable, le changement de fond d'écran a été ignoré</value>
   </data>
@@ -967,6 +970,18 @@
   <data name="ServiceDailyNoteNotifierExpeditionHint" xml:space="preserve">
     <value>Les expéditions sont terminées</value>
   </data>
+  <data name="ServiceDailyNoteNotifierExpeditionCount" xml:space="preserve">
+    <value>Expéditions {0}/{1}</value>
+  </data>
+  <data name="ServiceDailyNoteNotifierExpeditionProgress" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="ServiceDailyNoteTileLabelValue" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="ServiceDailyNoteTileImageDownloadFailed" xml:space="preserve">
+    <value>Échec du téléchargement de l'image : {0}</value>
+  </data>
   <data name="ServiceDailyNoteNotifierHomeCoin" xml:space="preserve">
     <value>Monnaie du royaume</value>
   </data>
@@ -993,6 +1008,12 @@
   </data>
   <data name="ServiceDailyNoteNotifierTransformerHint" xml:space="preserve">
     <value>Le Transformateur paramétrique est prêt</value>
+  </data>
+  <data name="ServiceDailyNoteTileTransformerHours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="ServiceDailyNoteTileTransformerMinutes" xml:space="preserve">
+    <value>{0} min</value>
   </data>
   <data name="ServiceGachaLogFactoryAvatarWishName" xml:space="preserve">
     <value>Vœu événement de personnage</value>
@@ -1225,6 +1246,30 @@ Espace disponible : {2}</value>
   <data name="ServiceMetadataVersionNotSupported" xml:space="preserve">
     <value>Votre version de Snap Hutao est trop ancienne, veuillez la mettre à jour dès que possible</value>
   </data>
+  <data name="ServiceMetadataInitializationFailed" xml:space="preserve">
+    <value>Échec de l'initialisation des métadonnées ; une nouvelle tentative sera effectuée automatiquement après le rétablissement du réseau</value>
+  </data>
+  <data name="ServiceMetadataSourceFallback" xml:space="preserve">
+    <value>Retour à la source de métadonnées Git</value>
+  </data>
+  <data name="ServiceMetadataBundleDownloadFailed" xml:space="preserve">
+    <value>Échec du téléchargement du paquet de métadonnées</value>
+  </data>
+  <data name="ServiceMetadataBundleInvalid" xml:space="preserve">
+    <value>Échec de la validation du paquet de métadonnées</value>
+  </data>
+  <data name="ServiceMetadataBundleDownloading" xml:space="preserve">
+    <value>Téléchargement ({0}% {1}/{2})</value>
+  </data>
+  <data name="ServiceMetadataBundleDownloadingIndeterminate" xml:space="preserve">
+    <value>Téléchargement ({0} téléchargé)</value>
+  </data>
+  <data name="ServiceMetadataBundleValidating" xml:space="preserve">
+    <value>Validation du paquet de métadonnées</value>
+  </data>
+  <data name="ServiceMetadataDecoding" xml:space="preserve">
+    <value>Analyse des métadonnées</value>
+  </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>Opération sur les ressources du jeu annulée</value>
   </data>
@@ -1266,6 +1311,9 @@ Espace disponible : {2}</value>
   </data>
   <data name="ServiceUserProcessInputCookieDialogTitle" xml:space="preserve">
     <value>Récupération des informations utilisateur, veuillez patienter...</value>
+  </data>
+  <data name="ServiceUserGameRolesInvalidResponse" xml:space="preserve">
+    <value>Le format des données de personnages Genshin Impact renvoyées par HoYoLAB est anormal ; impossible de lire la liste des personnages.</value>
   </data>
   <data name="ServiceUserUserInfoContainsNoGameRole" xml:space="preserve">
     <value>Ce compte n'est pas encore lié à un personnage de jeu Genshin Impact</value>
@@ -1639,6 +1687,72 @@ Espace disponible : {2}</value>
   <data name="ViewDialogLaunchGameAccountTitle" xml:space="preserve">
     <value>Nommer le compte</value>
   </data>
+  <data name="ViewDialogLaunchGamePresetApply" xml:space="preserve">
+    <value>Appliquer</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetCurrent" xml:space="preserve">
+    <value>Configuration actuelle</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDefaultName" xml:space="preserve">
+    <value>Préréglage {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDefaultValue" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDeleteConfig" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetDisabled" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetEnabled" xml:space="preserve">
+    <value>Activé</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetHeader" xml:space="preserve">
+    <value>Préréglage</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetHint" xml:space="preserve">
+    <value>Sélectionnez un préréglage puis cliquez sur Appliquer pour changer la configuration de lancement ; la création d'une configuration enregistre les paramètres actuels du lanceur, et toute modification des options de lancement est automatiquement enregistrée dans le préréglage actuel</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetNameHeader" xml:space="preserve">
+    <value>Nom de la configuration</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetNewConfig" xml:space="preserve">
+    <value>Nouvelle configuration</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryHeader" xml:space="preserve">
+    <value>Contenu de la configuration</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryPlatform" xml:space="preserve">
+    <value>Plateforme : {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryResolution" xml:space="preserve">
+    <value>Résolution : {0} × {1}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryTargetFps" xml:space="preserve">
+    <value>Fréquence d'images cible : {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryTouch" xml:space="preserve">
+    <value>Écran tactile : {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetSummaryWindowMode" xml:space="preserve">
+    <value>Mode de fenêtre : {0}</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetTitle" xml:space="preserve">
+    <value>Préréglages de configuration de lancement</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeBorderless" xml:space="preserve">
+    <value>Fenêtre sans bordure</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeExclusive" xml:space="preserve">
+    <value>Plein écran exclusif</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeFullScreen" xml:space="preserve">
+    <value>Plein écran</value>
+  </data>
+  <data name="ViewDialogLaunchGamePresetWindowModeWindowed" xml:space="preserve">
+    <value>Fenêtré</value>
+  </data>
   <data name="ViewDialogLaunchGameConfigurationFixDialogHint" xml:space="preserve">
     <value>Veuillez sélectionner le serveur de jeu correspondant au chemin de jeu actuel</value>
   </data>
@@ -1785,6 +1899,30 @@ Espace disponible : {2}</value>
   </data>
   <data name="ViewGuideStepDataFolderHint" xml:space="preserve">
     <value>* Le dossier de données par défaut sera supprimé lors de la désinstallation, modifiable ultérieurement dans les paramètres</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
+    <value>Importer les anciennes données</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
+    <value>Sélectionnez l'ancien dossier de données contenant Userdata.db ; la base de données sera copiée dans le dossier de données indiqué ci-dessus.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
+    <value>Le dossier sélectionné est le dossier de données actuel. Veuillez choisir l'emplacement de l'ancienne base de données.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
+    <value>Après le redémarrage, la base de données importée sera utilisée. La base de données actuelle sera sauvegardée dans le dossier de données actuel sous un nom commençant par Userdata.before-import. Continuer l'importation ?</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
+    <value>Impossible de trouver Userdata.db dans le dossier sélectionné. Veuillez choisir le dossier contenant la base de données.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
+    <value>L'ancienne base de données est prête ; elle prendra effet après le redémarrage.</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
+    <value>Impossible d'importer les anciennes données. {0}</value>
+  </data>
+  <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
+    <value>Ce démarrage utilise toujours la base de données actuelle. Les données à importer ont été conservées ; une nouvelle tentative sera effectuée au prochain démarrage. {0}</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Environnement</value>
@@ -2064,6 +2202,42 @@ Espace disponible : {2}</value>
   </data>
   <data name="ViewModelDailyNoteRequestProgressTitle" xml:space="preserve">
     <value>Obtention des informations de Notes en temps réel, veuillez patienter</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileCompleteHint" xml:space="preserve">
+    <value>Tuile mise à jour ; les notes en temps réel ne s'affichent que sur les tuiles larges et grandes</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileFailed" xml:space="preserve">
+    <value>Échec de la mise à jour de la tuile</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundFailed" xml:space="preserve">
+    <value>Échec de la définition de l'arrière-plan de la tuile, veuillez réessayer plus tard</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundLoadFailed" xml:space="preserve">
+    <value>Échec du chargement de la liste des personnages d'arrière-plan de la tuile</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundSet" xml:space="preserve">
+    <value>Arrière-plan de la tuile défini avec succès</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundDownloading" xml:space="preserve">
+    <value>Téléchargement de l'image d'arrière-plan de « {0} »…</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundDownloadCompleted" xml:space="preserve">
+    <value>L'image d'arrière-plan de « {0} » a été mise à jour</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundDownloadFallback" xml:space="preserve">
+    <value>La dernière image d'arrière-plan de « {0} » n'a pas pu être obtenue ; l'arrière-plan précédent est conservé</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundDownloadFailed" xml:space="preserve">
+    <value>Échec du téléchargement de l'image d'arrière-plan de « {0} » ; la tuile est temporairement sans arrière-plan</value>
+  </data>
+  <data name="ViewModelDailyNoteClearTileComplete" xml:space="preserve">
+    <value>Tuile supprimée</value>
+  </data>
+  <data name="ViewModelDailyNoteClearTileFailed" xml:space="preserve">
+    <value>Échec de la suppression de la tuile</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundCleared" xml:space="preserve">
+    <value>Arrière-plan de la tuile supprimé</value>
   </data>
   <data name="ViewModelExportSuccessMessage" xml:space="preserve">
     <value>Enregistré avec succès à l'emplacement sélectionné</value>
@@ -2356,6 +2530,36 @@ Espace disponible : {2}</value>
   <data name="ViewModelSettingStorageSetDataFolderDescription3" xml:space="preserve">
     <value>Le dossier sélectionné '{0}' n'est pas vide. Les fichiers existants seront écrasés</value>
   </data>
+  <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
+    <value>Le dossier actuel ne contient aucune base de données migrable, et le dossier sélectionné contient déjà une ancienne base de données. Veuillez importer les anciennes données dans l'assistant de premier démarrage.</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationProgress" xml:space="preserve">
+    <value>Migration des données</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationCompress" xml:space="preserve">
+    <value>Compression des données</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationTransfer" xml:space="preserve">
+    <value>Déplacement de l'archive</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationExtract" xml:space="preserve">
+    <value>Extraction vers le nouveau dossier</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationConflict" xml:space="preserve">
+    <value>Un élément du même nom est apparu à l'emplacement cible pendant la migration : {0}. Veuillez choisir un autre répertoire et confirmer avant de réessayer.</value>
+  </data>
+  <data name="ViewModelSettingStorageMigrationReplaceConfirmation" xml:space="preserve">
+    <value>Le dossier cible contient déjà des éléments : {0}. Lors de la migration, les fichiers et dossiers de même nom dans la cible seront déplacés dans le dossier Hutao.MigrationBackup. Continuer à modifier le répertoire de données ?</value>
+  </data>
+  <data name="ViewModelSettingStorageBackupProgress" xml:space="preserve">
+    <value>Création d'une sauvegarde locale</value>
+  </data>
+  <data name="ViewModelSettingStorageBackupLocation" xml:space="preserve">
+    <value>Veuillez choisir un emplacement situé hors du dossier de données pour enregistrer la sauvegarde.</value>
+  </data>
+  <data name="ViewModelSettingStorageBackupSuccess" xml:space="preserve">
+    <value>Sauvegarde enregistrée dans {0}</value>
+  </data>
   <data name="ViewModelSettingStorageSetDataFolderTitle" xml:space="preserve">
     <value>Copier les fichiers de données</value>
   </data>
@@ -2418,6 +2622,9 @@ Espace disponible : {2}</value>
   </data>
   <data name="ViewModelUserInvalid" xml:space="preserve">
     <value>Ce cookie n'est pas valide et l'opération a échoué</value>
+  </data>
+  <data name="ViewModelUserSmsChallengeUnavailable" xml:space="preserve">
+    <value>Cette réponse n'inclut pas de défi de vérification. Veuillez réessayer plus tard ou utiliser la connexion par code QR.</value>
   </data>
   <data name="ViewModelUserRemoved" xml:space="preserve">
     <value>L'utilisateur [{0}] a été supprimé avec succès</value>
@@ -2725,11 +2932,89 @@ Espace disponible : {2}</value>
   <data name="ViewPageDailyNoteRemoveToolTip" xml:space="preserve">
     <value>Supprimer le rôle</value>
   </data>
+  <data name="ViewPageDailyNotePinTileToolTip" xml:space="preserve">
+    <value>Mettre à jour la tuile</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundDescription" xml:space="preserve">
+    <value>Après avoir choisi un personnage, son image de carte de visite servira d'arrière-plan à la tuile du menu Démarrer</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundHeader" xml:space="preserve">
+    <value>Arrière-plan de la tuile</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundSearchPlaceholder" xml:space="preserve">
+    <value>Rechercher un personnage (pinyin/anglais)</value>
+  </data>
+  <data name="ViewPageDailyNoteTileMsixOnlyHint" xml:space="preserve">
+    <value>La fonction de tuile n'est prise en charge que par le paquet d'installation MSIX. Épinglez le lanceur Hutao au menu Démarrer, puis cliquez avec le bouton droit sur la tuile et réglez sa taille sur « Large » ou « Grande » pour l'activer.</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundNone" xml:space="preserve">
+    <value>Aucun arrière-plan</value>
+  </data>
+  <data name="ViewPageDailyNoteUnpinTileToolTip" xml:space="preserve">
+    <value>Supprimer la tuile</value>
+  </data>
   <data name="ViewPageDailyNoteResinDiscountUsed" xml:space="preserve">
     <value>Réductions de coût utilisées cette semaine</value>
   </data>
   <data name="ViewPageDailyNoteSettingAutoRefresh" xml:space="preserve">
     <value>Actualisation automatique</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundRefresh" xml:space="preserve">
+    <value>Actualiser la tuile en arrière-plan</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundRefreshDescription" xml:space="preserve">
+    <value>Enregistre une tâche planifiée système pour mettre à jour la tuile régulièrement même lorsque Hutao n'est pas en cours d'exécution (version MSIX uniquement)</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleScriptMissing" xml:space="preserve">
+    <value>Le script de la tâche d'actualisation en arrière-plan est introuvable. Si un antivirus a bloqué TileRefresh.ps1 ou TileRefresh.vbs, veuillez les ajouter à la liste blanche puis réactiver cette fonction.</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleScriptHostDisabled" xml:space="preserve">
+    <value>L'hôte de script système est désactivé (stratégie de groupe ou logiciel de sécurité) ; l'actualisation en arrière-plan ne peut pas s'exécuter. Veuillez autoriser l'exécution de wscript.exe puis réactiver cette fonction.</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleVerificationRequired" xml:space="preserve">
+    <value>L'actualisation en arrière-plan nécessite une vérification anti-robot : ouvrez la page des notes quotidiennes et actualisez-la une fois pour terminer la vérification</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileNotPackaged" xml:space="preserve">
+    <value>La tuile n'est prise en charge que par le paquet MSIX : l'application s'exécute actuellement sans empaquetage, impossible de mettre à jour la tuile</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileElevated" xml:space="preserve">
+    <value>La mise à jour de la tuile a été refusée par le système : veuillez exécuter Hutao avec des privilèges normaux puis réessayer</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileRejected" xml:space="preserve">
+    <value>Le système n'a pas accepté la mise à jour de la tuile : les notifications sont peut-être désactivées, autorisez Hutao dans « Paramètres - Système - Notifications »</value>
+  </data>
+  <data name="ViewModelDailyNoteUpdateTileContentFailed" xml:space="preserve">
+    <value>Échec de la génération du contenu de la tuile : l'image d'arrière-plan ou les ressources d'icône sont indisponibles, veuillez essayer de choisir un autre arrière-plan</value>
+  </data>
+  <data name="ViewModelDailyNoteClearTileNotPackaged" xml:space="preserve">
+    <value>La tuile n'est prise en charge que par le paquet MSIX : l'application s'exécute actuellement sans empaquetage, impossible de supprimer la tuile</value>
+  </data>
+  <data name="ViewModelDailyNoteClearTileElevated" xml:space="preserve">
+    <value>La suppression de la tuile a été refusée par le système : veuillez exécuter Hutao avec des privilèges normaux puis réessayer</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleRefreshFailed" xml:space="preserve">
+    <value>L'actualisation en arrière-plan a récemment échoué, veuillez vérifier le réseau et l'état de connexion</value>
+  </data>
+  <data name="ViewModelDailyNoteTileScheduleFailed" xml:space="preserve">
+    <value>La dernière exécution de la tâche d'actualisation en arrière-plan a échoué, consultez les journaux pour plus de détails</value>
+  </data>
+  <data name="ViewPageDailyNoteTileBackgroundRefreshScriptHint" xml:space="preserve">
+    <value>Fichiers requis : TileRefresh.ps1, TileRefresh.vbs (dans le répertoire de données de l'application). Ajoutez-les à la liste blanche s'ils sont bloqués par un logiciel de sécurité.</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshFailed" xml:space="preserve">
+    <value>Échec de l'enregistrement de la tâche planifiée d'actualisation en arrière-plan, consultez les journaux pour plus de détails</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshScheduledInterval" xml:space="preserve">
+    <value>Tâche planifiée d'actualisation en arrière-plan enregistrée (toutes les {0} minutes)</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshScheduled" xml:space="preserve">
+    <value>Tâche planifiée d'actualisation en arrière-plan enregistrée</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshUnscheduled" xml:space="preserve">
+    <value>Tâche planifiée d'actualisation en arrière-plan supprimée</value>
+  </data>
+  <data name="ViewModelDailyNoteTileBackgroundRefreshRequiresMsix" xml:space="preserve">
+    <value>L'actualisation de la tuile en arrière-plan n'est prise en charge que par la version MSIX</value>
   </data>
   <data name="ViewPageDailyNoteSettingAutoRefreshDescription" xml:space="preserve">
     <value>Actualiser les notes en temps réel ajoutées après l'intervalle de temps sélectionné</value>
@@ -3007,11 +3292,38 @@ Espace disponible : {2}</value>
   <data name="ViewPageHutaoPassportNewUserNameHint" xml:space="preserve">
     <value>Veuillez entrer un nouvel e-mail</value>
   </data>
+  <data name="ViewPageHutaoPassportPasswordGenerateAction" xml:space="preserve">
+    <value>Générer un mot de passe</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordHideAction" xml:space="preserve">
+    <value>Masquer le mot de passe</value>
+  </data>
   <data name="ViewPageHutaoPassportPasswordHint" xml:space="preserve">
     <value>Veuillez saisir le mot de passe</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordRequirementHint" xml:space="preserve">
     <value>Au moins 8 caractères sont requis</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordRevealAction" xml:space="preserve">
+    <value>Afficher le mot de passe</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthNormal" xml:space="preserve">
+    <value>Moyen</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthNotEnoughHint" xml:space="preserve">
+    <value>Force du mot de passe insuffisante ; utilisez un mot de passe plus long comprenant des lettres majuscules et minuscules, des chiffres ou des symboles</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthStrong" xml:space="preserve">
+    <value>Fort</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthVeryStrong" xml:space="preserve">
+    <value>Très fort</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthVeryWeak" xml:space="preserve">
+    <value>Très faible</value>
+  </data>
+  <data name="ViewPageHutaoPassportPasswordStrengthWeak" xml:space="preserve">
+    <value>Faible</value>
   </data>
   <data name="ViewPageHutaoPassportRedeemCodeHint" xml:space="preserve">
     <value>Veuillez saisir le code d'échange</value>
@@ -3033,6 +3345,15 @@ Espace disponible : {2}</value>
   </data>
   <data name="ViewPageLaunchGameAction" xml:space="preserve">
     <value>Lanceur de jeu</value>
+  </data>
+  <data name="ViewPageLaunchGamePresetConfigure" xml:space="preserve">
+    <value>Gérer les préréglages</value>
+  </data>
+  <data name="ViewPageLaunchGamePresetHeader" xml:space="preserve">
+    <value>Préréglages de configuration de lancement</value>
+  </data>
+  <data name="ViewPageLaunchGamePresetPlaceholder" xml:space="preserve">
+    <value>Configuration actuelle</value>
   </data>
   <data name="ViewPageLaunchGameAppearanceAspectRatioDescription" xml:space="preserve">
     <value>Passez rapidement à la résolution spécifiée et lancez le jeu pour enregistrer la résolution actuelle</value>
@@ -3249,6 +3570,15 @@ Espace disponible : {2}</value>
   </data>
   <data name="ViewPageLaunchGameTargetFpsHeader" xml:space="preserve">
     <value>Fréquence d'images cible</value>
+  </data>
+  <data name="ViewPageLaunchGameBackgroundFpsToggleHeader" xml:space="preserve">
+    <value>Limitation d'ips en arrière-plan</value>
+  </data>
+  <data name="ViewPageLaunchGameBackgroundFpsHeader" xml:space="preserve">
+    <value>Fréquence d'images cible en arrière-plan</value>
+  </data>
+  <data name="ViewPageLaunchGameBackgroundFpsDescription" xml:space="preserve">
+    <value>Une fois le raccourci de fréquence d'images activé, la fréquence cible en arrière-plan est utilisée lorsqu'on passe à une autre application, et la fréquence cible est rétablie au retour dans le jeu.</value>
   </data>
   <data name="ViewPageLaunchGameTargetFpsHotSwitchHeader" xml:space="preserve">
     <value>Commutateur chaud de fréquence d'images</value>
@@ -3675,6 +4005,15 @@ Espace disponible : {2}</value>
   </data>
   <data name="ViewPageSettingSetDataFolderDescription" xml:space="preserve">
     <value>Après avoir changé le répertoire, le dossier sera automatiquement copié, le programme redémarrera et supprimera automatiquement l'ancien dossier.</value>
+  </data>
+  <data name="ViewPageSettingMigrateDataFolderDescription" xml:space="preserve">
+    <value>Copie les données dans un nouveau dossier, utilisé après le redémarrage. Le dossier d'origine est conservé.</value>
+  </data>
+  <data name="ViewPageSettingUserDataBackupHeader" xml:space="preserve">
+    <value>Créer une sauvegarde locale des données</value>
+  </data>
+  <data name="ViewPageSettingUserDataBackupDescription" xml:space="preserve">
+    <value>Compresse la base de données et les fichiers de données dans un ZIP et l'enregistre dans le dossier spécifié.</value>
   </data>
   <data name="ViewPageSettingSetDataFolderHeader" xml:space="preserve">
     <value>Changer le répertoire de données</value>
@@ -4384,6 +4723,12 @@ Espace disponible : {2}</value>
   <data name="ViewPageLaunchGameIslandRedirectCatherineTeachingTipSubtitle" xml:space="preserve">
     <value>Remplace l'entrée des commissions journalières du Manuel de l'aventurier qui redirige vers Katheryne par l'ouverture directe de la fenêtre de confirmation des récompenses de commission de Katheryne. Le premier clic sur « Récupérer les récompenses » ouvre d'abord la page des expéditions d'aventure ; au deuxième clic, si la commission est terminée, l'interface de récupération des récompenses s'ouvre.</value>
   </data>
+  <data name="ViewPageLaunchGameIslandLegacyPaimonMenuHeader" xml:space="preserve">
+    <value>Ancien menu Paimon</value>
+  </data>
+  <data name="ViewPageLaunchGameIslandLegacyPaimonMenuDescription" xml:space="preserve">
+    <value>Rétablir l'emplacement de la « 千星商城 » et des « 人气奇域 » dans le menu Paimon</value>
+  </data>
   <data name="ViewDialogFastSkipTalkConfirmTitle" xml:space="preserve">
     <value>Supprimer le temps de recharge du saut de dialogue</value>
   </data>
@@ -4670,7 +5015,7 @@ Espace disponible : {2}</value>
     <value>Sélectionner le programme à lancer</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartPickPathDescription" xml:space="preserve">
-    <value>Sélectionnez le chemin du programme à lancer, se terminant par '.exe'</value>
+    <value>Choisissez parmi les applications installées ou parcourez un fichier exécutable (.exe)</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartOpenCommunityAction" xml:space="preserve">
     <value>Aller sur la communauté pour obtenir des programmes partagés</value>
@@ -4707,6 +5052,21 @@ Espace disponible : {2}</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartExtracting" xml:space="preserve">
     <value>Extraction de {0} ({1}/{2})</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerTitle" xml:space="preserve">
+    <value>Choisir le programme à lancer</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerSearchPlaceholder" xml:space="preserve">
+    <value>Rechercher un nom d'application ou un chemin</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerBrowse" xml:space="preserve">
+    <value>Parcourir un fichier exécutable...</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerEmpty" xml:space="preserve">
+    <value>Aucune application correspondante trouvée</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerLoading" xml:space="preserve">
+    <value>Chargement de la liste des applications...</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartTitle" xml:space="preserve">
     <value>Télécharger un programme personnalisé depuis une source personnalisée</value>
@@ -4793,7 +5153,7 @@ Espace disponible : {2}</value>
     <value>Chemin du programme de lancement personnalisé non défini</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramNotExists" xml:space="preserve">
-    <value>Le programme de lancement personnalisé n'existe pas</value>
+    <value>Le programme de lancement personnalisé n'existe pas ou n'est pas accessible</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramLaunched" xml:space="preserve">
     <value>Programme personnalisé lancé</value>
@@ -5256,6 +5616,54 @@ Espace disponible : {2}</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyan" xml:space="preserve">
     <value>Source Mirror酱</value>
+  </data>
+  <data name="ViewDialogDownloadSourceOfficialPackagedDescription" xml:space="preserve">
+    <value>Mettre à jour depuis la source officielle de Snap Hutao Remastered avec Windows App Installer</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanApiError" xml:space="preserve">
+    <value>Mirror酱 (code d'erreur {0}) : {1}</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanExpired" xml:space="preserve">
+    <value>Le CDK a expiré, veuillez le renouveler ou le remplacer.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanInvalid" xml:space="preserve">
+    <value>CDK non valide, veuillez le vérifier et le saisir à nouveau.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanQuota" xml:space="preserve">
+    <value>Le quota de téléchargements du jour est épuisé, veuillez réessayer demain.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanMismatch" xml:space="preserve">
+    <value>Ce CDK ne s'applique pas à ce paquet de mise à jour, veuillez le remplacer.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanBlocked" xml:space="preserve">
+    <value>Le CDK a été banni, veuillez contacter le support de Mirror酱.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanMissing" xml:space="preserve">
+    <value>Aucun paquet d'installation n'est disponible pour la plateforme et le canal de mise à jour actuels, veuillez réessayer plus tard.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanParameters" xml:space="preserve">
+    <value>Les paramètres de la requête de mise à jour sont incorrects, veuillez le signaler aux développeurs de l'application.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanTestKey" xml:space="preserve">
+    <value>Un CDK de test ne permet pas le téléchargement, veuillez utiliser un CDK officiel.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanUnknown" xml:space="preserve">
+    <value>Le service de mise à jour est anormal, veuillez réessayer plus tard ou contacter le support technique de Mirror酱.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanForbidden" xml:space="preserve">
+    <value>Mirror酱 a refusé la requête (HTTP 403). Veuillez vérifier l'état du CDK et le quota restant, et éviter les tentatives répétées.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanNetwork" xml:space="preserve">
+    <value>Échec de la requête à Mirror酱, veuillez vérifier le réseau puis réessayer.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanStorage" xml:space="preserve">
+    <value>Impossible d'enregistrer le paquet d'installation Mirror酱, veuillez vérifier l'espace disque et les droits d'écriture.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanIntegrity" xml:space="preserve">
+    <value>Le paquet d'installation Mirror酱 n'a pas passé la vérification SHA-256, l'installation a été arrêtée.</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanPackageUnavailable" xml:space="preserve">
+    <value>Aucun paquet d'installation Mirror酱 valide n'a été obtenu, veuillez vérifier le CDK ou réessayer plus tard.</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyanDescription" xml:space="preserve">
     <value>Téléchargement via le CDN Mirror酱, excellente connectivité en Chine continentale (nécessite un CDK)</value>
@@ -6236,12 +6644,6 @@ Après avoir mis à jour le jeu via un autre lanceur, vous pouvez cliquer sur «
 
 Le lancement normal n'est pas limité par la prise en charge des versions d'Island ; la compatibilité est vérifiée séparément lors de l'activation des fonctionnalités améliorées d'Island.</value>
   </data>
-  <data name="ServiceUpdateOpenStoreContent" xml:space="preserve">
-    <value>Voulez-vous ouvrir le Microsoft Store pour obtenir la mise à jour ? Cette version se met à jour via le Store. Si la nouvelle version est encore en cours de validation ou diffusée par étapes, le Store peut ne pas proposer la mise à jour pour le moment ; veuillez réessayer plus tard.</value>
-  </data>
-  <data name="ServiceUpdateOpenStoreFailed" xml:space="preserve">
-    <value>Impossible d'ouvrir le Microsoft Store ou la page du produit. Veuillez rechercher Snap Hutao Remastered dans le Microsoft Store et vérifier les mises à jour.</value>
-  </data>
   <data name="ViewGuideBundledImagesHeader" xml:space="preserve">
     <value>Ressources d'images</value>
   </data>
@@ -6265,5 +6667,155 @@ Le lancement normal n'est pas limité par la prise en charge des versions d'Isla
   </data>
   <data name="ServiceGameIslandVerificationUnavailable" xml:space="preserve">
     <value>Impossible de se connecter temporairement au service de vérification du compte Island ; cette vérification n'a pas abouti et le jeu continuera de s'exécuter. Veuillez réessayer une fois le réseau rétabli.</value>
+  </data>
+  <data name="ServiceUpdateRecommendPackaged" xml:space="preserve">
+    <value>Il est recommandé d'installer la version empaquetée MSIX pour bénéficier d'une expérience d'installation et de mise à jour plus fluide. Vous pouvez également continuer à utiliser le fichier EXE pour mettre à jour la version décompressée actuelle.</value>
+  </data>
+  <data name="ViewDialogDownloadSourceAppInstaller" xml:space="preserve">
+    <value>Installer la version empaquetée MSIX (recommandé)</value>
+  </data>
+  <data name="ServiceUpdateAppInstallerUnavailable" xml:space="preserve">
+    <value>Aucune source de mise à jour prise en charge par le programme actuel n'a été trouvée. Veuillez réinstaller à l'aide du fichier .appinstaller fourni sur la page des versions.</value>
+  </data>
+  <data name="ServiceUpdateSystemPackageVolumeUnavailable" xml:space="preserve">
+    <value>Impossible de trouver un volume d'application système Windows disponible, l'installation de la version empaquetée MSIX est impossible.</value>
+  </data>
+  <data name="ServiceUpdateMovePackageToSystemVolume" xml:space="preserve">
+    <value>La version empaquetée MSIX de Hutao est installée sur un disque non système. Veuillez d'abord déplacer Hutao vers le disque système dans « Applications installées » de Windows, puis effectuer la mise à jour.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateTitle" xml:space="preserve">
+    <value>Mise à jour Alpha réussie</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateOpenDev" xml:space="preserve">
+    <value>Voir la branche dev sur GitHub</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateOpenComparison" xml:space="preserve">
+    <value>Voir la comparaison des versions sur GitHub</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateNewCommits" xml:space="preserve">
+    <value>Cette mise à jour</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateOlderCommits" xml:space="preserve">
+    <value>Mise à jour précédente et antérieures</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateLoadOlder" xml:space="preserve">
+    <value>Charger les commits plus anciens</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateRetry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateOpenCommit" xml:space="preserve">
+    <value>Voir le commit sur GitHub</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateChangedFiles" xml:space="preserve">
+    <value>Fichiers modifiés</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateSelectCommit" xml:space="preserve">
+    <value>Sélectionnez un commit à gauche pour afficher les différences de fichiers.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateMissingRevision" xml:space="preserve">
+    <value>Ce package d'installation ne contient pas de commit de build, il est donc impossible de calculer l'étendue de cette mise à jour.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateLoadFailed" xml:space="preserve">
+    <value>Impossible de lire l'historique des commits GitHub. Veuillez vérifier votre connexion ou, si la limite de débit de l'API est atteinte, réessayer plus tard</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateNoNewCommits" xml:space="preserve">
+    <value>Aucun nouveau commit dans cette plage.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateNoChangedFiles" xml:space="preserve">
+    <value>Ce commit ne contient aucun fichier modifié.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateNoTextDiff" xml:space="preserve">
+    <value>Ce fichier ne présente aucune différence de texte prévisualisable, ou sa taille dépasse 256 Ko. Vous pouvez le consulter sur GitHub.</value>
+  </data>
+  <data name="ViewWindowAlphaUpdateDiffFailed" xml:space="preserve">
+    <value>Impossible de charger les différences du fichier. Vous pouvez le consulter sur GitHub.</value>
+  </data>
+  <data name="ViewShortcutEditorTitle" xml:space="preserve">
+    <value>Définir le raccourci clavier</value>
+  </data>
+  <data name="ViewShortcutEditorClear" xml:space="preserve">
+    <value>Effacer le raccourci clavier</value>
+  </data>
+  <data name="ViewShortcutEditorCombination" xml:space="preserve">
+    <value>Appuyez sur une touche ou une combinaison de touches, éventuellement avec Ctrl, Shift ou Alt</value>
+  </data>
+  <data name="ViewShortcutEditorInvalid" xml:space="preserve">
+    <value>Raccourci clavier non valide : la touche actuelle ne convient pas à ce raccourci</value>
+  </data>
+  <data name="ViewShortcutEditorWarningTitle" xml:space="preserve">
+    <value>L'utilisation d'une touche seule peut perturber le fonctionnement normal ou les fonctions du système</value>
+  </data>
+  <data name="ViewShortcutEditorWarningToolTip" xml:space="preserve">
+    <value>Il est recommandé de l'utiliser avec une touche de modification (Ctrl, Alt ou Win)</value>
+  </data>
+  <data name="ServiceUpdateMsixDeploymentTitle" xml:space="preserve">
+    <value>Déploiement de la mise à jour de Hutao</value>
+  </data>
+  <data name="ServiceUpdateMsixAwaitingDeploymentResult" xml:space="preserve">
+    <value>En attente de la confirmation de Windows pour la fin du déploiement…</value>
+  </data>
+  <data name="ServiceUpdateMsixCheckAfterRestart" xml:space="preserve">
+    <value>Windows n'a pas encore confirmé le résultat de la mise à jour. Après avoir complètement quitté Hutao et l'avoir rouvert, vous pourrez vérifier si la version a été mise à jour</value>
+  </data>
+  <data name="ServiceUpdateMsixWindowsDeploymentTitle" xml:space="preserve">
+    <value>Windows met à jour Hutao en arrière-plan</value>
+  </data>
+  <data name="ServiceUpdateMsixRestart" xml:space="preserve">
+    <value>Déploiement terminé, rouvrez Hutao pour utiliser la nouvelle version</value>
+  </data>
+  <data name="ServiceUpdateMsixOpenPackaged" xml:space="preserve">
+    <value>Déploiement terminé, veuillez ouvrir la version empaquetée de Hutao</value>
+  </data>
+  <data name="ServiceUpdateMsixWindowsDeploymentFailed" xml:space="preserve">
+    <value>Windows n'a pas pu terminer la mise à jour en arrière-plan, vous pouvez réessayer dans les paramètres</value>
+  </data>
+  <data name="ViewPagePluginUpdateButton" xml:space="preserve">
+    <value>Mettre à jour le plugin</value>
+  </data>
+  <data name="ViewPagePluginApplyUpdateButton" xml:space="preserve">
+    <value>Appliquer la mise à jour en attente</value>
+  </data>
+  <data name="ViewPagePluginRollbackButton" xml:space="preserve">
+    <value>Restaurer le plugin</value>
+  </data>
+  <data name="ViewPagePluginTrustTitle" xml:space="preserve">
+    <value>Faire confiance au plugin natif ?</value>
+  </data>
+  <data name="ViewPagePluginTrustWarning" xml:space="preserve">
+    <value>Le plugin exécutera du code natif arbitraire dans le processus de ce programme, avec les mêmes privilèges que celui-ci. Ne faites confiance qu'aux plugins dont vous avez confirmé la source.</value>
+  </data>
+  <data name="ViewPagePluginElevatedWarning" xml:space="preserve">
+    <value>Le processus actuel s'exécute avec des privilèges d'administrateur.</value>
+  </data>
+  <data name="ViewPagePluginTrustButton" xml:space="preserve">
+    <value>Faire confiance à ce plugin</value>
+  </data>
+  <data name="ViewPagePluginKeepData" xml:space="preserve">
+    <value>Les paramètres et les données du plugin seront conservés.</value>
+  </data>
+  <data name="ViewPagePluginEnableFirst" xml:space="preserve">
+    <value>Veuillez d'abord activer le plugin.</value>
+  </data>
+  <data name="ViewPagePluginRecovery" xml:space="preserve">
+    <value>L'hôte de plugin ne s'est pas arrêté correctement la dernière fois ; l'activation automatique a été ignorée cette fois-ci.</value>
+  </data>
+  <data name="ViewPagePluginPendingRestart" xml:space="preserve">
+    <value>La mise à jour est en attente et sera appliquée après le redémarrage.</value>
+  </data>
+  <data name="ViewPagePluginGameLibrariesWarning" xml:space="preserve">
+    <value>Ce plugin demande également de charger des DLL tierces dans le jeu. La compatibilité avec le jeu ou le système anti-triche, ainsi que la sécurité du compte, ne peuvent être garanties. Veuillez vérifier la source et les règles d'utilisation du jeu.</value>
+  </data>
+  <data name="ViewPagePluginLegacyStatus" xml:space="preserve">
+    <value>Plugin hérité (SDK 1.x)</value>
+  </data>
+  <data name="ViewPagePluginLegacyDescription" xml:space="preserve">
+    <value>Ce plugin utilise un SDK hérité et ne peut pas s'exécuter dans l'hôte actuel. Veuillez installer une version compilée avec le Plugin SDK 2.0.</value>
+  </data>
+  <data name="ViewPagePluginMoreActions" xml:space="preserve">
+    <value>Plus d'actions de plugin</value>
+  </data>
+  <data name="ViewPagePluginSettingInvalidInteger" xml:space="preserve">
+    <value>Veuillez saisir un entier 32 bits valide.</value>
   </data>
 </root>
