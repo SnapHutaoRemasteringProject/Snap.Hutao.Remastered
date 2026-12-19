@@ -10,6 +10,11 @@ public sealed partial class EquipIconConverter : ValueConverter<string, Uri>, II
 {
     public static Uri IconNameToUri(string name)
     {
+        if (name is UnknownMetadata.UnknownIconName)
+        {
+            return StaticResourcesEndpoints.ItemIconUnknown;
+        }
+
         return StaticResourcesEndpoints.StaticRaw("EquipIcon", $"{name}.png").ToUri();
     }
 

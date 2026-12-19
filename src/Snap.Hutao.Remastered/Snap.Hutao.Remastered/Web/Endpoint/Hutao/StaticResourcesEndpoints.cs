@@ -1,6 +1,8 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
+using Snap.Hutao.Remastered.Model.Metadata;
+
 namespace Snap.Hutao.Remastered.Web.Endpoint.Hutao;
 
 /// <remarks>
@@ -17,6 +19,9 @@ public static class StaticResourcesEndpoints
     public static Uri UIItemIconNone { get => StaticRaw("Bg", "UI_ItemIcon_None.png").ToUri(); }
 
     public static Uri UIAvatarIconSideNone { get => StaticRaw("AvatarIcon", "UI_AvatarIcon_Side_None.png").ToUri(); }
+
+    // The icon of an UnknownMetadata stand-in. It only exists under ItemIcon, whichever icon kind asks for it.
+    public static Uri ItemIconUnknown { get => StaticRaw("ItemIcon", $"{UnknownMetadata.UnknownIconName}.png").ToUri(); }
 
     public static string StaticRaw(string category, string fileName)
     {
