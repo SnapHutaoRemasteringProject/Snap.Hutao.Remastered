@@ -9,9 +9,11 @@ public static class MetadataCategories
 {
     public static readonly MetadataCategory Achievement = new("Achievement");
     public static readonly MetadataCategory AchievementGoal = new("AchievementGoal");
+    public static readonly MetadataCategory Anecdote = new("Anecdote");
     public static readonly MetadataCategory Avatar = new("Avatar", isScattered: true);
     public static readonly MetadataCategory AvatarCurve = new("AvatarCurve");
     public static readonly MetadataCategory AvatarPromote = new("AvatarPromote");
+    public static readonly MetadataCategory BeyondOutfitMembership = new("BeyondOutfitMembership");
 
     // "BeyondItem" is the JSON file name still published by Snap.Metadata; the proto category has
     // been renamed to BydMaterial (MetadataBuilder.ProtoBuilder.LegacyJsonFileNames keeps the pair).
@@ -29,6 +31,7 @@ public static class MetadataCategories
     public static readonly MetadataCategory Material = new("Material");
     public static readonly MetadataCategory Monster = new("Monster");
     public static readonly MetadataCategory MonsterCurve = new("MonsterCurve");
+    public static readonly MetadataCategory NameCard = new("NameCard");
     public static readonly MetadataCategory ProfilePicture = new("ProfilePicture");
     public static readonly MetadataCategory Reliquary = new("Reliquary");
     public static readonly MetadataCategory ReliquaryMainAffix = new("ReliquaryMainAffix");
@@ -50,9 +53,11 @@ public static class MetadataCategories
     [
         Achievement,
         AchievementGoal,
+        Anecdote,
         Avatar,
         AvatarCurve,
         AvatarPromote,
+        BeyondOutfitMembership,
         BydMaterial,
         Chapter,
         Combine,
@@ -66,6 +71,7 @@ public static class MetadataCategories
         Material,
         Monster,
         MonsterCurve,
+        NameCard,
         ProfilePicture,
         Reliquary,
         ReliquaryMainAffix,

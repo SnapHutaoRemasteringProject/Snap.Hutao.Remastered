@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package snap.hutao.metadata;
+
+option csharp_namespace = "MetadataBuilder.Proto";
+
+import "enums.proto";
+
+// ============================================================================
+// Anecdote
+// ============================================================================
+
+message Anecdote {
+  uint32 id = 1;
+  uint32 npc_id = 2;
+  uint32 avatar_id = 3;
+  string name = 4;
+  string hint = 5;
+  string description = 6;
+  AnecdoteType type = 7;
+  uint32 scene_id = 8;
+  repeated double position = 9;
+  repeated uint32 story_ids = 10;
+  repeated uint32 npc_ids = 11;
+  bool is_hidden = 12;
+}

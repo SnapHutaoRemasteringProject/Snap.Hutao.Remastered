@@ -11,9 +11,9 @@ public sealed class MetadataSchemaCoverageTest
     [TestMethod]
     public void ApplicationCategoriesAndIgnoredCategoriesDoNotOverlap()
     {
-        Assert.AreEqual(31, MetadataCategories.All.Length);
-        Assert.AreEqual(31, MetadataCategories.All.Select(category => category.ProtoName).Distinct(StringComparer.Ordinal).Count());
-        Assert.AreEqual(31, MetadataCategories.All.Select(category => category.Name).Distinct(StringComparer.Ordinal).Count());
+        Assert.AreEqual(34, MetadataCategories.All.Length);
+        Assert.AreEqual(34, MetadataCategories.All.Select(category => category.ProtoName).Distinct(StringComparer.Ordinal).Count());
+        Assert.AreEqual(34, MetadataCategories.All.Select(category => category.Name).Distinct(StringComparer.Ordinal).Count());
         Assert.AreEqual(0, MetadataCategories.All.Count(category => MetadataCategories.IgnoredProtoCategories.Contains(category.ProtoName)));
     }
 

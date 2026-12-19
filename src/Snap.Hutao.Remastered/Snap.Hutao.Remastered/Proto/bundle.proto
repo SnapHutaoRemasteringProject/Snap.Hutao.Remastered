@@ -5,10 +5,12 @@ package snap.hutao.remastered.metadata;
 import "common.proto";
 import "achievement.proto";
 import "achievement_goal.proto";
+import "anecdote.proto";
 import "avatar.proto";
 import "avatar_curve.proto";
 import "avatar_promote.proto";
 import "byd_material.proto";
+import "beyond_outfit_membership.proto";
 import "chapter.proto";
 import "combine.proto";
 import "cook_recipe.proto";
@@ -25,6 +27,7 @@ import "main_quest.proto";
 import "material.proto";
 import "monster.proto";
 import "monster_curve.proto";
+import "name_card.proto";
 import "profile_picture.proto";
 import "reliquary.proto";
 import "reliquary_affix_weight.proto";
@@ -90,4 +93,7 @@ message LanguageMetadata {
   repeated WeaponCurve weapon_curves = 35;
   repeated WeaponPromote weapon_promotes = 36;
   repeated Cutscene cutscenes = 37;
+  repeated Anecdote anecdotes = 38;
+  repeated BeyondOutfitMembership beyond_outfit_memberships = 39;
+  repeated NameCard name_cards = 40;
 }

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package snap.hutao.metadata;
+
+option csharp_namespace = "MetadataBuilder.Proto";
+
+// ============================================================================
+// Beyond outfit membership
+// ============================================================================
+
+message BeyondOutfitMembership {
+  int32 id = 1;
+  repeated BeyondOutfitUnit units = 2;
+}
+
+message BeyondOutfitUnit {
+  int32 costume_id = 1;
+  repeated BeyondOutfitSlotOption slot_options = 2;
+}
+
+message BeyondOutfitSlotOption {
+  repeated string slots = 1;
+}

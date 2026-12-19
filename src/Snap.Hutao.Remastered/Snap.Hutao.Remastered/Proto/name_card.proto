@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package snap.hutao.metadata;
+
+option csharp_namespace = "MetadataBuilder.Proto";
+
+import "enums.proto";
+
+// ============================================================================
+// Name card
+// ============================================================================
+
+message NameCard {
+  uint32 id = 1;
+  QualityType rank_level = 2;
+  ItemType item_type = 3;
+  string name = 4;
+  string description = 5;
+  string special_description = 6;
+  string icon = 7;
+  repeated string pictures = 8;
+}

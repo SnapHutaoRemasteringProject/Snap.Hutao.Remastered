@@ -537,6 +537,12 @@ enum CutsceneTraveler {
   CUTSCENE_TRAVELER_GIRL = 2;
 }
 
+enum AnecdoteType {
+  ANECDOTE_TYPE_DEFAULT = 0;
+  ANECDOTE_TYPE_INSTANT_REFRESH = 1;
+  ANECDOTE_TYPE_MUST_REFRESH = 2;
+}
+
 enum GachaType {
   GACHA_NONE = 0;
   GACHA_NEWBIE = 100;

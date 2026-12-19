@@ -22,6 +22,21 @@ public static class MetadataServiceImmutableArrayExtension
             return metadataService.FromCacheOrSourceAsync<Model.Metadata.Achievement.Achievement>(MetadataCategories.Achievement, token);
         }
 
+        public ValueTask<ImmutableArray<Anecdote>> GetAnecdoteArrayAsync(CancellationToken token = default)
+        {
+            return metadataService.FromCacheOrSourceAsync<Anecdote>(MetadataCategories.Anecdote, token);
+        }
+
+        public ValueTask<ImmutableArray<BeyondOutfitMembership>> GetBeyondOutfitMembershipArrayAsync(CancellationToken token = default)
+        {
+            return metadataService.FromCacheOrSourceAsync<BeyondOutfitMembership>(MetadataCategories.BeyondOutfitMembership, token);
+        }
+
+        public ValueTask<ImmutableArray<NameCard>> GetNameCardArrayAsync(CancellationToken token = default)
+        {
+            return metadataService.FromCacheOrSourceAsync<NameCard>(MetadataCategories.NameCard, token);
+        }
+
         public ValueTask<ImmutableArray<Chapter>> GetChapterArrayAsync(CancellationToken token = default)
         {
             return metadataService.FromCacheOrSourceAsync<Chapter>(MetadataCategories.Chapter, token);
