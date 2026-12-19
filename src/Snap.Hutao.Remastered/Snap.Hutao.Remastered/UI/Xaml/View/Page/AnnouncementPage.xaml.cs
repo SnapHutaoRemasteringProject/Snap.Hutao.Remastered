@@ -1,6 +1,7 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Snap.Hutao.Remastered.UI.Xaml.Control;
@@ -12,9 +13,15 @@ namespace Snap.Hutao.Remastered.UI.Xaml.View.Page;
 
 public sealed partial class AnnouncementPage : ScopedPage
 {
+    private readonly DispatcherQueueTimer announcementTimer;
+
     public AnnouncementPage()
     {
         InitializeComponent();
+        announcementTimer = DispatcherQueue.CreateTimer();
+        announcementTimer.Interval = TimeSpan.FromMinutes(1);
+        Loaded += OnPageLoaded;
+        Unloaded += OnPageUnloaded;
     }
 
     protected override void LoadingOverride()
@@ -23,6 +30,43 @@ public sealed partial class AnnouncementPage : ScopedPage
     }
 
     public new AnnouncementViewModel DataContext { get => Unsafe.As<AnnouncementViewModel>(base.DataContext); set => base.DataContext = value; }
+
+    private void OnPageLoaded(object sender, RoutedEventArgs args)
+    {
+        announcementTimer.Tick += OnAnnouncementTimerTick;
+        OnAnnouncementTimerTick(announcementTimer, args);
+        announcementTimer.Start();
+    }
+
+    private void OnPageUnloaded(object sender, RoutedEventArgs args)
+    {
+        announcementTimer.Stop();
+        announcementTimer.Tick -= OnAnnouncementTimerTick;
+    }
+
+    private void OnAnnouncementTimerTick(DispatcherQueueTimer sender, object args)
+    {
+        if (base.DataContext is not AnnouncementViewModel { Announcement: { } wrapper } || wrapper.List.IsDefaultOrEmpty)
+        {
+            return;
+        }
+
+        foreach (AnnouncementListWrapper category in wrapper.List)
+        {
+            if (category.List.IsDefaultOrEmpty)
+            {
+                continue;
+            }
+
+            foreach (Announcement announcement in category.List)
+            {
+                if (announcement.Type == 1)
+                {
+                    announcement.RefreshActivityTime();
+                }
+            }
+        }
+    }
 
     private AnnouncementListWrapper? GetAnnouncementCategory(AnnouncementWrapper? wrapper, int index)
     {

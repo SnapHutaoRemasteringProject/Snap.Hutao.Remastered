@@ -24,6 +24,7 @@ internal static class JsonSerializeContexts
         UiafJsonContext.Default,
         GamePackageJsonContext.Default,
         GameDataJsonContext.Default,
+        LaunchGameJsonContext.Default,
         BridgeJsonContext.Default,
         CacheJsonContext.Default,
         AgentJsonContext.Default,

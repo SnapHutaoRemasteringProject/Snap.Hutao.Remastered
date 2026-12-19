@@ -29,8 +29,5 @@ public sealed class Cutscene
     public ChapterId ChapterId { get; init; }
 
     [ProtoMember(7)]
-    public int VersionMajor { get; init; }
-
-    [ProtoMember(8)]
-    public int VersionMinor { get; init; }
+    public string Version { get; init; }
 }

@@ -42,7 +42,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
     file static class EntityFrameworkCoreInterceptors
     {
 #region Query1
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eG0CAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bm0CAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query1_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -50,7 +50,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eHwCAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bnwCAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Boolean Query1_Any2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -77,7 +77,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query1_Executor;
 #endregion Query1
 #region Query2
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eEADAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bkADAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query2_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -85,7 +85,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eE8DAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bk8DAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::Microsoft.EntityFrameworkCore.Query.IIncludableQueryable<TEntity, TProperty> Query2_Include2<TEntity, TProperty>(this global::System.Linq.IQueryable<TEntity> source, global::System.Linq.Expressions.Expression<global::System.Func<TEntity, TProperty>> navigationPropertyPath)
             where TEntity : class
         {
@@ -93,7 +93,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext.ToIncludable<TProperty>();
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eGQDAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bmQDAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query2_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -233,7 +233,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query2_Executor;
 #endregion Query2
 #region Query3
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eDoEAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bjoEAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query3_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -241,7 +241,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eEkEAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bkkEAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Boolean Query3_Any2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -283,7 +283,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query3_Executor;
 #endregion Query3
 #region Query4
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eE8FAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bk8FAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query4_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -291,7 +291,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eF4FAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bl4FAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query4_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -301,7 +301,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eIMFAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4boMFAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query4_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -367,7 +367,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query4_Executor;
 #endregion Query4
 #region Query5
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eIYGAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4boYGAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query5_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -375,7 +375,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eJUGAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bpUGAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query5_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -385,7 +385,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eLoGAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4broGAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query5_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -452,7 +452,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query5_Executor;
 #endregion Query5
 #region Query6
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eL4HAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4br4HAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query6_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -460,7 +460,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eM0HAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bs0HAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query6_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -470,7 +470,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6ePIHAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvIHAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::Microsoft.EntityFrameworkCore.Query.IIncludableQueryable<TEntity, TProperty> Query6_Include3<TEntity, TProperty>(this global::System.Linq.IQueryable<TEntity> source, global::System.Linq.Expressions.Expression<global::System.Func<TEntity, TProperty>> navigationPropertyPath)
             where TEntity : class
         {
@@ -478,7 +478,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext.ToIncludable<TProperty>();
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBMIAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhMIAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query6_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -593,7 +593,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query6_Executor;
 #endregion Query6
 #region Query7
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eAkJAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bgkJAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query7_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -601,7 +601,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBgJAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhgJAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query7_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -611,14 +611,14 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eDkJAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bjkJAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IOrderedQueryable<TSource> Query7_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eFAJAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4blAJAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query7_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -685,7 +685,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query7_Executor;
 #endregion Query7
 #region Query8
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eJUKAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bpUKAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query8_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -693,7 +693,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eKQKAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bqQKAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query8_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -706,7 +706,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNsKAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4btsKAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query8_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -773,7 +773,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query8_Executor;
 #endregion Query8
 #region Query9
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNsLAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4btsLAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query9_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -781,7 +781,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eOoLAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4buoLAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query9_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -848,7 +848,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query9_Executor;
 #endregion Query9
 #region Query10
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eM0MAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bs0MAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query10_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -856,7 +856,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNwMAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4btwMAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query10_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -921,7 +921,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query10_Executor;
 #endregion Query10
 #region Query11
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eOYNAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4buYNAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query11_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -929,7 +929,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6ePUNAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvUNAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query11_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -939,14 +939,14 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBYOAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhYOAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TResult> Query11_Select3<TSource, TResult>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TResult>> selector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext.ToType<TResult>();
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eC8OAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bi8OAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource Query11_Single4<TSource>(this global::System.Linq.IQueryable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -971,7 +971,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query11_Executor;
 #endregion Query11
 #region Query12
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eCEPAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4biEPAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query12_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -979,7 +979,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eDAPAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bjAPAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query12_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1048,7 +1048,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query12_Executor;
 #endregion Query12
 #region Query13
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eEEQAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bkEQAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query13_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1056,7 +1056,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eFAQAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4blAQAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query13_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1122,7 +1122,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query13_Executor;
 #endregion Query13
 #region Query14
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eFsRAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4blsRAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query14_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1130,7 +1130,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eGoRAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bmoRAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query14_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1196,7 +1196,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query14_Executor;
 #endregion Query14
 #region Query15
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eHsSAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bnsSAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query15_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1204,7 +1204,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eIoSAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4booSAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query15_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1214,7 +1214,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eK8SAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bq8SAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query15_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1283,7 +1283,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query15_Executor;
 #endregion Query15
 #region Query16
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eKATAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bqATAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query16_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1291,7 +1291,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eK8TAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bq8TAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query16_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1301,7 +1301,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNQTAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4btQTAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Int32 Query16_Count3<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1326,7 +1326,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query16_Executor;
 #endregion Query16
 #region Query17
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eD4VAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bj4VAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query17_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1334,7 +1334,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eE0VAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bk0VAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query17_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1345,14 +1345,14 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eK0VAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bq0VAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IOrderedQueryable<TSource> Query17_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNcVAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4btcVAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query17_Take4<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Int32 count)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1361,7 +1361,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eOIVAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4buIVAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query17_ToArray5<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1430,7 +1430,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query17_Executor;
 #endregion Query17
 #region Query18
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eOgWAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bugWAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query18_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1438,7 +1438,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6ePcWAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvcWAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query18_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1504,7 +1504,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query18_Executor;
 #endregion Query18
 #region Query19
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBcYAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhcYAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query19_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1512,7 +1512,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eCYYAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4biYYAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query19_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1578,7 +1578,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query19_Executor;
 #endregion Query19
 #region Query20
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eDwZAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bjwZAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query20_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1586,7 +1586,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eEsZAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bksZAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query20_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1596,14 +1596,14 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eHAZAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bnAZAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IOrderedQueryable<TSource> Query20_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eIcZAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bocZAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query20_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1680,7 +1680,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query20_Executor;
 #endregion Query20
 #region Query21
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eIQaAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4boQaAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query21_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1688,7 +1688,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eJMaAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bpMaAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query21_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1754,7 +1754,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query21_Executor;
 #endregion Query21
 #region Query22
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eKobAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bqobAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query22_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1762,7 +1762,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eLkbAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4brkbAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query22_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1828,7 +1828,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query22_Executor;
 #endregion Query22
 #region Query23
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eLccAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4brccAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query23_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1836,7 +1836,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eMYcAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bsYcAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query23_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1846,7 +1846,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eN8cAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bt8cAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query23_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1913,7 +1913,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query23_Executor;
 #endregion Query23
 #region Query24
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6ePQdAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvQdAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query24_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1921,7 +1921,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eAMeAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bgMeAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query24_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -1990,7 +1990,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query24_Executor;
 #endregion Query24
 #region Query25
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBofAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhofAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query25_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -1998,7 +1998,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eCkfAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bikfAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query25_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -2064,7 +2064,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query25_Executor;
 #endregion Query25
 #region Query26
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eDMgAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bjMgAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query26_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -2072,7 +2072,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eEIgAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bkIgAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query26_SingleOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -2138,7 +2138,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query26_Executor;
 #endregion Query26
 #region Query27
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eAYhAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bgYhAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query27_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -2146,14 +2146,14 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBUhAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhUhAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TResult> Query27_Select2<TSource, TResult>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TResult>> selector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext.ToType<TResult>();
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eCghAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bighAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query27_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -2179,7 +2179,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query27_Executor;
 #endregion Query27
 #region Query28
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6ePkhAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvkhAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query28_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -2187,7 +2187,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eAgiAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bggiAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query28_FirstOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -2260,7 +2260,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query28_Executor;
 #endregion Query28
 #region Query29
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6ePIiAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvIiAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query29_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -2268,14 +2268,14 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eAEjAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bgEjAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IOrderedQueryable<TSource> Query29_OrderBy2<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBYjAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhYjAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query29_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -2349,7 +2349,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query29_Executor;
 #endregion Query29
 #region Query30
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eC8kAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bi8kAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query30_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -2357,7 +2357,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eD4kAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bj4kAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TSource> Query30_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -2368,7 +2368,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eG4kAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bm4kAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource[] Query30_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -2442,7 +2442,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query30_Executor;
 #endregion Query30
 #region Query31
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eH4lAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bn4lAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query31_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -2450,7 +2450,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eI0lAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bo0lAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static TSource? Query31_FirstOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
@@ -2525,7 +2525,7 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static object Query31_Executor;
 #endregion Query31
 #region Query32
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eJkmAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bn4mAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
         public static global::System.Linq.IQueryable<TEntity> Query32_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
@@ -2533,8 +2533,322 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eKgmAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query32_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bo0mAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource? Query32_FirstOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        {
+            var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
+            var queryContext = precompiledQueryContext.QueryContext;
+            Query32_Executor ??= Query32_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            return ((Func<QueryContext, TSource>)(Query32_Executor))(queryContext);
+        }
+
+        private static object Query32_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        {
+            var relationalModel = dbContext.Model.GetRelationalModel();
+            var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
+            var materializerLiftableConstantContext = new RelationalMaterializerLiftableConstantContext(dbContext.GetService<ShapedQueryCompilingExpressionVisitorDependencies>(), dbContext.GetService<RelationalShapedQueryCompilingExpressionVisitorDependencies>(), dbContext.GetService<RelationalCommandBuilderDependencies>());
+            var relationalCommandTemplate = ((IRelationalCommandTemplate)(new RelationalCommand(materializerLiftableConstantContext.CommandBuilderDependencies, "SELECT \"l\".\"InnerId\", \"l\".\"IsActive\", \"l\".\"Name\", \"l\".\"SettingsJson\"\r\nFROM \"launch_game_preset_config\" AS \"l\"\r\nWHERE \"l\".\"IsActive\"\r\nLIMIT 1", "SELECT \"l\".\"InnerId\", \"l\".\"IsActive\", \"l\".\"Name\", \"l\".\"SettingsJson\"\r\nFROM \"launch_game_preset_config\" AS \"l\"\r\nWHERE \"l\".\"IsActive\"\r\nLIMIT 1", new IRelationalParameter[] { })));
+            var emptyValueBuffer = ValueBuffer.Empty;
+            var emptySnapshot = Snapshot.Empty;
+            var launchGamePresetConfigEntityType = materializerLiftableConstantContext.Dependencies.Model.FindEntityType("Snap.Hutao.Remastered.Model.Entity.LaunchGamePresetConfig");
+            var launchGamePresetConfigEntityType0 = ((RuntimeEntityType)launchGamePresetConfigEntityType);
+            var unknown = launchGamePresetConfigEntityType.FindPrimaryKey().Properties;
+            return LaunchGamePresetConfig (QueryContext queryContext) => SingleQueryingEnumerable.Create(((RelationalQueryContext)queryContext), IRelationalCommandTemplate (Dictionary<string, object> parameters) => relationalCommandTemplate, (ReaderColumn[])(null), LaunchGamePresetConfig (QueryContext queryContext, DbDataReader dataReader, ResultContext resultContext, SingleQueryResultCoordinator resultCoordinator) =>
+            {
+                IEntityType entityType1 = default(IEntityType);
+                var materializationContext1 = new MaterializationContext(in emptyValueBuffer, queryContext.Context);
+                var instance1 = default(LaunchGamePresetConfig);
+                if (((object)(dataReader.GetGuid(0))) != null)
+                {
+                    var shadowSnapshot1 = emptySnapshot;
+                    entityType1 = launchGamePresetConfigEntityType;
+                    if (entityType1 == launchGamePresetConfigEntityType)
+                    {
+                        var instance = new LaunchGamePresetConfig();
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_InnerId_Set(instance) = dataReader.GetGuid(0);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_IsActive_Set(instance) = dataReader.GetBoolean(1);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_Name_Set(instance) = dataReader.GetString(2);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_SettingsJson_Set(instance) = dataReader.GetString(3);
+                        if (((object)instance) is IInjectableService)
+                        {
+                            ((IInjectableService)((object)instance)).Injected(materializationContext1.Context, instance, QueryTrackingBehavior.NoTracking, launchGamePresetConfigEntityType0);
+                        }
+
+                        instance1 = instance;
+                    }
+                    else
+                    {
+                        instance1 = default(LaunchGamePresetConfig);
+                    }
+                }
+                else
+                {
+                    var keyValues1 = new object[]
+                    {
+                        ((object)(dataReader.GetGuid(0)))
+                    };
+                    ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(launchGamePresetConfigEntityType, unknown, keyValues1);
+                }
+
+                var entity = instance1;
+                return entity;
+            }, typeof(AppDbContext), false, false, true).SingleOrDefault();
+        }
+
+        private static object Query32_Executor;
+#endregion Query32
+#region Query33
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bnYnAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query33_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+            where TEntity : class
+        {
+            var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
+            return precompiledQueryContext;
+        }
+
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4boUnAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query33_OrderBy2<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        {
+            var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
+            return precompiledQueryContext;
+        }
+
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bponAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource[] Query33_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
+        {
+            var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
+            var queryContext = precompiledQueryContext.QueryContext;
+            Query33_Executor ??= Query33_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query33_Executor))(queryContext);
+            return queryingEnumerable.ToArray();
+        }
+
+        private static object Query33_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        {
+            var relationalModel = dbContext.Model.GetRelationalModel();
+            var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
+            var materializerLiftableConstantContext = new RelationalMaterializerLiftableConstantContext(dbContext.GetService<ShapedQueryCompilingExpressionVisitorDependencies>(), dbContext.GetService<RelationalShapedQueryCompilingExpressionVisitorDependencies>(), dbContext.GetService<RelationalCommandBuilderDependencies>());
+            var relationalCommandTemplate = ((IRelationalCommandTemplate)(new RelationalCommand(materializerLiftableConstantContext.CommandBuilderDependencies, "SELECT \"l\".\"InnerId\", \"l\".\"IsActive\", \"l\".\"Name\", \"l\".\"SettingsJson\"\r\nFROM \"launch_game_preset_config\" AS \"l\"\r\nORDER BY \"l\".\"Name\"", "SELECT \"l\".\"InnerId\", \"l\".\"IsActive\", \"l\".\"Name\", \"l\".\"SettingsJson\"\r\nFROM \"launch_game_preset_config\" AS \"l\"\r\nORDER BY \"l\".\"Name\"", new IRelationalParameter[] { })));
+            var emptyValueBuffer = ValueBuffer.Empty;
+            var emptySnapshot = Snapshot.Empty;
+            var launchGamePresetConfigEntityType = materializerLiftableConstantContext.Dependencies.Model.FindEntityType("Snap.Hutao.Remastered.Model.Entity.LaunchGamePresetConfig");
+            var launchGamePresetConfigEntityType0 = ((RuntimeEntityType)launchGamePresetConfigEntityType);
+            var unknown = launchGamePresetConfigEntityType.FindPrimaryKey().Properties;
+            return IEnumerable<LaunchGamePresetConfig> (QueryContext queryContext) => SingleQueryingEnumerable.Create(((RelationalQueryContext)queryContext), IRelationalCommandTemplate (Dictionary<string, object> parameters) => relationalCommandTemplate, (ReaderColumn[])(null), LaunchGamePresetConfig (QueryContext queryContext, DbDataReader dataReader, ResultContext resultContext, SingleQueryResultCoordinator resultCoordinator) =>
+            {
+                IEntityType entityType1 = default(IEntityType);
+                var materializationContext1 = new MaterializationContext(in emptyValueBuffer, queryContext.Context);
+                var instance1 = default(LaunchGamePresetConfig);
+                if (((object)(dataReader.GetGuid(0))) != null)
+                {
+                    var shadowSnapshot1 = emptySnapshot;
+                    entityType1 = launchGamePresetConfigEntityType;
+                    if (entityType1 == launchGamePresetConfigEntityType)
+                    {
+                        var instance = new LaunchGamePresetConfig();
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_InnerId_Set(instance) = dataReader.GetGuid(0);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_IsActive_Set(instance) = dataReader.GetBoolean(1);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_Name_Set(instance) = dataReader.GetString(2);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_SettingsJson_Set(instance) = dataReader.GetString(3);
+                        if (((object)instance) is IInjectableService)
+                        {
+                            ((IInjectableService)((object)instance)).Injected(materializationContext1.Context, instance, QueryTrackingBehavior.NoTracking, launchGamePresetConfigEntityType0);
+                        }
+
+                        instance1 = instance;
+                    }
+                    else
+                    {
+                        instance1 = default(LaunchGamePresetConfig);
+                    }
+                }
+                else
+                {
+                    var keyValues1 = new object[]
+                    {
+                        ((object)(dataReader.GetGuid(0)))
+                    };
+                    ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(launchGamePresetConfigEntityType, unknown, keyValues1);
+                }
+
+                var entity = instance1;
+                return entity;
+            }, typeof(AppDbContext), false, false, true);
+        }
+
+        private static object Query33_Executor;
+#endregion Query33
+#region Query34
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4brIoAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query34_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+            where TEntity : class
+        {
+            var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
+            return precompiledQueryContext;
+        }
+
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bsEoAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query34_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        {
+            var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
+            var queryContext = precompiledQueryContext.QueryContext;
+            var binary1 = (BinaryExpression)predicate.Body;
+            var binary2 = (BinaryExpression)binary1.Right;
+            queryContext.Parameters.Add("configId", Expression.Lambda<Func<object?>>(Expression.Convert(binary2.Right, typeof(object))).Compile(preferInterpretation: true).Invoke());
+            return precompiledQueryContext;
+        }
+
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvEoAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource[] Query34_ToArray3<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
+        {
+            var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
+            var queryContext = precompiledQueryContext.QueryContext;
+            Query34_Executor ??= Query34_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query34_Executor))(queryContext);
+            return queryingEnumerable.ToArray();
+        }
+
+        private static object Query34_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        {
+            var relationalModel = dbContext.Model.GetRelationalModel();
+            var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
+            var materializerLiftableConstantContext = new RelationalMaterializerLiftableConstantContext(dbContext.GetService<ShapedQueryCompilingExpressionVisitorDependencies>(), dbContext.GetService<RelationalShapedQueryCompilingExpressionVisitorDependencies>(), dbContext.GetService<RelationalCommandBuilderDependencies>());
+            var relationalCommandTemplate = ((IRelationalCommandTemplate)(new RelationalCommand(materializerLiftableConstantContext.CommandBuilderDependencies, "SELECT \"l\".\"InnerId\", \"l\".\"IsActive\", \"l\".\"Name\", \"l\".\"SettingsJson\"\r\nFROM \"launch_game_preset_config\" AS \"l\"\r\nWHERE \"l\".\"IsActive\" AND \"l\".\"InnerId\" <> @configId", "SELECT \"l\".\"InnerId\", \"l\".\"IsActive\", \"l\".\"Name\", \"l\".\"SettingsJson\"\r\nFROM \"launch_game_preset_config\" AS \"l\"\r\nWHERE \"l\".\"IsActive\" AND \"l\".\"InnerId\" <> @configId", new IRelationalParameter[] { new TypeMappedRelationalParameter("configId", "@configId", relationalTypeMappingSource.FindMapping(typeof(Guid), "TEXT", false, false, (int? )(null), false, false, (int? )(null), (int? )(null)), false, ParameterDirection.Input) })));
+            var emptyValueBuffer = ValueBuffer.Empty;
+            var emptySnapshot = Snapshot.Empty;
+            var launchGamePresetConfigEntityType = materializerLiftableConstantContext.Dependencies.Model.FindEntityType("Snap.Hutao.Remastered.Model.Entity.LaunchGamePresetConfig");
+            var launchGamePresetConfigEntityType0 = ((RuntimeEntityType)launchGamePresetConfigEntityType);
+            var unknown = launchGamePresetConfigEntityType.FindPrimaryKey().Properties;
+            return IEnumerable<LaunchGamePresetConfig> (QueryContext queryContext) => SingleQueryingEnumerable.Create(((RelationalQueryContext)queryContext), IRelationalCommandTemplate (Dictionary<string, object> parameters) => relationalCommandTemplate, (ReaderColumn[])(null), LaunchGamePresetConfig (QueryContext queryContext, DbDataReader dataReader, ResultContext resultContext, SingleQueryResultCoordinator resultCoordinator) =>
+            {
+                IEntityType entityType1 = default(IEntityType);
+                var materializationContext1 = new MaterializationContext(in emptyValueBuffer, queryContext.Context);
+                var instance1 = default(LaunchGamePresetConfig);
+                if (((object)(dataReader.GetGuid(0))) != null)
+                {
+                    var shadowSnapshot1 = emptySnapshot;
+                    entityType1 = launchGamePresetConfigEntityType;
+                    if (entityType1 == launchGamePresetConfigEntityType)
+                    {
+                        var instance = new LaunchGamePresetConfig();
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_InnerId_Set(instance) = dataReader.GetGuid(0);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_IsActive_Set(instance) = dataReader.GetBoolean(1);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_Name_Set(instance) = dataReader.GetString(2);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_SettingsJson_Set(instance) = dataReader.GetString(3);
+                        if (((object)instance) is IInjectableService)
+                        {
+                            ((IInjectableService)((object)instance)).Injected(materializationContext1.Context, instance, QueryTrackingBehavior.NoTracking, launchGamePresetConfigEntityType0);
+                        }
+
+                        instance1 = instance;
+                    }
+                    else
+                    {
+                        instance1 = default(LaunchGamePresetConfig);
+                    }
+                }
+                else
+                {
+                    var keyValues1 = new object[]
+                    {
+                        ((object)(dataReader.GetGuid(0)))
+                    };
+                    ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(launchGamePresetConfigEntityType, unknown, keyValues1);
+                }
+
+                var entity = instance1;
+                return entity;
+            }, typeof(AppDbContext), false, false, true);
+        }
+
+        private static object Query34_Executor;
+#endregion Query34
+#region Query35
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bgAqAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query35_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+            where TEntity : class
+        {
+            var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
+            return precompiledQueryContext;
+        }
+
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bg8qAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource? Query35_FirstOrDefault2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        {
+            var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
+            var queryContext = precompiledQueryContext.QueryContext;
+            var binary1 = (BinaryExpression)predicate.Body;
+            queryContext.Parameters.Add("configId", Expression.Lambda<Func<object?>>(Expression.Convert(binary1.Right, typeof(object))).Compile(preferInterpretation: true).Invoke());
+            Query35_Executor ??= Query35_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            return ((Func<QueryContext, TSource>)(Query35_Executor))(queryContext);
+        }
+
+        private static object Query35_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        {
+            var relationalModel = dbContext.Model.GetRelationalModel();
+            var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
+            var materializerLiftableConstantContext = new RelationalMaterializerLiftableConstantContext(dbContext.GetService<ShapedQueryCompilingExpressionVisitorDependencies>(), dbContext.GetService<RelationalShapedQueryCompilingExpressionVisitorDependencies>(), dbContext.GetService<RelationalCommandBuilderDependencies>());
+            var relationalCommandTemplate = ((IRelationalCommandTemplate)(new RelationalCommand(materializerLiftableConstantContext.CommandBuilderDependencies, "SELECT \"l\".\"InnerId\", \"l\".\"IsActive\", \"l\".\"Name\", \"l\".\"SettingsJson\"\r\nFROM \"launch_game_preset_config\" AS \"l\"\r\nWHERE \"l\".\"InnerId\" = @configId\r\nLIMIT 1", "SELECT \"l\".\"InnerId\", \"l\".\"IsActive\", \"l\".\"Name\", \"l\".\"SettingsJson\"\r\nFROM \"launch_game_preset_config\" AS \"l\"\r\nWHERE \"l\".\"InnerId\" = @configId\r\nLIMIT 1", new IRelationalParameter[] { new TypeMappedRelationalParameter("configId", "@configId", relationalTypeMappingSource.FindMapping(typeof(Guid), "TEXT", false, false, (int? )(null), false, false, (int? )(null), (int? )(null)), false, ParameterDirection.Input) })));
+            var emptyValueBuffer = ValueBuffer.Empty;
+            var emptySnapshot = Snapshot.Empty;
+            var launchGamePresetConfigEntityType = materializerLiftableConstantContext.Dependencies.Model.FindEntityType("Snap.Hutao.Remastered.Model.Entity.LaunchGamePresetConfig");
+            var launchGamePresetConfigEntityType0 = ((RuntimeEntityType)launchGamePresetConfigEntityType);
+            var unknown = launchGamePresetConfigEntityType.FindPrimaryKey().Properties;
+            return LaunchGamePresetConfig (QueryContext queryContext) => SingleQueryingEnumerable.Create(((RelationalQueryContext)queryContext), IRelationalCommandTemplate (Dictionary<string, object> parameters) => relationalCommandTemplate, (ReaderColumn[])(null), LaunchGamePresetConfig (QueryContext queryContext, DbDataReader dataReader, ResultContext resultContext, SingleQueryResultCoordinator resultCoordinator) =>
+            {
+                IEntityType entityType1 = default(IEntityType);
+                var materializationContext1 = new MaterializationContext(in emptyValueBuffer, queryContext.Context);
+                var instance1 = default(LaunchGamePresetConfig);
+                if (((object)(dataReader.GetGuid(0))) != null)
+                {
+                    var shadowSnapshot1 = emptySnapshot;
+                    entityType1 = launchGamePresetConfigEntityType;
+                    if (entityType1 == launchGamePresetConfigEntityType)
+                    {
+                        var instance = new LaunchGamePresetConfig();
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_InnerId_Set(instance) = dataReader.GetGuid(0);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_IsActive_Set(instance) = dataReader.GetBoolean(1);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_Name_Set(instance) = dataReader.GetString(2);
+                        UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_SettingsJson_Set(instance) = dataReader.GetString(3);
+                        if (((object)instance) is IInjectableService)
+                        {
+                            ((IInjectableService)((object)instance)).Injected(materializationContext1.Context, instance, QueryTrackingBehavior.NoTracking, launchGamePresetConfigEntityType0);
+                        }
+
+                        instance1 = instance;
+                    }
+                    else
+                    {
+                        instance1 = default(LaunchGamePresetConfig);
+                    }
+                }
+                else
+                {
+                    var keyValues1 = new object[]
+                    {
+                        ((object)(dataReader.GetGuid(0)))
+                    };
+                    ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(launchGamePresetConfigEntityType, unknown, keyValues1);
+                }
+
+                var entity = instance1;
+                return entity;
+            }, typeof(AppDbContext), false, false, true).SingleOrDefault();
+        }
+
+        private static object Query35_Executor;
+#endregion Query35
+#region Query36
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhsrAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query36_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+            where TEntity : class
+        {
+            var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
+            return precompiledQueryContext;
+        }
+
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4biorAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query36_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -2543,24 +2857,24 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eMEmAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query32_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bkMrAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query36_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eOYmAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource[] Query32_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bmgrAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource[] Query36_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query32_Executor ??= Query32_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query32_Executor))(queryContext);
+            Query36_Executor ??= Query36_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query36_Executor))(queryContext);
             return queryingEnumerable.ToArray();
         }
 
-        private static object Query32_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query36_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -2614,19 +2928,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true);
         }
 
-        private static object Query32_Executor;
-#endregion Query32
-#region Query33
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eM0nAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query33_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query36_Executor;
+#endregion Query36
+#region Query37
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bk8sAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query37_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNwnAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query33_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bl4sAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query37_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -2635,24 +2949,24 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6ePUnAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query33_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bncsAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query37_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBooAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource[] Query33_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bpwsAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource[] Query37_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query33_Executor ??= Query33_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query33_Executor))(queryContext);
+            Query37_Executor ??= Query37_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query37_Executor))(queryContext);
             return queryingEnumerable.ToArray();
         }
 
-        private static object Query33_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query37_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -2706,19 +3020,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true);
         }
 
-        private static object Query33_Executor;
-#endregion Query33
-#region Query34
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eAopAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query34_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query37_Executor;
+#endregion Query37
+#region Query38
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bowtAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query38_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBkpAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query34_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bpstAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query38_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -2727,24 +3041,24 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eDIpAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query34_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4brQtAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query38_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eFcpAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource[] Query34_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4btktAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource[] Query38_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query34_Executor ??= Query34_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query34_Executor))(queryContext);
+            Query38_Executor ??= Query38_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query38_Executor))(queryContext);
             return queryingEnumerable.ToArray();
         }
 
-        private static object Query34_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query38_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -2798,19 +3112,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true);
         }
 
-        private static object Query34_Executor;
-#endregion Query34
-#region Query35
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eEQqAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query35_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query38_Executor;
+#endregion Query38
+#region Query39
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bsYuAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query39_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eFMqAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query35_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4btUuAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query39_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -2819,24 +3133,24 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eHgqAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query35_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvouAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query39_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eIsqAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource[] Query35_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bg0vAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource[] Query39_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query35_Executor ??= Query35_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query35_Executor))(queryContext);
+            Query39_Executor ??= Query39_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query39_Executor))(queryContext);
             return queryingEnumerable.ToArray();
         }
 
-        private static object Query35_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query39_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -2894,19 +3208,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true);
         }
 
-        private static object Query35_Executor;
-#endregion Query35
-#region Query36
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eMMrAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query36_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query39_Executor;
+#endregion Query39
+#region Query40
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bkUwAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query40_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNIrAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query36_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4blQwAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query40_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -2918,23 +3232,23 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eBksAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query36_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bpswAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query40_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eDYsAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource? Query36_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4brgwAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource? Query40_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query36_Executor ??= Query36_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            return ((Func<QueryContext, TSource>)(Query36_Executor))(queryContext);
+            Query40_Executor ??= Query40_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            return ((Func<QueryContext, TSource>)(Query40_Executor))(queryContext);
         }
 
-        private static object Query36_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query40_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -2992,19 +3306,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true).SingleOrDefault();
         }
 
-        private static object Query36_Executor;
-#endregion Query36
-#region Query37
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eHUtAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query37_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query40_Executor;
+#endregion Query40
+#region Query41
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvcxAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query41_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eIQtAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query37_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bgYyAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query41_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -3016,23 +3330,23 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eMstAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query37_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bk0yAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query41_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eN4tAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource? Query37_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bmAyAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource? Query41_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query37_Executor ??= Query37_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            return ((Func<QueryContext, TSource>)(Query37_Executor))(queryContext);
+            Query41_Executor ??= Query41_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            return ((Func<QueryContext, TSource>)(Query41_Executor))(queryContext);
         }
 
-        private static object Query37_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query41_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -3090,19 +3404,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true).SingleOrDefault();
         }
 
-        private static object Query37_Executor;
-#endregion Query37
-#region Query38
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eFUvAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query38_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query41_Executor;
+#endregion Query41
+#region Query42
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4btczAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query42_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eGQvAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query38_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4buYzAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query42_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -3117,24 +3431,24 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eLsvAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query38_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bj00AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query42_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNgvAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource[] Query38_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4blo0AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource[] Query42_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query38_Executor ??= Query38_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query38_Executor))(queryContext);
+            Query42_Executor ??= Query42_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query42_Executor))(queryContext);
             return queryingEnumerable.ToArray();
         }
 
-        private static object Query38_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query42_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -3193,19 +3507,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true);
         }
 
-        private static object Query38_Executor;
-#endregion Query38
-#region Query39
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNcwAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query39_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query42_Executor;
+#endregion Query42
+#region Query43
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4blk1AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query43_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eOYwAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query39_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bmg1AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query43_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -3214,24 +3528,24 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eAsxAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query39_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bo01AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query43_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eB4xAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource[] Query39_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bqA1AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource[] Query43_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query39_Executor ??= Query39_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query39_Executor))(queryContext);
+            Query43_Executor ??= Query43_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query43_Executor))(queryContext);
             return queryingEnumerable.ToArray();
         }
 
-        private static object Query39_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query43_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -3291,19 +3605,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true);
         }
 
-        private static object Query39_Executor;
-#endregion Query39
-#region Query40
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eGgyAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query40_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query43_Executor;
+#endregion Query43
+#region Query44
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4buo2AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query44_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eHcyAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query40_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bvk2AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query44_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -3315,23 +3629,23 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eL4yAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query40_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bkA3AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query44_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNsyAABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource? Query40_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bl03AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource? Query44_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query40_Executor ??= Query40_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            return ((Func<QueryContext, TSource>)(Query40_Executor))(queryContext);
+            Query44_Executor ??= Query44_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            return ((Func<QueryContext, TSource>)(Query44_Executor))(queryContext);
         }
 
-        private static object Query40_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query44_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -3391,19 +3705,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true).SingleOrDefault();
         }
 
-        private static object Query40_Executor;
-#endregion Query40
-#region Query41
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eCw0AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query41_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query44_Executor;
+#endregion Query44
+#region Query45
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bq44AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query45_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eDs0AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query41_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4br04AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query45_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -3415,23 +3729,23 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eII0AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query41_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bgQ5AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query45_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eJU0AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource? Query41_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhc5AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource? Query45_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query41_Executor ??= Query41_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            return ((Func<QueryContext, TSource>)(Query41_Executor))(queryContext);
+            Query45_Executor ??= Query45_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            return ((Func<QueryContext, TSource>)(Query45_Executor))(queryContext);
         }
 
-        private static object Query41_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query45_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -3491,19 +3805,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true).SingleOrDefault();
         }
 
-        private static object Query41_Executor;
-#endregion Query41
-#region Query42
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eB42AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query42_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query45_Executor;
+#endregion Query45
+#region Query46
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bqA6AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query46_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eC02AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query42_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bq86AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query46_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -3518,24 +3832,24 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eIQ2AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query42_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bgY7AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query46_OrderByDescending3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eKE2AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource[] Query42_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4biM7AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource[] Query46_ToArray4<TSource>(this global::System.Collections.Generic.IEnumerable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query42_Executor ??= Query42_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query42_Executor))(queryContext);
+            Query46_Executor ??= Query46_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            var queryingEnumerable = ((Func<QueryContext, IEnumerable<TSource>>)(Query46_Executor))(queryContext);
             return queryingEnumerable.ToArray();
         }
 
-        private static object Query42_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query46_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -3596,19 +3910,19 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true);
         }
 
-        private static object Query42_Executor;
-#endregion Query42
-#region Query43
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eJM3AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TEntity> Query43_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
+        private static object Query46_Executor;
+#endregion Query46
+#region Query47
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bhU8AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TEntity> Query47_AsNoTracking1<TEntity>(this global::System.Linq.IQueryable<TEntity> source)
             where TEntity : class
         {
             var precompiledQueryContext = new PrecompiledQueryContext<TEntity>(((IInfrastructure<DbContext>)source).Instance);
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eKI3AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IQueryable<TSource> Query43_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4biQ8AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IQueryable<TSource> Query47_Where2<TSource>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, global::System.Boolean>> predicate)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
@@ -3617,23 +3931,23 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eMc3AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static global::System.Linq.IOrderedQueryable<TSource> Query43_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4bkk8AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static global::System.Linq.IOrderedQueryable<TSource> Query47_OrderBy3<TSource, TKey>(this global::System.Linq.IQueryable<TSource> source, global::System.Linq.Expressions.Expression<global::System.Func<TSource, TKey>> keySelector)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             return precompiledQueryContext;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "diu70kBxHVEmkIJghPL6eNo3AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
-        public static TSource? Query43_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "BUUCb/ZTTz7AobpgaSk4blw8AABSZXBvc2l0b3J5UXVlcmllcy5jcw==")]
+        public static TSource? Query47_FirstOrDefault4<TSource>(this global::System.Linq.IQueryable<TSource> source)
         {
             var precompiledQueryContext = (PrecompiledQueryContext<TSource>)source;
             var queryContext = precompiledQueryContext.QueryContext;
-            Query43_Executor ??= Query43_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
-            return ((Func<QueryContext, TSource>)(Query43_Executor))(queryContext);
+            Query47_Executor ??= Query47_GenerateExecutor(precompiledQueryContext.DbContext, precompiledQueryContext.QueryContext);
+            return ((Func<QueryContext, TSource>)(Query47_Executor))(queryContext);
         }
 
-        private static object Query43_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
+        private static object Query47_GenerateExecutor(DbContext dbContext, QueryContext queryContext)
         {
             var relationalModel = dbContext.Model.GetRelationalModel();
             var relationalTypeMappingSource = dbContext.GetService<IRelationalTypeMappingSource>();
@@ -3691,8 +4005,8 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
             }, typeof(AppDbContext), false, false, true).SingleOrDefault();
         }
 
-        private static object Query43_Executor;
-#endregion Query43
+        private static object Query47_Executor;
+#endregion Query47
 #region Unsafe accessors
         [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "<InnerId>k__BackingField")]
         private static extern ref Guid UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_User_InnerId_Set(User instance);
@@ -4014,6 +4328,14 @@ namespace Microsoft.EntityFrameworkCore.GeneratedInterceptors
         private static extern ref Guid UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_AvatarReliquaryScoreSetting_ConfigId_Set(AvatarReliquaryScoreSetting instance);
         [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "<PresetKey>k__BackingField")]
         private static extern ref ReliquaryScoreConfigPreset UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_AvatarReliquaryScoreSetting_PresetKey_Set(AvatarReliquaryScoreSetting instance);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "<InnerId>k__BackingField")]
+        private static extern ref Guid UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_InnerId_Set(LaunchGamePresetConfig instance);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "<IsActive>k__BackingField")]
+        private static extern ref bool UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_IsActive_Set(LaunchGamePresetConfig instance);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "<Name>k__BackingField")]
+        private static extern ref string UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_Name_Set(LaunchGamePresetConfig instance);
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "<SettingsJson>k__BackingField")]
+        private static extern ref string UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_LaunchGamePresetConfig_SettingsJson_Set(LaunchGamePresetConfig instance);
         [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "<User>k__BackingField")]
         private static extern ref User UnsafeAccessor_Snap_Hutao_Remastered_Model_Entity_DailyNoteEntry_User_Set(DailyNoteEntry instance);
         [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "<LevelInformation>k__BackingField")]

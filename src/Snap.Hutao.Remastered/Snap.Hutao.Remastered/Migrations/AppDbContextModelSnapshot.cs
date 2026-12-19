@@ -7,841 +7,867 @@ using Snap.Hutao.Remastered.Model.Entity.Database;
 
 #nullable disable
 
-namespace Snap.Hutao.Remastered.Migrations
+namespace Snap.Hutao.Remastered.Migrations;
+
+[DbContext(typeof(AppDbContext))]
+partial class AppDbContextModelSnapshot : ModelSnapshot
 {
-    [DbContext(typeof(AppDbContext))]
-    partial class AppDbContextModelSnapshot : ModelSnapshot
+    // If you encounter a merge conflict in the line below, it means you need to
+    // discard one of the migration branches and recreate its migrations on top of
+    // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
+    public override string LastMigrationId => "20261219021228_AddLaunchGamePresetConfig";
+
+    protected override void BuildModel(ModelBuilder modelBuilder)
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
-        {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
+        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.Achievement", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.Achievement", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<Guid>("ArchiveId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("ArchiveId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("Current")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("Current")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("Id")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("Id")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("Status")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("Status")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<DateTimeOffset>("Time")
-                        .HasColumnType("TEXT");
+                b.Property<DateTimeOffset>("Time")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.HasIndex("ArchiveId");
+                b.HasIndex("ArchiveId");
 
-                    b.ToTable("achievements");
-                });
+                b.ToTable("achievements");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.AchievementArchive", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.AchievementArchive", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsSelected")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsSelected")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.ToTable("achievement_archives");
-                });
+                b.ToTable("achievement_archives");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.AvatarInfo", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.AvatarInfo", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Info2")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Info2")
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset>("RefreshTime")
-                        .HasColumnType("TEXT");
+                b.Property<DateTimeOffset>("RefreshTime")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Uid")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Uid")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.ToTable("avatar_infos");
-                });
+                b.ToTable("avatar_infos");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.AvatarReliquaryScoreSetting", b =>
-                {
-                    b.Property<uint>("AvatarId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.AvatarReliquaryScoreSetting", b =>
+            {
+                b.Property<uint>("AvatarId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("Algorithm")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("Algorithm")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<Guid>("ConfigId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("ConfigId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("PresetKey")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("PresetKey")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("AvatarId");
+                b.HasKey("AvatarId");
 
-                    b.ToTable("avatar_reliquary_score_setting");
-                });
+                b.ToTable("avatar_reliquary_score_setting");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.AvatarStrategy", b =>
-                {
-                    b.Property<uint>("AvatarId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.AvatarStrategy", b =>
+            {
+                b.Property<uint>("AvatarId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("ChineseStrategyId")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("ChineseStrategyId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("OverseaStrategyId")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("OverseaStrategyId")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("AvatarId");
+                b.HasKey("AvatarId");
 
-                    b.ToTable("avatar_strategies");
-                });
+                b.ToTable("avatar_strategies");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BackpackArchive", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BackpackArchive", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsSelected")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsSelected")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.ToTable("backpack_archives");
-                });
+                b.ToTable("backpack_archives");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BackpackItem", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BackpackItem", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("AppendPropIdListJson")
-                        .HasColumnType("TEXT");
+                b.Property<string>("AppendPropIdListJson")
+                    .HasColumnType("TEXT");
 
-                    b.Property<Guid>("ArchiveId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("ArchiveId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("Count")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("Count")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("DefiniteAppendPropIdListJson")
-                        .HasColumnType("TEXT");
+                b.Property<string>("DefiniteAppendPropIdListJson")
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint?>("EquippedAvatarId")
-                        .HasColumnType("INTEGER");
+                b.Property<uint?>("EquippedAvatarId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<ulong>("Guid")
-                        .HasColumnType("INTEGER");
+                b.Property<ulong>("Guid")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("IsLocked")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsLocked")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("IsMarked")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsMarked")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("ItemId")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("ItemId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("Level")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("Level")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint?>("MainPropId")
-                        .HasColumnType("INTEGER");
+                b.Property<uint?>("MainPropId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("PromoteLevel")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("PromoteLevel")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("PurchasedAppendPropIdListJson")
-                        .HasColumnType("TEXT");
+                b.Property<string>("PurchasedAppendPropIdListJson")
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("RefinementRank")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("RefinementRank")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.HasIndex("ArchiveId");
+                b.HasIndex("ArchiveId");
 
-                    b.ToTable("backpack_items");
-                });
+                b.ToTable("backpack_items");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BackpackReliquaryScoreConfig", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BackpackReliquaryScoreConfig", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<double>("AttackPercentWeight")
-                        .HasColumnType("REAL");
+                b.Property<double>("AttackPercentWeight")
+                    .HasColumnType("REAL");
 
-                    b.Property<double>("ChargeEfficiencyWeight")
-                        .HasColumnType("REAL");
+                b.Property<double>("ChargeEfficiencyWeight")
+                    .HasColumnType("REAL");
 
-                    b.Property<double>("CritHurtWeight")
-                        .HasColumnType("REAL");
+                b.Property<double>("CritHurtWeight")
+                    .HasColumnType("REAL");
 
-                    b.Property<double>("CritWeight")
-                        .HasColumnType("REAL");
+                b.Property<double>("CritWeight")
+                    .HasColumnType("REAL");
 
-                    b.Property<double>("DefensePercentWeight")
-                        .HasColumnType("REAL");
+                b.Property<double>("DefensePercentWeight")
+                    .HasColumnType("REAL");
 
-                    b.Property<double>("ElementalMasteryWeight")
-                        .HasColumnType("REAL");
+                b.Property<double>("ElementalMasteryWeight")
+                    .HasColumnType("REAL");
 
-                    b.Property<double>("HpPercentWeight")
-                        .HasColumnType("REAL");
+                b.Property<double>("HpPercentWeight")
+                    .HasColumnType("REAL");
 
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsActive")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("PresetKey")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("PresetKey")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.ToTable("backpack_reliquary_score_config");
-                });
+                b.ToTable("backpack_reliquary_score_config");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BeyondGachaItem", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BeyondGachaItem", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<Guid>("ArchiveId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("ArchiveId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("GachaType")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("GachaType")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<long>("Id")
-                        .HasColumnType("INTEGER");
+                b.Property<long>("Id")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("IsUp")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("IsUp")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("ItemId")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("ItemId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("QueryType")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("QueryType")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<long>("ScheduleId")
-                        .HasColumnType("INTEGER");
+                b.Property<long>("ScheduleId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<DateTimeOffset>("Time")
-                        .HasColumnType("TEXT");
+                b.Property<DateTimeOffset>("Time")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.HasIndex("ArchiveId");
+                b.HasIndex("ArchiveId");
 
-                    b.ToTable("beyond_gacha_items");
-                });
+                b.ToTable("beyond_gacha_items");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("Id")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("Id")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<Guid>("ProjectId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("ProjectId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("Type")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("Type")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.HasIndex("ProjectId");
+                b.HasIndex("ProjectId");
 
-                    b.ToTable("cultivate_entries");
-                });
+                b.ToTable("cultivate_entries");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntryLevelInformation", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntryLevelInformation", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("AvatarIsPromoting")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("AvatarIsPromoting")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("AvatarLevelFrom")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("AvatarLevelFrom")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("AvatarLevelTo")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("AvatarLevelTo")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<Guid>("EntryId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("EntryId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("SkillALevelFrom")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("SkillALevelFrom")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("SkillALevelTo")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("SkillALevelTo")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("SkillELevelFrom")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("SkillELevelFrom")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("SkillELevelTo")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("SkillELevelTo")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("SkillQLevelFrom")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("SkillQLevelFrom")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("SkillQLevelTo")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("SkillQLevelTo")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("WeaponIsPromoting")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("WeaponIsPromoting")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("WeaponLevelFrom")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("WeaponLevelFrom")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("WeaponLevelTo")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("WeaponLevelTo")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.HasIndex("EntryId")
-                        .IsUnique();
+                b.HasIndex("EntryId")
+                    .IsUnique();
 
-                    b.ToTable("cultivate_entry_level_informations");
-                });
+                b.ToTable("cultivate_entry_level_informations");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateItem", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateItem", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("Count")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("Count")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<Guid>("EntryId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("EntryId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsFinished")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsFinished")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("ItemId")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("ItemId")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.HasIndex("EntryId");
+                b.HasIndex("EntryId");
 
-                    b.ToTable("cultivate_items");
-                });
+                b.ToTable("cultivate_items");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateProject", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateProject", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsSelected")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsSelected")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<TimeSpan>("ServerTimeZoneOffset")
-                        .HasColumnType("TEXT");
+                b.Property<TimeSpan>("ServerTimeZoneOffset")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.ToTable("cultivate_projects");
-                });
+                b.ToTable("cultivate_projects");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.DailyNoteEntry", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.DailyNoteEntry", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("DailyNote")
-                        .HasColumnType("TEXT");
+                b.Property<string>("DailyNote")
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("DailyTaskDotVisible")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("DailyTaskDotVisible")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("DailyTaskNotify")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("DailyTaskNotify")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("DailyTaskNotifySuppressed")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("DailyTaskNotifySuppressed")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("ExpeditionDotVisible")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("ExpeditionDotVisible")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("ExpeditionNotify")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("ExpeditionNotify")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("ExpeditionNotifySuppressed")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("ExpeditionNotifySuppressed")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("HomeCoinDotVisible")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("HomeCoinDotVisible")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("HomeCoinNotifySuppressed")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("HomeCoinNotifySuppressed")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("HomeCoinNotifyThreshold")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("HomeCoinNotifyThreshold")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<DateTimeOffset>("RefreshTime")
-                        .HasColumnType("TEXT");
+                b.Property<DateTimeOffset>("RefreshTime")
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("ResinDotVisible")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("ResinDotVisible")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("ResinNotifySuppressed")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("ResinNotifySuppressed")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("ResinNotifyThreshold")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("ResinNotifyThreshold")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("TransformerDotVisible")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("TransformerDotVisible")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("TransformerNotify")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("TransformerNotify")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<bool>("TransformerNotifySuppressed")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("TransformerNotifySuppressed")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Uid")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Uid")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("UserId")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.HasIndex("UserId");
+                b.HasIndex("UserId");
 
-                    b.ToTable("daily_notes");
-                });
+                b.ToTable("daily_notes");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.GachaArchive", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.GachaArchive", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsSelected")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("IsSelected")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Uid")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Uid")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.ToTable("gacha_archives");
-                });
+                b.ToTable("gacha_archives");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.GachaItem", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.GachaItem", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<Guid>("ArchiveId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("ArchiveId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("GachaType")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("GachaType")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<long>("Id")
-                        .HasColumnType("INTEGER");
+                b.Property<long>("Id")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("ItemId")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("ItemId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("QueryType")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("QueryType")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<DateTimeOffset>("Time")
-                        .HasColumnType("TEXT");
+                b.Property<DateTimeOffset>("Time")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.HasIndex("ArchiveId");
+                b.HasIndex("ArchiveId");
 
-                    b.ToTable("gacha_items");
-                });
+                b.ToTable("gacha_items");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.GameAccount", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.GameAccount", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("Index")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("Index")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("MacAddress")
-                        .HasColumnType("TEXT");
+                b.Property<string>("MacAddress")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Mid")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Mid")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("MihoyoSDK")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("MihoyoSDK")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("Type")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("Type")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.ToTable("game_accounts");
-                });
+                b.ToTable("game_accounts");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.HardChallengeEntry", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.HardChallengeEntry", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("HardChallengeData")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("HardChallengeData")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("ScheduleId")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("ScheduleId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Uid")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Uid")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.ToTable("hard_challenges");
-                });
+                b.ToTable("hard_challenges");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.InventoryItem", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.InventoryItem", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("Count")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("Count")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("ItemId")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("ItemId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<Guid>("ProjectId")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("ProjectId")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("InnerId");
 
-                    b.HasIndex("ProjectId");
+                b.HasIndex("ProjectId");
 
-                    b.ToTable("inventory_items");
-                });
+                b.ToTable("inventory_items");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.ObjectCacheEntry", b =>
-                {
-                    b.Property<string>("Key")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.LaunchGamePresetConfig", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset>("ExpireTime")
-                        .HasColumnType("TEXT");
+                b.Property<bool>("IsActive")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Value")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("Key");
+                b.Property<string>("SettingsJson")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.ToTable("object_cache");
-                });
+                b.HasKey("InnerId");
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.RoleCombatEntry", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+                b.ToTable("launch_game_preset_config");
+            });
 
-                    b.Property<string>("RoleCombatData")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.ObjectCacheEntry", b =>
+            {
+                b.Property<string>("Key")
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("ScheduleId")
-                        .HasColumnType("INTEGER");
+                b.Property<DateTimeOffset>("ExpireTime")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Uid")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Value")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("Key");
 
-                    b.ToTable("role_combats");
-                });
+                b.ToTable("object_cache");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.SettingEntry", b =>
-                {
-                    b.Property<string>("Key")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.RoleCombatEntry", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Value")
-                        .HasColumnType("TEXT");
+                b.Property<string>("RoleCombatData")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("Key");
+                b.Property<uint>("ScheduleId")
+                    .HasColumnType("INTEGER");
 
-                    b.ToTable("settings");
-                });
+                b.Property<string>("Uid")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.SpiralAbyssEntry", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+                b.HasKey("InnerId");
 
-                    b.Property<uint>("ScheduleId")
-                        .HasColumnType("INTEGER");
+                b.ToTable("role_combats");
+            });
 
-                    b.Property<string>("SpiralAbyss")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.SettingEntry", b =>
+            {
+                b.Property<string>("Key")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Uid")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Value")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("InnerId");
+                b.HasKey("Key");
 
-                    b.ToTable("spiral_abysses");
-                });
+                b.ToTable("settings");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.UidProfilePicture", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.SpiralAbyssEntry", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("AvatarId")
-                        .HasColumnType("INTEGER");
+                b.Property<uint>("ScheduleId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<uint>("CostumeId")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("SpiralAbyss")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<uint>("ProfilePictureId")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("Uid")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset>("RefreshTime")
-                        .HasColumnType("TEXT");
+                b.HasKey("InnerId");
 
-                    b.Property<string>("Uid")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.ToTable("spiral_abysses");
+            });
 
-                    b.HasKey("InnerId");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.UidProfilePicture", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.ToTable("uid_profile_pictures");
-                });
+                b.Property<uint>("AvatarId")
+                    .HasColumnType("INTEGER");
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.User", b =>
-                {
-                    b.Property<Guid>("InnerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+                b.Property<uint>("CostumeId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Aid")
-                        .HasColumnType("TEXT");
+                b.Property<uint>("ProfilePictureId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("CookieToken")
-                        .HasColumnType("TEXT");
+                b.Property<DateTimeOffset>("RefreshTime")
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset>("CookieTokenLastUpdateTime")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Uid")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Fingerprint")
-                        .HasColumnType("TEXT");
+                b.HasKey("InnerId");
 
-                    b.Property<DateTimeOffset>("FingerprintLastUpdateTime")
-                        .HasColumnType("TEXT");
+                b.ToTable("uid_profile_pictures");
+            });
 
-                    b.Property<int>("Index")
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.User", b =>
+            {
+                b.Property<Guid>("InnerId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsOversea")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("Aid")
+                    .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsSelected")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("CookieToken")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("LToken")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("Ltoken");
+                b.Property<DateTimeOffset>("CookieTokenLastUpdateTime")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Mid")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Fingerprint")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("PreferredUid")
-                        .HasColumnType("TEXT");
+                b.Property<DateTimeOffset>("FingerprintLastUpdateTime")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("SToken")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("Stoken");
+                b.Property<int>("Index")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("InnerId");
+                b.Property<bool>("IsOversea")
+                    .HasColumnType("INTEGER");
 
-                    b.ToTable("users");
-                });
+                b.Property<bool>("IsSelected")
+                    .HasColumnType("INTEGER");
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.Achievement", b =>
-                {
-                    b.HasOne("Snap.Hutao.Remastered.Model.Entity.AchievementArchive", "Archive")
-                        .WithMany()
-                        .HasForeignKey("ArchiveId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.Property<string>("LToken")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("Ltoken");
 
-                    b.Navigation("Archive");
-                });
+                b.Property<string>("Mid")
+                    .HasColumnType("TEXT");
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BackpackItem", b =>
-                {
-                    b.HasOne("Snap.Hutao.Remastered.Model.Entity.BackpackArchive", "Archive")
-                        .WithMany()
-                        .HasForeignKey("ArchiveId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.Property<string>("PreferredUid")
+                    .HasColumnType("TEXT");
 
-                    b.Navigation("Archive");
-                });
+                b.Property<string>("SToken")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("Stoken");
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BeyondGachaItem", b =>
-                {
-                    b.HasOne("Snap.Hutao.Remastered.Model.Entity.GachaArchive", "Archive")
-                        .WithMany()
-                        .HasForeignKey("ArchiveId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.HasKey("InnerId");
 
-                    b.Navigation("Archive");
-                });
+                b.ToTable("users");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", b =>
-                {
-                    b.HasOne("Snap.Hutao.Remastered.Model.Entity.CultivateProject", "Project")
-                        .WithMany()
-                        .HasForeignKey("ProjectId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.Achievement", b =>
+            {
+                b.HasOne("Snap.Hutao.Remastered.Model.Entity.AchievementArchive", "Archive")
+                    .WithMany()
+                    .HasForeignKey("ArchiveId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("Project");
-                });
+                b.Navigation("Archive");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntryLevelInformation", b =>
-                {
-                    b.HasOne("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", "Entry")
-                        .WithOne("LevelInformation")
-                        .HasForeignKey("Snap.Hutao.Remastered.Model.Entity.CultivateEntryLevelInformation", "EntryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BackpackItem", b =>
+            {
+                b.HasOne("Snap.Hutao.Remastered.Model.Entity.BackpackArchive", "Archive")
+                    .WithMany()
+                    .HasForeignKey("ArchiveId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("Entry");
-                });
+                b.Navigation("Archive");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateItem", b =>
-                {
-                    b.HasOne("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", "Entry")
-                        .WithMany()
-                        .HasForeignKey("EntryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.BeyondGachaItem", b =>
+            {
+                b.HasOne("Snap.Hutao.Remastered.Model.Entity.GachaArchive", "Archive")
+                    .WithMany()
+                    .HasForeignKey("ArchiveId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("Entry");
-                });
+                b.Navigation("Archive");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.DailyNoteEntry", b =>
-                {
-                    b.HasOne("Snap.Hutao.Remastered.Model.Entity.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", b =>
+            {
+                b.HasOne("Snap.Hutao.Remastered.Model.Entity.CultivateProject", "Project")
+                    .WithMany()
+                    .HasForeignKey("ProjectId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("User");
-                });
+                b.Navigation("Project");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.GachaItem", b =>
-                {
-                    b.HasOne("Snap.Hutao.Remastered.Model.Entity.GachaArchive", "Archive")
-                        .WithMany()
-                        .HasForeignKey("ArchiveId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntryLevelInformation", b =>
+            {
+                b.HasOne("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", "Entry")
+                    .WithOne("LevelInformation")
+                    .HasForeignKey("Snap.Hutao.Remastered.Model.Entity.CultivateEntryLevelInformation", "EntryId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("Archive");
-                });
+                b.Navigation("Entry");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.InventoryItem", b =>
-                {
-                    b.HasOne("Snap.Hutao.Remastered.Model.Entity.CultivateProject", "Project")
-                        .WithMany()
-                        .HasForeignKey("ProjectId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateItem", b =>
+            {
+                b.HasOne("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", "Entry")
+                    .WithMany()
+                    .HasForeignKey("EntryId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("Project");
-                });
+                b.Navigation("Entry");
+            });
 
-            modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", b =>
-                {
-                    b.Navigation("LevelInformation");
-                });
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.DailyNoteEntry", b =>
+            {
+                b.HasOne("Snap.Hutao.Remastered.Model.Entity.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.GachaItem", b =>
+            {
+                b.HasOne("Snap.Hutao.Remastered.Model.Entity.GachaArchive", "Archive")
+                    .WithMany()
+                    .HasForeignKey("ArchiveId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Archive");
+            });
+
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.InventoryItem", b =>
+            {
+                b.HasOne("Snap.Hutao.Remastered.Model.Entity.CultivateProject", "Project")
+                    .WithMany()
+                    .HasForeignKey("ProjectId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Project");
+            });
+
+        modelBuilder.Entity("Snap.Hutao.Remastered.Model.Entity.CultivateEntry", b =>
+            {
+                b.Navigation("LevelInformation");
+            });
 #pragma warning restore 612, 618
-        }
     }
 }

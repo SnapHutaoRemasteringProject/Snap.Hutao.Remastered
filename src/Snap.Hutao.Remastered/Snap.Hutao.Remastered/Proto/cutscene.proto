@@ -15,6 +15,5 @@ message Cutscene {
   CutsceneTraveler traveler = 4;
   uint32 quest_id = 5;
   uint32 chapter_id = 6;
-  int32 version_major = 7;
-  int32 version_minor = 8;
+  string version = 7;
 }
