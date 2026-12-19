@@ -920,7 +920,7 @@
     <value>Mempersiapkan, jika tidak ada respons dalam waktu lama, coba mulai ulang atau periksa status jaringan dan server.</value>
   </data>
   <data name="ServiceBackgroundActivityMetadataInitializationCompleted" xml:space="preserve">
-    <value>元数据已就绪</value>
+    <value>Metadata sudah siap</value>
   </data>
   <data name="ServiceBackgroundImageDecodeFailed" xml:space="preserve">
     <value>Gagal mendekode gambar latar belakang: sistem tidak memiliki komponen dekoder gambar yang tersedia, perubahan latar belakang kali ini dilewati</value>
@@ -971,7 +971,7 @@
     <value>Ekspedisi telah selesai</value>
   </data>
   <data name="ServiceDailyNoteNotifierExpeditionCount" xml:space="preserve">
-    <value>探索派遣 {0}/{1}</value>
+    <value>Ekspedisi {0}/{1}</value>
   </data>
   <data name="ServiceDailyNoteNotifierExpeditionProgress" xml:space="preserve">
     <value>{0}/{1}</value>
@@ -980,7 +980,7 @@
     <value>{0} {1}</value>
   </data>
   <data name="ServiceDailyNoteTileImageDownloadFailed" xml:space="preserve">
-    <value>下载图片失败：{0}</value>
+    <value>Gagal mengunduh gambar: {0}</value>
   </data>
   <data name="ServiceDailyNoteNotifierHomeCoin" xml:space="preserve">
     <value>Realm Currency</value>
@@ -1010,10 +1010,10 @@
     <value>Parametric Transformer telah siap</value>
   </data>
   <data name="ServiceDailyNoteTileTransformerHours" xml:space="preserve">
-    <value>{0} h</value>
+    <value>{0} j</value>
   </data>
   <data name="ServiceDailyNoteTileTransformerMinutes" xml:space="preserve">
-    <value>{0} min</value>
+    <value>{0} mnt</value>
   </data>
   <data name="ServiceGachaLogFactoryAvatarWishName" xml:space="preserve">
     <value>Event Wish Karakter</value>
@@ -1247,28 +1247,28 @@ Ruang Tersedia: {2}</value>
     <value>Versi Snap Hutao Anda terlalu rendah. Harap perbarui secepat mungkin.</value>
   </data>
   <data name="ServiceMetadataInitializationFailed" xml:space="preserve">
-    <value>元数据初始化失败，网络恢复后将自动重试</value>
+    <value>Gagal menginisialisasi metadata, akan mencoba lagi otomatis setelah jaringan pulih</value>
   </data>
   <data name="ServiceMetadataSourceFallback" xml:space="preserve">
-    <value>已回退到 Git 元数据源</value>
+    <value>Beralih kembali ke sumber metadata Git</value>
   </data>
   <data name="ServiceMetadataBundleDownloadFailed" xml:space="preserve">
-    <value>元数据包下载失败</value>
+    <value>Gagal mengunduh paket metadata</value>
   </data>
   <data name="ServiceMetadataBundleInvalid" xml:space="preserve">
-    <value>元数据包校验失败</value>
+    <value>Verifikasi paket metadata gagal</value>
   </data>
   <data name="ServiceMetadataBundleDownloading" xml:space="preserve">
-    <value>正在下载({0}% {1}/{2})</value>
+    <value>Sedang mengunduh ({0}% {1}/{2})</value>
   </data>
   <data name="ServiceMetadataBundleDownloadingIndeterminate" xml:space="preserve">
-    <value>正在下载(已下载 {0})</value>
+    <value>Sedang mengunduh (sudah {0})</value>
   </data>
   <data name="ServiceMetadataBundleValidating" xml:space="preserve">
-    <value>正在校验元数据包</value>
+    <value>Sedang memverifikasi paket metadata</value>
   </data>
   <data name="ServiceMetadataDecoding" xml:space="preserve">
-    <value>正在解析元数据</value>
+    <value>Sedang memproses metadata</value>
   </data>
   <data name="ServicePackageAdvancedExecuteOperationCanceledTitle" xml:space="preserve">
     <value>Operasi Sumber Daya Game Dibatalkan</value>
@@ -1313,7 +1313,7 @@ Ruang Tersedia: {2}</value>
     <value>Mengambil informasi pengguna, harap tunggu...</value>
   </data>
   <data name="ServiceUserGameRolesInvalidResponse" xml:space="preserve">
-    <value>米游社返回的原神角色数据格式异常，无法读取角色列表。</value>
+    <value>Format data karakter Genshin Impact yang dikembalikan HoYoLAB tidak valid, daftar karakter tidak dapat dibaca.</value>
   </data>
   <data name="ServiceUserUserInfoContainsNoGameRole" xml:space="preserve">
     <value>Akun ini belum terikat dengan karakter permainan Genshin Impact</value>
@@ -1688,70 +1688,70 @@ Ruang Tersedia: {2}</value>
     <value>Beri nama pada akun</value>
   </data>
   <data name="ViewDialogLaunchGamePresetApply" xml:space="preserve">
-    <value>应用</value>
+    <value>Terapkan</value>
   </data>
   <data name="ViewDialogLaunchGamePresetCurrent" xml:space="preserve">
-    <value>当前配置</value>
+    <value>Konfigurasi saat ini</value>
   </data>
   <data name="ViewDialogLaunchGamePresetDefaultName" xml:space="preserve">
-    <value>预设 {0}</value>
+    <value>Preset {0}</value>
   </data>
   <data name="ViewDialogLaunchGamePresetDefaultValue" xml:space="preserve">
-    <value>默认</value>
+    <value>Default</value>
   </data>
   <data name="ViewDialogLaunchGamePresetDeleteConfig" xml:space="preserve">
-    <value>删除</value>
+    <value>Hapus</value>
   </data>
   <data name="ViewDialogLaunchGamePresetDisabled" xml:space="preserve">
-    <value>关闭</value>
+    <value>Mati</value>
   </data>
   <data name="ViewDialogLaunchGamePresetEnabled" xml:space="preserve">
-    <value>开启</value>
+    <value>Aktif</value>
   </data>
   <data name="ViewDialogLaunchGamePresetHeader" xml:space="preserve">
-    <value>预设</value>
+    <value>Preset</value>
   </data>
   <data name="ViewDialogLaunchGamePresetHint" xml:space="preserve">
-    <value>选择预设后点击应用即可切换启动配置；新建配置会保存当前启动器设置，修改启动选项时会自动保存到当前预设</value>
+    <value>Pilih preset lalu klik Terapkan untuk beralih konfigurasi peluncuran; konfigurasi baru akan menyimpan pengaturan peluncur saat ini, perubahan opsi peluncuran akan otomatis disimpan ke preset saat ini</value>
   </data>
   <data name="ViewDialogLaunchGamePresetNameHeader" xml:space="preserve">
-    <value>配置名称</value>
+    <value>Nama konfigurasi</value>
   </data>
   <data name="ViewDialogLaunchGamePresetNewConfig" xml:space="preserve">
-    <value>新建配置</value>
+    <value>Konfigurasi Baru</value>
   </data>
   <data name="ViewDialogLaunchGamePresetSummaryHeader" xml:space="preserve">
-    <value>配置内容</value>
+    <value>Isi konfigurasi</value>
   </data>
   <data name="ViewDialogLaunchGamePresetSummaryPlatform" xml:space="preserve">
-    <value>平台：{0}</value>
+    <value>Platform: {0}</value>
   </data>
   <data name="ViewDialogLaunchGamePresetSummaryResolution" xml:space="preserve">
-    <value>分辨率：{0} × {1}</value>
+    <value>Resolusi: {0} × {1}</value>
   </data>
   <data name="ViewDialogLaunchGamePresetSummaryTargetFps" xml:space="preserve">
-    <value>目标帧率：{0}</value>
+    <value>Target FPS: {0}</value>
   </data>
   <data name="ViewDialogLaunchGamePresetSummaryTouch" xml:space="preserve">
-    <value>启用触屏：{0}</value>
+    <value>Aktifkan layar sentuh: {0}</value>
   </data>
   <data name="ViewDialogLaunchGamePresetSummaryWindowMode" xml:space="preserve">
-    <value>窗口模式：{0}</value>
+    <value>Mode jendela: {0}</value>
   </data>
   <data name="ViewDialogLaunchGamePresetTitle" xml:space="preserve">
-    <value>启动配置预设</value>
+    <value>Preset konfigurasi peluncuran</value>
   </data>
   <data name="ViewDialogLaunchGamePresetWindowModeBorderless" xml:space="preserve">
-    <value>无边框窗口</value>
+    <value>Jendela tanpa bingkai</value>
   </data>
   <data name="ViewDialogLaunchGamePresetWindowModeExclusive" xml:space="preserve">
-    <value>独占全屏</value>
+    <value>Layar penuh eksklusif</value>
   </data>
   <data name="ViewDialogLaunchGamePresetWindowModeFullScreen" xml:space="preserve">
-    <value>全屏</value>
+    <value>Layar penuh</value>
   </data>
   <data name="ViewDialogLaunchGamePresetWindowModeWindowed" xml:space="preserve">
-    <value>窗口</value>
+    <value>Jendela</value>
   </data>
   <data name="ViewDialogLaunchGameConfigurationFixDialogHint" xml:space="preserve">
     <value>Pilih server game yang sesuai dengan jalur game saat ini</value>
@@ -1901,28 +1901,28 @@ Ruang Tersedia: {2}</value>
     <value>* Folder data default akan dihapus saat pencopotan pemasangan, nanti dapat diubah di pengaturan</value>
   </data>
   <data name="ViewGuideImportUserDatabaseHeader" xml:space="preserve">
-    <value>导入旧版数据</value>
+    <value>Impor data versi lama</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDescription" xml:space="preserve">
-    <value>选择含有 Userdata.db 的旧数据文件夹，将数据库复制到上方显示的数据文件夹。</value>
+    <value>Pilih folder data lama yang berisi Userdata.db, lalu salin database ke folder data yang ditampilkan di atas.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseAlreadyActive" xml:space="preserve">
-    <value>所选文件夹是当前的数据文件夹。请选择旧版数据库所在的位置。</value>
+    <value>Folder yang dipilih adalah folder data saat ini. Silakan pilih lokasi database versi lama.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseReplaceConfirmation" xml:space="preserve">
-    <value>重启后将使用导入的数据库。当前数据库会以 Userdata.before-import 开头的文件名备份在当前数据文件夹中。继续导入吗？</value>
+    <value>Setelah dimulai ulang, database yang diimpor akan digunakan. Database saat ini akan dicadangkan di folder data saat ini dengan nama file berawalan Userdata.before-import. Lanjutkan impor?</value>
   </data>
   <data name="ViewGuideImportUserDatabaseMissing" xml:space="preserve">
-    <value>所选文件夹中找不到 Userdata.db。请选择数据库所在的文件夹。</value>
+    <value>Userdata.db tidak ditemukan di folder yang dipilih. Silakan pilih folder tempat database berada.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseSuccess" xml:space="preserve">
-    <value>旧版数据库已准备好，重启后生效。</value>
+    <value>Database versi lama sudah siap, berlaku setelah dimulai ulang.</value>
   </data>
   <data name="ViewGuideImportUserDatabaseFailed" xml:space="preserve">
-    <value>无法导入旧版数据。{0}</value>
+    <value>Tidak dapat mengimpor data versi lama. {0}</value>
   </data>
   <data name="ViewGuideImportUserDatabaseDeferred" xml:space="preserve">
-    <value>本次启动仍使用当前数据库。待导入的数据已保留，下次启动时会重试。{0}</value>
+    <value>Peluncuran ini tetap menggunakan database saat ini. Data yang akan diimpor telah disimpan dan akan dicoba lagi saat peluncuran berikutnya. {0}</value>
   </data>
   <data name="ViewGuideStepEnvironment" xml:space="preserve">
     <value>Lingkungan</value>
@@ -2204,40 +2204,40 @@ Ruang Tersedia: {2}</value>
     <value>Mengambil data Catatan Realtime, mohon tunggu.</value>
   </data>
   <data name="ViewModelDailyNoteUpdateTileCompleteHint" xml:space="preserve">
-    <value>磁贴已更新，实时便笺仅在宽磁贴和大磁贴上显示</value>
+    <value>Tile telah diperbarui, Catatan Waktu Nyata hanya ditampilkan pada tile lebar dan besar</value>
   </data>
   <data name="ViewModelDailyNoteUpdateTileFailed" xml:space="preserve">
-    <value>更新磁贴失败</value>
+    <value>Gagal memperbarui tile</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundFailed" xml:space="preserve">
-    <value>设置磁贴背景失败，请稍后重试</value>
+    <value>Gagal mengatur latar belakang tile, silakan coba lagi nanti</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundLoadFailed" xml:space="preserve">
-    <value>加载磁贴背景角色列表失败</value>
+    <value>Gagal memuat daftar karakter latar belakang tile</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundSet" xml:space="preserve">
-    <value>磁贴背景设置成功</value>
+    <value>Latar belakang tile berhasil diatur</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundDownloading" xml:space="preserve">
-    <value>正在下载「{0}」的背景图…</value>
+    <value>Sedang mengunduh gambar latar untuk “{0}”…</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundDownloadCompleted" xml:space="preserve">
-    <value>「{0}」的背景图已更新</value>
+    <value>Gambar latar untuk “{0}” telah diperbarui</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundDownloadFallback" xml:space="preserve">
-    <value>未获取到「{0}」的最新背景图，已沿用原有背景</value>
+    <value>Gagal mendapatkan gambar latar terbaru untuk “{0}”, menggunakan latar belakang yang sudah ada</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundDownloadFailed" xml:space="preserve">
-    <value>「{0}」的背景图下载失败，磁贴暂时没有背景</value>
+    <value>Gagal mengunduh gambar latar untuk “{0}”, tile sementara tanpa latar belakang</value>
   </data>
   <data name="ViewModelDailyNoteClearTileComplete" xml:space="preserve">
-    <value>磁贴已清除</value>
+    <value>Tile telah dihapus</value>
   </data>
   <data name="ViewModelDailyNoteClearTileFailed" xml:space="preserve">
-    <value>清除磁贴失败</value>
+    <value>Gagal menghapus tile</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundCleared" xml:space="preserve">
-    <value>磁贴背景已清除</value>
+    <value>Latar belakang tile telah dihapus</value>
   </data>
   <data name="ViewModelExportSuccessMessage" xml:space="preserve">
     <value>Berhasil disimpan ke patch yang dipilih.</value>
@@ -2531,34 +2531,34 @@ Ruang Tersedia: {2}</value>
     <value>Folder yang dipilih '{0}' tidak kosong, file yang ada akan ditimpa</value>
   </data>
   <data name="ViewModelSettingStorageSetDataFolderHasDatabase" xml:space="preserve">
-    <value>当前文件夹没有可迁移的数据库，所选文件夹已有旧数据库。请在首次启动引导中导入旧版数据。</value>
+    <value>Folder saat ini tidak memiliki database yang dapat dimigrasikan, folder yang dipilih sudah memiliki database lama. Silakan impor data versi lama pada panduan peluncuran pertama.</value>
   </data>
   <data name="ViewModelSettingStorageMigrationProgress" xml:space="preserve">
-    <value>正在迁移数据</value>
+    <value>Sedang memigrasikan data</value>
   </data>
   <data name="ViewModelSettingStorageMigrationCompress" xml:space="preserve">
-    <value>压缩数据</value>
+    <value>Mengompresi data</value>
   </data>
   <data name="ViewModelSettingStorageMigrationTransfer" xml:space="preserve">
-    <value>移动压缩包</value>
+    <value>Memindahkan arsip</value>
   </data>
   <data name="ViewModelSettingStorageMigrationExtract" xml:space="preserve">
-    <value>解包到新文件夹</value>
+    <value>Mengekstrak ke folder baru</value>
   </data>
   <data name="ViewModelSettingStorageMigrationConflict" xml:space="preserve">
-    <value>迁移期间目标位置出现同名项目：{0}。请重新选择目录并确认后再试。</value>
+    <value>Selama migrasi muncul item bernama sama di lokasi tujuan: {0}. Silakan pilih ulang direktori dan konfirmasi sebelum mencoba lagi.</value>
   </data>
   <data name="ViewModelSettingStorageMigrationReplaceConfirmation" xml:space="preserve">
-    <value>目标文件夹已有内容：{0}。迁移时，目标中同名的文件和文件夹会移入 Hutao.MigrationBackup 文件夹。继续更改数据目录吗？</value>
+    <value>Folder tujuan sudah berisi: {0}. Saat migrasi, file dan folder dengan nama sama di tujuan akan dipindahkan ke folder Hutao.MigrationBackup. Lanjutkan mengubah direktori data?</value>
   </data>
   <data name="ViewModelSettingStorageBackupProgress" xml:space="preserve">
-    <value>正在创建本地备份</value>
+    <value>Sedang membuat cadangan lokal</value>
   </data>
   <data name="ViewModelSettingStorageBackupLocation" xml:space="preserve">
-    <value>请选择数据文件夹以外的位置保存备份。</value>
+    <value>Silakan pilih lokasi di luar folder data untuk menyimpan cadangan.</value>
   </data>
   <data name="ViewModelSettingStorageBackupSuccess" xml:space="preserve">
-    <value>备份已保存到 {0}</value>
+    <value>Cadangan telah disimpan ke {0}</value>
   </data>
   <data name="ViewModelSettingStorageSetDataFolderTitle" xml:space="preserve">
     <value>Salin File Data</value>
@@ -2624,7 +2624,7 @@ Ruang Tersedia: {2}</value>
     <value>Cookie ini tidak valid, operasi gagal</value>
   </data>
   <data name="ViewModelUserSmsChallengeUnavailable" xml:space="preserve">
-    <value>本次响应未附带验证挑战。请稍后再试，或使用扫码登录。</value>
+    <value>Respons ini tidak menyertakan tantangan verifikasi. Silakan coba lagi nanti, atau gunakan login pindai kode QR.</value>
   </data>
   <data name="ViewModelUserRemoved" xml:space="preserve">
     <value>Pengguna [{0}] berhasil dihapus</value>
@@ -2933,25 +2933,25 @@ Ruang Tersedia: {2}</value>
     <value>Hapus role</value>
   </data>
   <data name="ViewPageDailyNotePinTileToolTip" xml:space="preserve">
-    <value>更新磁贴</value>
+    <value>Perbarui tile</value>
   </data>
   <data name="ViewPageDailyNoteTileBackgroundDescription" xml:space="preserve">
-    <value>选择角色后，其名片图片将用作开始菜单磁贴背景</value>
+    <value>Setelah memilih karakter, gambar namecard-nya akan digunakan sebagai latar belakang tile menu Mulai</value>
   </data>
   <data name="ViewPageDailyNoteTileBackgroundHeader" xml:space="preserve">
-    <value>磁贴背景</value>
+    <value>Latar belakang tile</value>
   </data>
   <data name="ViewPageDailyNoteTileBackgroundSearchPlaceholder" xml:space="preserve">
-    <value>搜索角色（拼音/英文）</value>
+    <value>Cari karakter (Pinyin/Inggris)</value>
   </data>
   <data name="ViewPageDailyNoteTileMsixOnlyHint" xml:space="preserve">
-    <value>磁贴功能仅支持 MSIX 安装包。请将胡桃启动器固定到开始菜单，然后右击磁贴调整大小为「宽」或「大」即可生效。</value>
+    <value>Fitur tile hanya mendukung paket instalasi MSIX. Sematkan peluncur Hutao ke menu Mulai, lalu klik kanan tile dan ubah ukurannya menjadi “Lebar” atau “Besar” agar berlaku.</value>
   </data>
   <data name="ViewPageDailyNoteTileBackgroundNone" xml:space="preserve">
-    <value>无背景</value>
+    <value>Tanpa latar belakang</value>
   </data>
   <data name="ViewPageDailyNoteUnpinTileToolTip" xml:space="preserve">
-    <value>清除磁贴</value>
+    <value>Hapus tile</value>
   </data>
   <data name="ViewPageDailyNoteResinDiscountUsed" xml:space="preserve">
     <value>Biaya Setengah Digunakan</value>
@@ -2960,61 +2960,61 @@ Ruang Tersedia: {2}</value>
     <value>Otomatis Refresh</value>
   </data>
   <data name="ViewPageDailyNoteTileBackgroundRefresh" xml:space="preserve">
-    <value>后台刷新磁贴</value>
+    <value>Segarkan tile di latar belakang</value>
   </data>
   <data name="ViewPageDailyNoteTileBackgroundRefreshDescription" xml:space="preserve">
-    <value>注册系统计划任务，即使胡桃未运行也会定时更新磁贴（仅 MSIX 安装版可用）</value>
+    <value>Daftarkan tugas terjadwal sistem, tile akan diperbarui berkala meskipun Hutao tidak berjalan (hanya tersedia untuk versi MSIX)</value>
   </data>
   <data name="ViewModelDailyNoteTileScheduleScriptMissing" xml:space="preserve">
-    <value>后台刷新任务找不到脚本。若杀毒软件拦截了 TileRefresh.ps1 或 TileRefresh.vbs，请将其加入白名单后重新开启本功能。</value>
+    <value>Tugas penyegaran latar belakang tidak menemukan skrip. Jika antivirus memblokir TileRefresh.ps1 atau TileRefresh.vbs, tambahkan ke daftar putih lalu aktifkan kembali fitur ini.</value>
   </data>
   <data name="ViewModelDailyNoteTileScheduleScriptHostDisabled" xml:space="preserve">
-    <value>系统脚本宿主被禁用（组策略或安全软件），后台刷新无法运行。请允许 wscript.exe 执行后重新开启本功能。</value>
+    <value>Host skrip sistem dinonaktifkan (kebijakan grup atau perangkat lunak keamanan), penyegaran latar belakang tidak dapat berjalan. Izinkan wscript.exe dijalankan lalu aktifkan kembali fitur ini.</value>
   </data>
   <data name="ViewModelDailyNoteTileScheduleVerificationRequired" xml:space="preserve">
-    <value>后台刷新需要人机验证：请打开每日便笺页面刷新一次以完成验证</value>
+    <value>Penyegaran latar belakang memerlukan verifikasi manusia: buka halaman Catatan Harian dan segarkan sekali untuk menyelesaikan verifikasi</value>
   </data>
   <data name="ViewModelDailyNoteUpdateTileNotPackaged" xml:space="preserve">
-    <value>磁贴仅支持 MSIX 安装包：当前以未打包方式运行，无法更新磁贴</value>
+    <value>Tile hanya mendukung paket MSIX: saat ini berjalan tanpa paket, tidak dapat memperbarui tile</value>
   </data>
   <data name="ViewModelDailyNoteUpdateTileElevated" xml:space="preserve">
-    <value>磁贴更新被系统拒绝：请以普通权限运行胡桃后重试</value>
+    <value>Pembaruan tile ditolak sistem: silakan jalankan Hutao dengan hak akses biasa lalu coba lagi</value>
   </data>
   <data name="ViewModelDailyNoteUpdateTileRejected" xml:space="preserve">
-    <value>系统未接受磁贴更新：可能是通知被系统关闭，请在「设置 - 系统 - 通知」中允许胡桃</value>
+    <value>Sistem tidak menerima pembaruan tile: mungkin notifikasi dimatikan oleh sistem, izinkan Hutao di “Pengaturan - Sistem - Notifikasi”</value>
   </data>
   <data name="ViewModelDailyNoteUpdateTileContentFailed" xml:space="preserve">
-    <value>生成磁贴内容失败：背景图或图标资源不可用，请尝试重新选择背景</value>
+    <value>Gagal membuat konten tile: gambar latar atau sumber daya ikon tidak tersedia, coba pilih ulang latar belakang</value>
   </data>
   <data name="ViewModelDailyNoteClearTileNotPackaged" xml:space="preserve">
-    <value>磁贴仅支持 MSIX 安装包：当前以未打包方式运行，无法清除磁贴</value>
+    <value>Tile hanya mendukung paket MSIX: saat ini berjalan tanpa paket, tidak dapat menghapus tile</value>
   </data>
   <data name="ViewModelDailyNoteClearTileElevated" xml:space="preserve">
-    <value>清除磁贴被系统拒绝：请以普通权限运行胡桃后重试</value>
+    <value>Penghapusan tile ditolak sistem: silakan jalankan Hutao dengan hak akses biasa lalu coba lagi</value>
   </data>
   <data name="ViewModelDailyNoteTileScheduleRefreshFailed" xml:space="preserve">
-    <value>后台刷新近期失败，请检查网络与登录状态</value>
+    <value>Penyegaran latar belakang gagal baru-baru ini, periksa jaringan dan status login</value>
   </data>
   <data name="ViewModelDailyNoteTileScheduleFailed" xml:space="preserve">
-    <value>后台刷新任务上次运行失败，请查看日志了解详情</value>
+    <value>Tugas penyegaran latar belakang gagal saat terakhir dijalankan, lihat log untuk detail</value>
   </data>
   <data name="ViewPageDailyNoteTileBackgroundRefreshScriptHint" xml:space="preserve">
-    <value>依赖文件：TileRefresh.ps1、TileRefresh.vbs（位于应用数据目录）。若被安全软件拦截请加入白名单。</value>
+    <value>File dependensi: TileRefresh.ps1, TileRefresh.vbs (berada di direktori data aplikasi). Jika diblokir perangkat lunak keamanan, tambahkan ke daftar putih.</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundRefreshFailed" xml:space="preserve">
-    <value>注册后台刷新计划任务失败，请查看日志了解详情</value>
+    <value>Gagal mendaftarkan tugas terjadwal penyegaran latar belakang, lihat log untuk detail</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundRefreshScheduledInterval" xml:space="preserve">
-    <value>已注册后台刷新计划任务（每 {0} 分钟）</value>
+    <value>Tugas terjadwal penyegaran latar belakang terdaftar (setiap {0} menit)</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundRefreshScheduled" xml:space="preserve">
-    <value>已注册后台刷新计划任务</value>
+    <value>Tugas terjadwal penyegaran latar belakang terdaftar</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundRefreshUnscheduled" xml:space="preserve">
-    <value>已移除后台刷新计划任务</value>
+    <value>Tugas terjadwal penyegaran latar belakang dihapus</value>
   </data>
   <data name="ViewModelDailyNoteTileBackgroundRefreshRequiresMsix" xml:space="preserve">
-    <value>后台刷新磁贴仅支持 MSIX 安装版</value>
+    <value>Penyegaran tile di latar belakang hanya mendukung versi MSIX</value>
   </data>
   <data name="ViewPageDailyNoteSettingAutoRefreshDescription" xml:space="preserve">
     <value>Segarkan Catatan Realtime yang ditambahkan setelah waktu yang dipilih.</value>
@@ -3293,10 +3293,10 @@ Ruang Tersedia: {2}</value>
     <value>Masukkan email baru</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordGenerateAction" xml:space="preserve">
-    <value>生成密码</value>
+    <value>Buat kata sandi</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordHideAction" xml:space="preserve">
-    <value>隐藏密码</value>
+    <value>Sembunyikan kata sandi</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordHint" xml:space="preserve">
     <value>Masukkan kata sandi</value>
@@ -3305,25 +3305,25 @@ Ruang Tersedia: {2}</value>
     <value>Diperlukan setidaknya 8 karakter</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordRevealAction" xml:space="preserve">
-    <value>显示密码</value>
+    <value>Tampilkan kata sandi</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordStrengthNormal" xml:space="preserve">
-    <value>一般</value>
+    <value>Normal</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordStrengthNotEnoughHint" xml:space="preserve">
-    <value>密码强度不足，请使用包含大小写字母、数字或符号的更长密码</value>
+    <value>Kekuatan kata sandi tidak cukup, gunakan kata sandi yang lebih panjang dengan huruf besar dan kecil, angka, atau simbol</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordStrengthStrong" xml:space="preserve">
-    <value>强</value>
+    <value>Kuat</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordStrengthVeryStrong" xml:space="preserve">
-    <value>非常强</value>
+    <value>Sangat kuat</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordStrengthVeryWeak" xml:space="preserve">
-    <value>非常弱</value>
+    <value>Sangat lemah</value>
   </data>
   <data name="ViewPageHutaoPassportPasswordStrengthWeak" xml:space="preserve">
-    <value>弱</value>
+    <value>Lemah</value>
   </data>
   <data name="ViewPageHutaoPassportRedeemCodeHint" xml:space="preserve">
     <value>Masukkan kode penukaran</value>
@@ -3347,13 +3347,13 @@ Ruang Tersedia: {2}</value>
     <value>Luncurkan</value>
   </data>
   <data name="ViewPageLaunchGamePresetConfigure" xml:space="preserve">
-    <value>管理预设</value>
+    <value>Kelola preset</value>
   </data>
   <data name="ViewPageLaunchGamePresetHeader" xml:space="preserve">
-    <value>启动配置预设</value>
+    <value>Preset konfigurasi peluncuran</value>
   </data>
   <data name="ViewPageLaunchGamePresetPlaceholder" xml:space="preserve">
-    <value>当前配置</value>
+    <value>Konfigurasi saat ini</value>
   </data>
   <data name="ViewPageLaunchGameAppearanceAspectRatioDescription" xml:space="preserve">
     <value>Beralih dengan cepat ke resolusi yang ditentukan, dan mulai permainan untuk menyimpan resolusi saat ini</value>
@@ -3572,13 +3572,13 @@ Ruang Tersedia: {2}</value>
     <value>Target Laju Bingkai</value>
   </data>
   <data name="ViewPageLaunchGameBackgroundFpsToggleHeader" xml:space="preserve">
-    <value>后台限帧</value>
+    <value>Batas FPS latar belakang</value>
   </data>
   <data name="ViewPageLaunchGameBackgroundFpsHeader" xml:space="preserve">
-    <value>后台目标帧率</value>
+    <value>Target FPS latar belakang</value>
   </data>
   <data name="ViewPageLaunchGameBackgroundFpsDescription" xml:space="preserve">
-    <value>启用帧率热开关后，切到其他应用时使用后台目标帧率，切回游戏时恢复目标帧率。</value>
+    <value>Setelah mengaktifkan hotkey FPS, saat beralih ke aplikasi lain akan menggunakan target FPS latar belakang, dan saat kembali ke game akan memulihkan target FPS.</value>
   </data>
   <data name="ViewPageLaunchGameTargetFpsHotSwitchHeader" xml:space="preserve">
     <value>Sakelar Panas Laju Bingkai</value>
@@ -4007,13 +4007,13 @@ Ruang Tersedia: {2}</value>
     <value>Folder akan disalin secara otomatis dan program akan memulai ulang dan menghapus folder sebelumnya secara otomatis</value>
   </data>
   <data name="ViewPageSettingMigrateDataFolderDescription" xml:space="preserve">
-    <value>复制数据到新文件夹，重启后使用新位置。原文件夹会保留。</value>
+    <value>Salin data ke folder baru, setelah dimulai ulang akan menggunakan lokasi baru. Folder asli akan dipertahankan.</value>
   </data>
   <data name="ViewPageSettingUserDataBackupHeader" xml:space="preserve">
-    <value>创建本地数据备份</value>
+    <value>Buat cadangan data lokal</value>
   </data>
   <data name="ViewPageSettingUserDataBackupDescription" xml:space="preserve">
-    <value>将数据库和数据文件打包成 ZIP，保存到指定文件夹。</value>
+    <value>Kemas database dan file data menjadi ZIP, simpan ke folder yang ditentukan.</value>
   </data>
   <data name="ViewPageSettingSetDataFolderHeader" xml:space="preserve">
     <value>Ubah Direktori Data</value>
@@ -4724,10 +4724,10 @@ Ruang Tersedia: {2}</value>
     <value>Mengubah pintu masuk Komisi Harian di Buku Petualang yang menuju Katheryne menjadi langsung membuka jendela konfirmasi hadiah komisi Katheryne. Klik pertama pada "Klaim Hadiah" akan membuka halaman Ekspedisi terlebih dahulu; pada klik kedua, jika komisi sudah selesai, antarmuka klaim hadiah akan terbuka.</value>
   </data>
   <data name="ViewPageLaunchGameIslandLegacyPaimonMenuHeader" xml:space="preserve">
-    <value>旧版派蒙菜单</value>
+    <value>Menu Paimon versi lama</value>
   </data>
   <data name="ViewPageLaunchGameIslandLegacyPaimonMenuDescription" xml:space="preserve">
-    <value>恢复“千星商城”和“人气奇域”在派蒙菜单的位置</value>
+    <value>Pulihkan posisi “Toko Seribu Bintang” dan “Alam Ajaib Populer” di menu Paimon</value>
   </data>
   <data name="ViewDialogFastSkipTalkConfirmTitle" xml:space="preserve">
     <value>Hapus cooldown lewati dialog</value>
@@ -5015,7 +5015,7 @@ Ruang Tersedia: {2}</value>
     <value>Pilih program untuk dijalankan</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartPickPathDescription" xml:space="preserve">
-    <value>从已安装应用中选择，或浏览可执行文件（.exe）</value>
+    <value>Pilih dari aplikasi terpasang, atau telusuri file eksekusi (.exe)</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartOpenCommunityAction" xml:space="preserve">
     <value>Pergi ke komunitas untuk mendapatkan program yang dibagikan</value>
@@ -5054,19 +5054,19 @@ Ruang Tersedia: {2}</value>
     <value>Mengekstrak {0} ({1}/{2})</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartProgramPickerTitle" xml:space="preserve">
-    <value>选择启动程序</value>
+    <value>Pilih program untuk dijalankan</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartProgramPickerSearchPlaceholder" xml:space="preserve">
-    <value>搜索应用名称或路径</value>
+    <value>Cari nama aplikasi atau jalur</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartProgramPickerBrowse" xml:space="preserve">
-    <value>浏览可执行文件...</value>
+    <value>Telusuri file eksekusi...</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartProgramPickerEmpty" xml:space="preserve">
-    <value>未找到匹配的应用</value>
+    <value>Tidak ada aplikasi yang cocok</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartProgramPickerLoading" xml:space="preserve">
-    <value>正在加载应用列表...</value>
+    <value>Sedang memuat daftar aplikasi...</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartTitle" xml:space="preserve">
     <value>Mengunduh program kustom dari sumber kustom</value>
@@ -5157,7 +5157,7 @@ Ruang Tersedia: {2}</value>
     <value>Jalur program peluncuran kustom belum diatur</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramNotExists" xml:space="preserve">
-    <value>自定义启动程序不存在或无法访问</value>
+    <value>Program peluncuran kustom tidak ada atau tidak dapat diakses</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramLaunched" xml:space="preserve">
     <value>Program kustom telah dijalankan</value>
@@ -5622,52 +5622,52 @@ Ruang Tersedia: {2}</value>
     <value>Sumber Mirror酱</value>
   </data>
   <data name="ViewDialogDownloadSourceOfficialPackagedDescription" xml:space="preserve">
-    <value>使用 Windows 应用安装程序从 Snap Hutao Remastered 官方源更新</value>
+    <value>Perbarui dari sumber resmi Snap Hutao Remastered menggunakan Windows App Installer</value>
   </data>
   <data name="ServiceUpdateMirrorChyanApiError" xml:space="preserve">
-    <value>Mirror 酱（错误码 {0}）：{1}</value>
+    <value>Mirror 酱 (kode kesalahan {0}): {1}</value>
   </data>
   <data name="ServiceUpdateMirrorChyanExpired" xml:space="preserve">
-    <value>CDK 已过期，请续费或更换 CDK。</value>
+    <value>CDK telah kedaluwarsa, silakan perpanjang atau ganti CDK.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanInvalid" xml:space="preserve">
-    <value>CDK 无效，请检查并重新输入。</value>
+    <value>CDK tidak valid, silakan periksa dan masukkan kembali.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanQuota" xml:space="preserve">
-    <value>今日下载次数已用完，请明天再试。</value>
+    <value>Kuota unduhan hari ini sudah habis, silakan coba lagi besok.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanMismatch" xml:space="preserve">
-    <value>此 CDK 不适用于该更新包，请更换 CDK。</value>
+    <value>CDK ini tidak berlaku untuk paket pembaruan tersebut, silakan ganti CDK.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanBlocked" xml:space="preserve">
-    <value>CDK 已被封禁，请联系 Mirror 酱售后。</value>
+    <value>CDK telah diblokir, silakan hubungi dukungan Mirror 酱.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanMissing" xml:space="preserve">
-    <value>当前平台和更新通道暂无可用安装包，请稍后再试。</value>
+    <value>Tidak ada paket instalasi yang tersedia untuk platform dan saluran pembaruan saat ini, silakan coba lagi nanti.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanParameters" xml:space="preserve">
-    <value>更新请求参数有误，请向应用开发者反馈。</value>
+    <value>Parameter permintaan pembaruan salah, silakan laporkan ke pengembang aplikasi.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanTestKey" xml:space="preserve">
-    <value>测试 CDK 无法下载，请使用正式 CDK。</value>
+    <value>CDK uji tidak dapat mengunduh, silakan gunakan CDK resmi.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanUnknown" xml:space="preserve">
-    <value>更新服务异常，请稍后重试或联系 Mirror 酱技术支持。</value>
+    <value>Layanan pembaruan bermasalah, silakan coba lagi nanti atau hubungi dukungan teknis Mirror 酱.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanForbidden" xml:space="preserve">
-    <value>Mirror 酱拒绝了请求（HTTP 403）。请检查 CDK 状态和剩余额度，避免连续重试。</value>
+    <value>Mirror 酱 menolak permintaan (HTTP 403). Periksa status CDK dan sisa kuota, hindari mencoba berulang kali.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanNetwork" xml:space="preserve">
-    <value>Mirror 酱请求失败，请检查网络后重试。</value>
+    <value>Permintaan ke Mirror 酱 gagal, silakan periksa jaringan lalu coba lagi.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanStorage" xml:space="preserve">
-    <value>无法保存 Mirror 酱安装包，请检查磁盘空间和写入权限。</value>
+    <value>Tidak dapat menyimpan paket instalasi Mirror 酱, periksa ruang disk dan izin tulis.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanIntegrity" xml:space="preserve">
-    <value>Mirror 酱安装包未通过 SHA-256 校验，已停止安装。</value>
+    <value>Paket instalasi Mirror 酱 gagal verifikasi SHA-256, instalasi dihentikan.</value>
   </data>
   <data name="ServiceUpdateMirrorChyanPackageUnavailable" xml:space="preserve">
-    <value>未获取到有效的 Mirror 酱安装包，请检查 CDK 或稍后重试。</value>
+    <value>Tidak mendapatkan paket instalasi Mirror 酱 yang valid, silakan periksa CDK atau coba lagi nanti.</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyanDescription" xml:space="preserve">
     <value>Unduh melalui CDN Mirror, konektivitas sangat baik di daratan Tiongkok (CDK diperlukan)</value>
@@ -6673,153 +6673,153 @@ Peluncuran biasa tidak dibatasi oleh dukungan versi Island; kompatibilitas akan 
     <value>Tidak dapat terhubung ke layanan pemeriksaan akun Island untuk sementara. Pemeriksaan ini tidak selesai dan game akan terus berjalan. Silakan coba lagi setelah jaringan pulih.</value>
   </data>
   <data name="ServiceUpdateRecommendPackaged" xml:space="preserve">
-    <value>推荐安装 MSIX 打包版，获得更顺畅的安装和更新体验。你也可以继续用 EXE 更新当前解包版。</value>
+    <value>Disarankan untuk menginstal versi paket MSIX agar pengalaman instalasi dan pembaruan lebih lancar. Anda juga dapat tetap menggunakan EXE untuk memperbarui versi unpacked saat ini.</value>
   </data>
   <data name="ViewDialogDownloadSourceAppInstaller" xml:space="preserve">
-    <value>安装 MSIX 打包版（推荐）</value>
+    <value>Instal versi paket MSIX (Disarankan)</value>
   </data>
   <data name="ServiceUpdateAppInstallerUnavailable" xml:space="preserve">
-    <value>没有找到当前程序受支持的更新源。请使用发布页面提供的 .appinstaller 文件重新安装。</value>
+    <value>Tidak ditemukan sumber pembaruan yang didukung untuk program saat ini. Silakan instal ulang menggunakan file .appinstaller yang disediakan di halaman rilis.</value>
   </data>
   <data name="ServiceUpdateSystemPackageVolumeUnavailable" xml:space="preserve">
-    <value>找不到可用的 Windows 系统应用卷，无法安装 MSIX 打包版。</value>
+    <value>Tidak dapat menemukan volume aplikasi sistem Windows yang tersedia, sehingga versi paket MSIX tidak dapat diinstal.</value>
   </data>
   <data name="ServiceUpdateMovePackageToSystemVolume" xml:space="preserve">
-    <value>胡桃 MSIX 打包版安装在非系统盘。请先在 Windows 的「已安装的应用」中将胡桃移动到系统盘，再进行更新。</value>
+    <value>Hutao versi paket MSIX terinstal di drive non-sistem. Silakan pindahkan Hutao ke drive sistem melalui "Aplikasi terinstal" di Windows terlebih dahulu, lalu lakukan pembaruan.</value>
   </data>
   <data name="ViewWindowAlphaUpdateTitle" xml:space="preserve">
-    <value>Alpha 更新成功</value>
+    <value>Pembaruan Alpha berhasil</value>
   </data>
   <data name="ViewWindowAlphaUpdateOpenDev" xml:space="preserve">
-    <value>在 GitHub 查看 dev 分支</value>
+    <value>Lihat cabang dev di GitHub</value>
   </data>
   <data name="ViewWindowAlphaUpdateOpenComparison" xml:space="preserve">
-    <value>在 GitHub 查看版本比较</value>
+    <value>Lihat perbandingan versi di GitHub</value>
   </data>
   <data name="ViewWindowAlphaUpdateNewCommits" xml:space="preserve">
-    <value>本次更新</value>
+    <value>Pembaruan ini</value>
   </data>
   <data name="ViewWindowAlphaUpdateOlderCommits" xml:space="preserve">
-    <value>上次更新及更早</value>
+    <value>Pembaruan sebelumnya dan lebih lama</value>
   </data>
   <data name="ViewWindowAlphaUpdateLoadOlder" xml:space="preserve">
-    <value>加载更早的提交</value>
+    <value>Muat komit yang lebih lama</value>
   </data>
   <data name="ViewWindowAlphaUpdateRetry" xml:space="preserve">
-    <value>重试</value>
+    <value>Coba lagi</value>
   </data>
   <data name="ViewWindowAlphaUpdateOpenCommit" xml:space="preserve">
-    <value>在 GitHub 查看提交</value>
+    <value>Lihat komit di GitHub</value>
   </data>
   <data name="ViewWindowAlphaUpdateChangedFiles" xml:space="preserve">
-    <value>变更文件</value>
+    <value>File yang berubah</value>
   </data>
   <data name="ViewWindowAlphaUpdateSelectCommit" xml:space="preserve">
-    <value>选择左侧的提交以查看文件差异。</value>
+    <value>Pilih komit di sebelah kiri untuk melihat perbedaan file.</value>
   </data>
   <data name="ViewWindowAlphaUpdateMissingRevision" xml:space="preserve">
-    <value>此安装包缺少构建提交，无法计算本次更新的范围。</value>
+    <value>Paket instalasi ini tidak memiliki komit build, sehingga rentang pembaruan ini tidak dapat dihitung.</value>
   </data>
   <data name="ViewWindowAlphaUpdateLoadFailed" xml:space="preserve">
-    <value>无法读取 GitHub 提交记录，请检查连接或达 API 速率限制请稍后重试</value>
+    <value>Tidak dapat membaca riwayat komit GitHub, silakan periksa koneksi atau batas kecepatan API tercapai lalu coba lagi nanti</value>
   </data>
   <data name="ViewWindowAlphaUpdateNoNewCommits" xml:space="preserve">
-    <value>此范围没有新增提交。</value>
+    <value>Tidak ada komit baru dalam rentang ini.</value>
   </data>
   <data name="ViewWindowAlphaUpdateNoChangedFiles" xml:space="preserve">
-    <value>此提交没有变更文件。</value>
+    <value>Komit ini tidak memiliki file yang berubah.</value>
   </data>
   <data name="ViewWindowAlphaUpdateNoTextDiff" xml:space="preserve">
-    <value>此文件没有可预览的文本差异，或文件超过 256 KB。可在 GitHub 查看。</value>
+    <value>File ini tidak memiliki perbedaan teks yang dapat dipratinjau, atau ukurannya melebihi 256 KB. Anda dapat melihatnya di GitHub.</value>
   </data>
   <data name="ViewWindowAlphaUpdateDiffFailed" xml:space="preserve">
-    <value>无法加载文件差异。可在 GitHub 查看。</value>
+    <value>Gagal memuat perbedaan file. Anda dapat melihatnya di GitHub.</value>
   </data>
   <data name="ViewShortcutEditorTitle" xml:space="preserve">
-    <value>设置快捷键</value>
+    <value>Atur tombol pintas</value>
   </data>
   <data name="ViewShortcutEditorClear" xml:space="preserve">
-    <value>清除快捷键</value>
+    <value>Hapus tombol pintas</value>
   </data>
   <data name="ViewShortcutEditorCombination" xml:space="preserve">
-    <value>按一个键或一组键，可搭配 Ctrl、Shift 或 Alt</value>
+    <value>Tekan satu tombol atau kombinasi tombol, dapat dipadukan dengan Ctrl, Shift, atau Alt</value>
   </data>
   <data name="ViewShortcutEditorInvalid" xml:space="preserve">
-    <value>无效的快捷键：当前按键不适用于此快捷键</value>
+    <value>Tombol pintas tidak valid: tombol saat ini tidak dapat digunakan untuk pintasan ini</value>
   </data>
   <data name="ViewShortcutEditorWarningTitle" xml:space="preserve">
-    <value>使用单个快捷键可能会影响正常的操作或系统功能</value>
+    <value>Menggunakan tombol pintas tunggal dapat memengaruhi operasi normal atau fungsi sistem</value>
   </data>
   <data name="ViewShortcutEditorWarningToolTip" xml:space="preserve">
-    <value>建议在使用时搭配使用修饰键（如 Ctrl、Alt 或 Win）</value>
+    <value>Disarankan untuk memadukannya dengan tombol modifier (seperti Ctrl, Alt, atau Win) saat menggunakannya</value>
   </data>
   <data name="ServiceUpdateMsixDeploymentTitle" xml:space="preserve">
-    <value>正在部署胡桃更新</value>
+    <value>Sedang menerapkan pembaruan Hutao</value>
   </data>
   <data name="ServiceUpdateMsixAwaitingDeploymentResult" xml:space="preserve">
-    <value>正在等待 Windows 确认部署完成…</value>
+    <value>Menunggu Windows mengonfirmasi bahwa penerapan selesai…</value>
   </data>
   <data name="ServiceUpdateMsixCheckAfterRestart" xml:space="preserve">
-    <value>Windows 尚未确认更新结果。完全退出胡桃并重新打开后，可以检查版本是否已更新完成</value>
+    <value>Windows belum mengonfirmasi hasil pembaruan. Setelah keluar sepenuhnya dari Hutao dan membukanya kembali, Anda dapat memeriksa apakah versi telah selesai diperbarui</value>
   </data>
   <data name="ServiceUpdateMsixWindowsDeploymentTitle" xml:space="preserve">
-    <value>Windows 正在后台更新胡桃</value>
+    <value>Windows sedang memperbarui Hutao di latar belakang</value>
   </data>
   <data name="ServiceUpdateMsixRestart" xml:space="preserve">
-    <value>部署完成，重新打开胡桃即可使用新版本</value>
+    <value>Penerapan selesai, buka kembali Hutao untuk menggunakan versi baru</value>
   </data>
   <data name="ServiceUpdateMsixOpenPackaged" xml:space="preserve">
-    <value>部署完成，请打开打包版胡桃</value>
+    <value>Penerapan selesai, silakan buka Hutao versi paket</value>
   </data>
   <data name="ServiceUpdateMsixWindowsDeploymentFailed" xml:space="preserve">
-    <value>Windows 未能完成后台更新，可以在设置中重试</value>
+    <value>Windows gagal menyelesaikan pembaruan di latar belakang, Anda dapat mencoba lagi di pengaturan</value>
   </data>
   <data name="ViewPagePluginUpdateButton" xml:space="preserve">
-    <value>更新插件</value>
+    <value>Perbarui plugin</value>
   </data>
   <data name="ViewPagePluginApplyUpdateButton" xml:space="preserve">
-    <value>应用已暂存的更新</value>
+    <value>Terapkan pembaruan yang tertunda</value>
   </data>
   <data name="ViewPagePluginRollbackButton" xml:space="preserve">
-    <value>回滚插件</value>
+    <value>Kembalikan plugin</value>
   </data>
   <data name="ViewPagePluginTrustTitle" xml:space="preserve">
-    <value>信任原生插件？</value>
+    <value>Percayai plugin native?</value>
   </data>
   <data name="ViewPagePluginTrustWarning" xml:space="preserve">
-    <value>插件将在本程序进程内执行任意原生代码，拥有与本程序相同的权限。仅信任你确认来源的插件。</value>
+    <value>Plugin akan menjalankan kode native apa pun dalam proses program ini, dengan izin yang sama seperti program ini. Hanya percayai plugin yang Anda yakini sumbernya.</value>
   </data>
   <data name="ViewPagePluginElevatedWarning" xml:space="preserve">
-    <value>当前进程以管理员权限运行。</value>
+    <value>Proses saat ini berjalan dengan hak administrator.</value>
   </data>
   <data name="ViewPagePluginTrustButton" xml:space="preserve">
-    <value>信任此插件</value>
+    <value>Percayai plugin ini</value>
   </data>
   <data name="ViewPagePluginKeepData" xml:space="preserve">
-    <value>将保留插件设置和数据。</value>
+    <value>Pengaturan dan data plugin akan dipertahankan.</value>
   </data>
   <data name="ViewPagePluginEnableFirst" xml:space="preserve">
-    <value>请先启用插件。</value>
+    <value>Silakan aktifkan plugin terlebih dahulu.</value>
   </data>
   <data name="ViewPagePluginRecovery" xml:space="preserve">
-    <value>上次插件宿主未正常退出，本次已跳过自动启用。</value>
+    <value>Host plugin terakhir tidak keluar dengan normal, aktivasi otomatis dilewati kali ini.</value>
   </data>
   <data name="ViewPagePluginPendingRestart" xml:space="preserve">
-    <value>更新已暂存，重启后应用。</value>
+    <value>Pembaruan telah tertunda dan akan diterapkan setelah restart.</value>
   </data>
   <data name="ViewPagePluginGameLibrariesWarning" xml:space="preserve">
-    <value>此插件还请求向游戏加载第三方 DLL。无法保证与游戏或反作弊系统的兼容性，也无法保证账号安全。请确认来源及游戏的使用规则。</value>
+    <value>Plugin ini juga meminta untuk memuat DLL pihak ketiga ke dalam game. Kompatibilitas dengan game atau sistem anti-cheat tidak dapat dijamin, begitu pula keamanan akun. Harap pastikan sumber dan aturan penggunaan game.</value>
   </data>
   <data name="ViewPagePluginLegacyStatus" xml:space="preserve">
-    <value>旧版插件（SDK 1.x）</value>
+    <value>Plugin versi lama (SDK 1.x)</value>
   </data>
   <data name="ViewPagePluginLegacyDescription" xml:space="preserve">
-    <value>此插件使用旧版 SDK，无法在当前宿主中运行。请安装使用 Plugin SDK 2.0 构建的版本。</value>
+    <value>Plugin ini menggunakan SDK versi lama dan tidak dapat berjalan di host saat ini. Silakan instal versi yang dibangun dengan Plugin SDK 2.0.</value>
   </data>
   <data name="ViewPagePluginMoreActions" xml:space="preserve">
-    <value>更多插件操作</value>
+    <value>Tindakan plugin lainnya</value>
   </data>
   <data name="ViewPagePluginSettingInvalidInteger" xml:space="preserve">
-    <value>请输入有效的 32 位整数。</value>
+    <value>Silakan masukkan bilangan bulat 32-bit yang valid.</value>
   </data>
 </root>
