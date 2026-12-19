@@ -4,7 +4,9 @@
 using Microsoft.UI.Xaml.Controls;
 using Snap.Hutao.Remastered.Core;
 using Snap.Hutao.Remastered.Core.Diagnostics;
+using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Core.LifeCycle;
+using Snap.Hutao.Remastered.Core.Logging;
 using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Factory.ContentDialog;
 using Snap.Hutao.Remastered.Factory.Process;
@@ -13,8 +15,10 @@ using Snap.Hutao.Remastered.Service.Notification;
 using Snap.Hutao.Remastered.UI.Xaml.View.Dialog;
 using Snap.Hutao.Remastered.Web.Hutao;
 using Snap.Hutao.Remastered.Web.Hutao.Response;
+using Snap.Hutao.Remastered.Web.MirrorChyan;
 using Snap.Hutao.Remastered.Web.Response;
 using System.IO;
+using System.Net;
 using System.Net.Http;
 using System.Xml.Linq;
 using Windows.ApplicationModel;
@@ -29,6 +33,8 @@ public sealed partial class UpdateService : IUpdateService
     private const string PublishPackageName = "E8B6E2B3-D2A0-4435-A81D-2A16AAF405C8";
     private const string AlphaPackageName = "7f0db578-026f-4e0b-a75b-d5d06bb0a74c";
     private const string UpdaterFilename = "Snap.Hutao.Remastered.Deployment.exe";
+
+    private int updatePromptActive;
 
     // Avoid injecting services directly
     private readonly IServiceProvider serviceProvider;
@@ -161,7 +167,7 @@ public sealed partial class UpdateService : IUpdateService
             MsixUpdateProgress updateProgress = scope.ServiceProvider.GetRequiredService<MsixUpdateProgress>();
 
             await contentDialogFactory.TaskContext.SwitchToMainThreadAsync();
-            if (currentXamlWindowReference.Window is null)
+            if (currentXamlWindowReference.Window is null || Interlocked.Exchange(ref updatePromptActive, 1) != 0)
             {
                 return;
             }
@@ -252,8 +258,7 @@ public sealed partial class UpdateService : IUpdateService
                     LocalSetting.Set(SettingKeys.MirrorChyanCdk, cdk);
                     if (!isUnpackaged)
                     {
-                        await updateProgress.RunAsync(progress =>
-                            InstallMirrorMsixAsync(cdk, isAlphaPackage, result.PackageInformation?.Version, progress, token)).ConfigureAwait(false);
+                        await InstallMirrorChyanUpdateAsync(cdk, isAlphaPackage, result.PackageInformation?.Version, updateProgress, messenger, token).ConfigureAwait(false);
                         return;
                     }
                 }
@@ -277,7 +282,141 @@ public sealed partial class UpdateService : IUpdateService
                 // 0x80070005 Attempted to perform an unauthorized operation.
                 messenger.Send(InfoBarMessage.Error(ex));
             }
+            finally
+            {
+                Volatile.Write(ref updatePromptActive, 0);
+            }
         }
+    }
+
+    private async ValueTask InstallMirrorChyanUpdateAsync(string cdk, bool isAlpha, Version? offeredVersion, MsixUpdateProgress updateProgress, IMessenger messenger, CancellationToken token)
+    {
+        using CancellationTokenSource lifetime = CancellationTokenSource.CreateLinkedTokenSource(token, XamlApplicationLifetime.ShutdownToken);
+        try
+        {
+            await updateProgress.RunAsync(
+                progress => InstallMirrorMsixAsync(cdk, isAlpha, offeredVersion, progress, lifetime.Token),
+                downloadProgressLimit: MirrorChyanClient.DownloadProgressLimit).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested && XamlApplicationLifetime.ShutdownToken.IsCancellationRequested)
+        {
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateDebug("Mirror Chyan download cancelled on shutdown", "update"));
+        }
+        catch (HutaoException ex)
+        {
+            messenger.Send(InfoBarMessage.Error(ex.Message.TrimEnd()));
+        }
+    }
+
+    private async Task<DeploymentResult> InstallMirrorMsixAsync(string cdk, bool isAlpha, Version? offeredVersion, IProgress<DeploymentProgress> progress, CancellationToken token)
+    {
+        if (string.IsNullOrWhiteSpace(cdk))
+        {
+            throw HutaoException.Throw(SH.ServiceUpdateMirrorChyanInvalid);
+        }
+
+        PackageManager packageManager = new();
+        // UpdatePackageAsync uses the existing package volume and cannot take a target volume.
+        RequireSystemPackageVolume(packageManager);
+        string path = Path.Combine(Windows.Storage.ApplicationData.Current.TemporaryFolder.Path, "MirrorChyan.msix");
+        try
+        {
+            await DownloadMirrorMsixAsync(cdk.Trim(), isAlpha, offeredVersion, path, progress, token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            // Keep Windows' block requests local. Deployment owns the final 20% of progress.
+            return await packageManager.UpdatePackageAsync(new Uri(path), [], DeploymentOptions.ForceApplicationShutdown)
+                .AsTask(new MirrorChyanInstallProgress(progress))
+                .ConfigureAwait(false);
+        }
+        finally
+        {
+            TryDeleteMirrorMsix(path);
+        }
+    }
+
+    private static void TryDeleteMirrorMsix(string path)
+    {
+        try
+        {
+            File.Delete(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateDebug($"Mirror Chyan cleanup failed ({ex.HResult:X8})", "update"));
+        }
+    }
+
+    private static Uri ValidateMirrorChyanPackage(MirrorChyanMsixPackage package, bool isAlpha, Version? offeredVersion)
+    {
+        if (isAlpha && (package.Version is not { } version || version <= HutaoRuntime.Version || (offeredVersion is not null && version < offeredVersion)))
+        {
+            throw HutaoException.Throw(SH.ServiceUpdateMirrorChyanPackageUnavailable);
+        }
+
+        if (!Uri.TryCreate(package.Url, UriKind.Absolute, out Uri? uri)
+            || uri.Scheme != Uri.UriSchemeHttps
+            || uri.UserInfo.Length != 0)
+        {
+            throw HutaoException.Throw(SH.ServiceUpdateMirrorChyanPackageUnavailable);
+        }
+
+        return uri;
+    }
+
+    private async Task DownloadMirrorMsixAsync(string cdk, bool isAlpha, Version? offeredVersion, string path, IProgress<DeploymentProgress> progress, CancellationToken token)
+    {
+        try
+        {
+            await using FileStream file = new(path, FileMode.Create, FileAccess.Write, FileShare.None, MirrorChyanClient.BufferSize, useAsync: true);
+            MirrorChyanMsixPackage package = await GetMirrorMsixPackageAsync(cdk, isAlpha, token).ConfigureAwait(false);
+            Uri packageUri = ValidateMirrorChyanPackage(package, isAlpha, offeredVersion);
+
+            using HttpClient client = serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient(MirrorChyanClient.DownloadClientName);
+            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+            timeout.CancelAfter(MirrorChyanClient.DownloadTimeout);
+            await MirrorChyanClient.DownloadAsync(client, packageUri, package.Sha256, file,
+                (uint? value) => progress.Report(new DeploymentProgress
+                {
+                    state = value.HasValue ? DeploymentProgressState.Processing : DeploymentProgressState.Queued,
+                    percentage = value.GetValueOrDefault(),
+                }), timeout.Token).ConfigureAwait(false);
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Forbidden)
+        {
+            throw HutaoException.Throw(SH.ServiceUpdateMirrorChyanForbidden);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or HttpIOException or JsonException
+            || (ex is OperationCanceledException && !token.IsCancellationRequested))
+        {
+            throw HutaoException.Throw(SH.ServiceUpdateMirrorChyanNetwork);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw HutaoException.Throw(SH.ServiceUpdateMirrorChyanStorage);
+        }
+    }
+
+    private async ValueTask<Version?> TryGetMirrorAlphaVersionAsync(CancellationToken token)
+    {
+        using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+        timeout.CancelAfter(TimeSpan.FromSeconds(2));
+        try
+        {
+            MirrorChyanMsixPackage package = await GetMirrorMsixPackageAsync(null, isAlpha: true, timeout.Token).ConfigureAwait(false);
+            return package.Version;
+        }
+        catch (Exception exception) when ((exception is HttpRequestException or IOException or HutaoException or JsonException or OperationCanceledException)
+            && !token.IsCancellationRequested)
+        {
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateDebug("Mirror Chyan Alpha version lookup failed", "update"));
+            return null;
+        }
+    }
+
+    private async Task<MirrorChyanMsixPackage> GetMirrorMsixPackageAsync(string? cdk, bool isAlpha, CancellationToken token)
+    {
+        using HttpClient client = serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient(MirrorChyanClient.ApiClientName);
+        return await MirrorChyanClient.GetPackageAsync(client, cdk, isAlpha, token).ConfigureAwait(false);
     }
 
     private static bool IsVersionSkipped(Version? version)

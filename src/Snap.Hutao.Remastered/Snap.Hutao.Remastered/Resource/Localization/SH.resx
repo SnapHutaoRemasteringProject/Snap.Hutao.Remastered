@@ -5626,10 +5626,49 @@
     <value>使用 Windows 应用安装程序从 Snap Hutao Remastered 官方源更新</value>
   </data>
   <data name="ServiceUpdateMirrorChyanApiError" xml:space="preserve">
-    <value>Mirror 酱暂时无法提供更新（错误码 {0}）。请检查 CDK 或选择官方源。</value>
+    <value>Mirror 酱（错误码 {0}）：{1}</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanExpired" xml:space="preserve">
+    <value>CDK 已过期，请续费或更换 CDK。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanInvalid" xml:space="preserve">
+    <value>CDK 无效，请检查并重新输入。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanQuota" xml:space="preserve">
+    <value>今日下载次数已用完，请明天再试。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanMismatch" xml:space="preserve">
+    <value>此 CDK 不适用于该更新包，请更换 CDK。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanBlocked" xml:space="preserve">
+    <value>CDK 已被封禁，请联系 Mirror 酱售后。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanMissing" xml:space="preserve">
+    <value>当前平台和更新通道暂无可用安装包，请稍后再试。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanParameters" xml:space="preserve">
+    <value>更新请求参数有误，请向应用开发者反馈。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanTestKey" xml:space="preserve">
+    <value>测试 CDK 无法下载，请使用正式 CDK。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanUnknown" xml:space="preserve">
+    <value>更新服务异常，请稍后重试或联系 Mirror 酱技术支持。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanForbidden" xml:space="preserve">
+    <value>Mirror 酱拒绝了请求（HTTP 403）。请检查 CDK 状态和剩余额度，避免连续重试。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanNetwork" xml:space="preserve">
+    <value>Mirror 酱请求失败，请检查网络后重试。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanStorage" xml:space="preserve">
+    <value>无法保存 Mirror 酱安装包，请检查磁盘空间和写入权限。</value>
+  </data>
+  <data name="ServiceUpdateMirrorChyanIntegrity" xml:space="preserve">
+    <value>Mirror 酱安装包未通过 SHA-256 校验，已停止安装。</value>
   </data>
   <data name="ServiceUpdateMirrorChyanPackageUnavailable" xml:space="preserve">
-    <value>未获取到 Mirror 酱的 MSIX 下载地址。请检查 CDK 或选择官方源。</value>
+    <value>未获取到有效的 Mirror 酱安装包，请检查 CDK 或稍后重试。</value>
   </data>
   <data name="ViewDialogDownloadSourceMirrorChyanDescription" xml:space="preserve">
     <value>通过 Mirror酱 CDN 下载，中国大陆连通性极佳（需填入 CDK）</value>
