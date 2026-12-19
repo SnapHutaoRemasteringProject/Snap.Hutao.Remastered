@@ -5015,7 +5015,7 @@ Espace disponible : {2}</value>
     <value>Sélectionner le programme à lancer</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartPickPathDescription" xml:space="preserve">
-    <value>Sélectionnez le chemin du programme à lancer, se terminant par '.exe'</value>
+    <value>从已安装应用中选择，或浏览可执行文件（.exe）</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartOpenCommunityAction" xml:space="preserve">
     <value>Aller sur la communauté pour obtenir des programmes partagés</value>
@@ -5052,6 +5052,21 @@ Espace disponible : {2}</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartExtracting" xml:space="preserve">
     <value>Extraction de {0} ({1}/{2})</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerTitle" xml:space="preserve">
+    <value>选择启动程序</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerSearchPlaceholder" xml:space="preserve">
+    <value>搜索应用名称或路径</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerBrowse" xml:space="preserve">
+    <value>浏览可执行文件...</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerEmpty" xml:space="preserve">
+    <value>未找到匹配的应用</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerLoading" xml:space="preserve">
+    <value>正在加载应用列表...</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartTitle" xml:space="preserve">
     <value>Télécharger un programme personnalisé depuis une source personnalisée</value>
@@ -5138,7 +5153,7 @@ Espace disponible : {2}</value>
     <value>Chemin du programme de lancement personnalisé non défini</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramNotExists" xml:space="preserve">
-    <value>Le programme de lancement personnalisé n'existe pas</value>
+    <value>自定义启动程序不存在或无法访问</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramLaunched" xml:space="preserve">
     <value>Programme personnalisé lancé</value>
