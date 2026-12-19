@@ -5016,7 +5016,7 @@
     <value>选择启动程序</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartPickPathDescription" xml:space="preserve">
-    <value>选择需要启动的程序路径，以 '.exe' 结尾</value>
+    <value>从已安装应用中选择，或浏览可执行文件（.exe）</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartOpenCommunityAction" xml:space="preserve">
     <value>前往社区获取分享的程序</value>
@@ -5053,6 +5053,21 @@
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartExtracting" xml:space="preserve">
     <value>正在解压 {0}（{1}/{2}）</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerTitle" xml:space="preserve">
+    <value>选择启动程序</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerSearchPlaceholder" xml:space="preserve">
+    <value>搜索应用名称或路径</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerBrowse" xml:space="preserve">
+    <value>浏览可执行文件...</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerEmpty" xml:space="preserve">
+    <value>未找到匹配的应用</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerLoading" xml:space="preserve">
+    <value>正在加载应用列表...</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartTitle" xml:space="preserve">
     <value>下载来自自定义源的自定义程序</value>
@@ -5143,7 +5158,7 @@
     <value>未设置自定义启动程序路径</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramNotExists" xml:space="preserve">
-    <value>自定义启动程序不存在</value>
+    <value>自定义启动程序不存在或无法访问</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramLaunched" xml:space="preserve">
     <value>已启动自定义程序</value>

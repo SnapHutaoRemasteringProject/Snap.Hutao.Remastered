@@ -12,7 +12,6 @@ using Snap.Hutao.Remastered.Core.Property;
 using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Factory.ContentDialog;
 using Snap.Hutao.Remastered.Factory.Picker;
-using Snap.Hutao.Remastered.Factory.Process;
 using Snap.Hutao.Remastered.Model;
 using Snap.Hutao.Remastered.Model.Entity;
 using Snap.Hutao.Remastered.Model.Intrinsic;
@@ -55,6 +54,7 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
     private readonly AdvancedStartDelayedProgramStore store;
     private readonly IShellLinkInterop shellLinkInterop;
     private readonly ILaunchGamePresetService launchGamePresetService;
+    private readonly IAdvancedStartProgramLauncher advancedStartProgramLauncher;
 
     [GeneratedConstructor]
     public partial LaunchGameViewModel(IServiceProvider serviceProvider);
@@ -645,14 +645,13 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
                 return;
             }
 
-            if (!File.Exists(programPath))
+            if (!advancedStartProgramLauncher.IsAvailable(programPath))
             {
                 messenger.Send(InfoBarMessage.Error(SH.ViewModelLaunchGameAdvancedStartProgramNotExists, programPath));
                 return;
             }
 
-            // Start using shell execute (no arguments)
-            ProcessFactory.StartUsingShellExecute(string.Empty, programPath);
+            advancedStartProgramLauncher.Launch(programPath);
             messenger.Send(InfoBarMessage.Success(SH.ViewModelLaunchGameAdvancedStartProgramLaunched));
 
             if (LaunchOptions.AdvancedStartDelayedOnAdvancedStart.Value)
@@ -679,24 +678,16 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
     {
         SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateUI("Pick advanced start program", "LaunchGameViewModel.Command"));
 
-        await taskContext.SwitchToBackgroundAsync();
-        (bool picked, ValueFile file) = fileSystemPickerInteraction.PickFile(
-            "Picker",
-            "program",
-            "*.exe");
-
-        if (!picked)
+        if (await PickAdvancedStartProgramAsync().ConfigureAwait(false) is not (true, { } pick))
         {
             return;
         }
 
-        string path = file;
-
         // Persist can be done off-thread; UI-bound property update must be on UI thread.
-        LocalSetting.Set(SettingKeys.LaunchAdvancedStartProgramPath, path);
+        LocalSetting.Set(SettingKeys.LaunchAdvancedStartProgramPath, pick.LaunchTarget);
 
         await taskContext.SwitchToMainThreadAsync();
-        AdvancedStartProgramPath = path;
+        AdvancedStartProgramPath = pick.LaunchTarget;
         messenger.Send(InfoBarMessage.Success(SH.ViewModelLaunchGameAdvancedStartProgramPathSaved));
     }
 
@@ -727,18 +718,13 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
     [Command("AddDelayedProgramCommand")]
     private async Task AddDelayedProgramAsync()
     {
-        await taskContext.SwitchToBackgroundAsync();
-        (bool ok, ValueFile file) = fileSystemPickerInteraction.PickFile("Picker", "program", "*.exe");
-        if (!ok)
+        if (await PickAdvancedStartProgramAsync().ConfigureAwait(false) is not (true, { } pick))
         {
             return;
         }
 
-        string path = file;
-        string name = ExecutableInfoHelper.GetFriendlyName(path);
-
         await taskContext.SwitchToMainThreadAsync();
-        AdvancedStartDelayedProgramEntry entry = new(name, path, 0);
+        AdvancedStartDelayedProgramEntry entry = new(pick.Name, pick.LaunchTarget, 0);
         Entries.Add(entry);
         SelectedDelayedProgramEntry = entry;
         store.Save(Entries);
@@ -778,20 +764,51 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
             return;
         }
 
-        await taskContext.SwitchToBackgroundAsync();
-        (bool ok, ValueFile file) = fileSystemPickerInteraction.PickFile("Picker", "program", "*.exe");
-        if (!ok)
+        if (await PickAdvancedStartProgramAsync().ConfigureAwait(false) is not (true, { } pick))
         {
             return;
         }
 
         await taskContext.SwitchToMainThreadAsync();
-        entry.Path = file;
+        entry.Path = pick.LaunchTarget;
         if (string.IsNullOrWhiteSpace(entry.Name))
         {
-            entry.Name = Path.GetFileNameWithoutExtension(entry.Path);
+            entry.Name = pick.Name;
         }
 
         store.Save(Entries);
+    }
+
+    private async ValueTask<ValueResult<bool, InstalledApplicationPickResult>> PickAdvancedStartProgramAsync()
+    {
+        using (IServiceScope scope = serviceProvider.CreateScope())
+        {
+            InstalledApplicationPickerDialog dialog = await scope.ServiceProvider
+                .GetRequiredService<IContentDialogFactory>()
+                .CreateInstanceAsync<InstalledApplicationPickerDialog>(scope.ServiceProvider)
+                .ConfigureAwait(false);
+
+            InstalledApplicationPickResult result = await dialog.GetResultAsync().ConfigureAwait(false);
+            if (result.Kind is InstalledApplicationPickResultKind.Application)
+            {
+                return new(true, result);
+            }
+
+            if (result.Kind is not InstalledApplicationPickResultKind.Browse)
+            {
+                return new(false, InstalledApplicationPickResult.Cancel);
+            }
+        }
+
+        await taskContext.SwitchToBackgroundAsync();
+        (bool picked, ValueFile file) = fileSystemPickerInteraction.PickFile("Picker", "program", "*.exe");
+        if (!picked)
+        {
+            return new(false, InstalledApplicationPickResult.Cancel);
+        }
+
+        string path = file;
+        string name = ExecutableInfoHelper.GetFriendlyName(path);
+        return new(true, InstalledApplicationPickResult.FromPath(name, path));
     }
 }

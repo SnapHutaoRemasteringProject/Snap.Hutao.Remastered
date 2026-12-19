@@ -140,6 +140,8 @@
     <Compile Include="../Snap.Hutao.Remastered/ViewModel/AvatarProperty/NameIconDescription.cs" Link="Production/NameIconDescription.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Model/Metadata/ParameterDescription.cs" Link="Production/ParameterDescription.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Game/PathAbstraction/GamePathEntry.cs" Link="Production/GamePathEntry.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Game/AdvancedStart/AdvancedStartProgramTarget.cs" Link="Production/AdvancedStartProgramTarget.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Game/AdvancedStart/AdvancedStartProgramTargetKind.cs" Link="Production/AdvancedStartProgramTargetKind.cs" />
     <!-- Metadata bundle: source-linked codec/cache/schema types. -->
     <Compile Include="../Snap.Hutao.Remastered/Service/Metadata/MetadataCategory.cs" Link="Production/Metadata/MetadataCategory.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Metadata/MetadataCategories.cs" Link="Production/Metadata/MetadataCategories.cs" />

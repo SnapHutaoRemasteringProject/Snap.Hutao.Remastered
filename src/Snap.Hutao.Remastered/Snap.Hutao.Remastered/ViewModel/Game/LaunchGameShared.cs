@@ -6,7 +6,6 @@
 using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Core.Logging;
 using Snap.Hutao.Remastered.Factory.ContentDialog;
-using Snap.Hutao.Remastered.Factory.Process;
 using Snap.Hutao.Remastered.Service.Game;
 using Snap.Hutao.Remastered.Service.Game.AdvancedStart;
 using Snap.Hutao.Remastered.Service.Game.AdvancedStart.Model;
@@ -21,7 +20,6 @@ using Snap.Hutao.Remastered.Service.Notification;
 using Snap.Hutao.Remastered.UI.Xaml.View.Dialog;
 using Snap.Hutao.Remastered.UI.Xaml.View.Page;
 using Snap.Hutao.Remastered.ViewModel.User;
-using System.IO;
 
 namespace Snap.Hutao.Remastered.ViewModel.Game;
 
@@ -35,6 +33,7 @@ public sealed partial class LaunchGameShared
     private readonly ITaskContext taskContext;
     private readonly IGameService gameService;
     private readonly IMessenger messenger;
+    private readonly IAdvancedStartProgramLauncher advancedStartProgramLauncher;
 
     private bool resuming;
 
@@ -224,7 +223,7 @@ public sealed partial class LaunchGameShared
                     }
                 }
 
-                if (string.IsNullOrWhiteSpace(entry.Path) || !File.Exists(entry.Path))
+                if (!advancedStartProgramLauncher.IsAvailable(entry.Path))
                 {
                     messenger.Send(InfoBarMessage.Error(SH.ViewModelLaunchGameAdvancedStartProgramNotExists, entry.Path));
                     return;
@@ -232,7 +231,7 @@ public sealed partial class LaunchGameShared
 
                 try
                 {
-                    ProcessFactory.StartUsingShellExecute(string.Empty, entry.Path);
+                    advancedStartProgramLauncher.Launch(entry.Path);
                 }
                 catch (Exception ex)
                 {
