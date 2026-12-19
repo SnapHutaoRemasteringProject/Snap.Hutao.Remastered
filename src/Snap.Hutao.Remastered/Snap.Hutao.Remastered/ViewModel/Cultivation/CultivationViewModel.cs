@@ -10,6 +10,7 @@ using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Core.Logging;
 using Snap.Hutao.Remastered.Factory.ContentDialog;
 using Snap.Hutao.Remastered.Model.Entity;
+using Snap.Hutao.Remastered.Model.Metadata;
 using Snap.Hutao.Remastered.Model.Primitive;
 using Snap.Hutao.Remastered.Service.AvatarInfo;
 using Snap.Hutao.Remastered.Service.Backpack;
@@ -764,7 +765,12 @@ public sealed partial class CultivationViewModel : Abstraction.ViewModel
         {
             case Model.Entity.Primitive.CultivateType.AvatarAndSkill:
                 {
-                    Model.Metadata.Avatar.Avatar avatar = metadataContext.IdAvatarMap[entry.Id];
+                    Model.Metadata.Avatar.Avatar avatar = metadataContext.GetAvatar(entry.Id);
+                    if (UnknownMetadata.IsUnknown(avatar))
+                    {
+                        messenger.Send(InfoBarMessage.Warning(SH.ViewModelCultivationEntryMetadataMissing));
+                        return;
+                    }
 
                     batchConsumption = OfflineCalculator.CalculateWikiAvatarConsumption(delta, avatar);
 
@@ -788,7 +794,12 @@ public sealed partial class CultivationViewModel : Abstraction.ViewModel
 
             case Model.Entity.Primitive.CultivateType.Weapon:
                 {
-                    Model.Metadata.Weapon.Weapon weapon = metadataContext.IdWeaponMap[entry.Id];
+                    Model.Metadata.Weapon.Weapon weapon = metadataContext.GetWeapon(entry.Id);
+                    if (UnknownMetadata.IsUnknown(weapon))
+                    {
+                        messenger.Send(InfoBarMessage.Warning(SH.ViewModelCultivationEntryMetadataMissing));
+                        return;
+                    }
 
                     batchConsumption = OfflineCalculator.CalculateWikiWeaponConsumption(delta, weapon);
 

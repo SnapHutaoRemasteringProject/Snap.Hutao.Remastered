@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using Snap.Hutao.Remastered.Model.Intrinsic;
+using Snap.Hutao.Remastered.Model.Metadata;
 using Snap.Hutao.Remastered.Model.Metadata.Converter;
 using Snap.Hutao.Remastered.Service.AvatarInfo.Factory.Builder;
 using Snap.Hutao.Remastered.ViewModel.AvatarProperty;
@@ -47,19 +48,35 @@ public sealed class SummaryReliquaryFactory
 
     public ReliquaryView Create()
     {
-        MetadataReliquary metaReliquary = metadataContext.IdReliquaryMap[reliquary.Id];
-        MetadataReliquarySet metaReliquarySet = metadataContext.IdReliquarySetMap[metaReliquary.SetId];
-
         double score = ReliquaryScoreCalculator.Calculate(recommendedSubProperties, reliquary.SubPropertyList, energyType, isCritEffective);
 
-        ReliquaryViewBuilder reliquaryViewBuilder = new ReliquaryViewBuilder()
-            .SetName(metaReliquary.Name)
-            .SetIcon(RelicIconConverter.IconNameToUri(metaReliquary.Icon))
-            .SetDescription(metaReliquary.Description)
+        ReliquaryViewBuilder reliquaryViewBuilder = new ReliquaryViewBuilder();
+
+        // An artifact newer than the local metadata keeps what the game record itself reports, with the locked icon.
+        if (metadataContext.IdReliquaryMap.TryGetValue(reliquary.Id, out MetadataReliquary? metaReliquary)
+            && metadataContext.IdReliquarySetMap.TryGetValue(metaReliquary.SetId, out MetadataReliquarySet? metaReliquarySet))
+        {
+            reliquaryViewBuilder
+                .SetName(metaReliquary.Name)
+                .SetIcon(RelicIconConverter.IconNameToUri(metaReliquary.Icon))
+                .SetDescription(metaReliquary.Description)
+                .SetQuality(metaReliquary.RankLevel)
+                .SetEquipType(metaReliquary.EquipType)
+                .SetSetName(metaReliquarySet.Name);
+        }
+        else
+        {
+            reliquaryViewBuilder
+                .SetName(string.IsNullOrEmpty(reliquary.Name) ? SH.ModelMetadataUnknownItemName : reliquary.Name)
+                .SetIcon(RelicIconConverter.IconNameToUri(UnknownMetadata.UnknownIconName))
+                .SetDescription(string.Empty)
+                .SetQuality(reliquary.Rarity)
+                .SetEquipType(reliquary.Position)
+                .SetSetName(reliquary.ReliquarySet?.Name ?? SH.ModelMetadataUnknownItemName);
+        }
+
+        reliquaryViewBuilder
             .SetLevel($"+{reliquary.Level}")
-            .SetQuality(metaReliquary.RankLevel)
-            .SetEquipType(metaReliquary.EquipType)
-            .SetSetName(metaReliquarySet.Name)
             .SetMainProperty(FightPropertyFormat.ToNameValue(reliquary.MainProperty))
             .SetComposedSubProperties(reliquary.SubPropertyList.SelectAsArray(CreateSubProperty))
             .SetScoreValue(score);

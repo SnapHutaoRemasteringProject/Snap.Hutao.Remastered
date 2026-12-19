@@ -103,6 +103,11 @@ internal static partial class AppDbQueries
         return context.Database.ExecuteSql($"DELETE FROM [gacha_items] WHERE [ArchiveId] = {archiveId} AND [QueryType] = {(int)queryType} AND [Id] >= {endId};");
     }
 
+    public static int DeleteGachaInRange(AppDbContext context, Guid archiveId, GachaType queryType, long fromId, long beforeId)
+    {
+        return context.Database.ExecuteSql($"DELETE FROM [gacha_items] WHERE [ArchiveId] = {archiveId} AND [QueryType] = {(int)queryType} AND [Id] >= {fromId} AND [Id] < {beforeId};");
+    }
+
     public static int DeleteNewerBeyondGacha(AppDbContext context, Guid archiveId, GachaType queryType, long endId)
     {
         return context.Database.ExecuteSql($"DELETE FROM [beyond_gacha_items] WHERE [ArchiveId] = {archiveId} AND [QueryType] = {(int)queryType} AND [Id] >= {endId};");

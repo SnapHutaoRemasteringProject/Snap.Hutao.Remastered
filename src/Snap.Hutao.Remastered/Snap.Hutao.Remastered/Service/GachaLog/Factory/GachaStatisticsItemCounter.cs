@@ -76,6 +76,11 @@ public sealed class GachaStatisticsItemCounter
 
     public Dictionary<Avatar, int> OrangeAvatar { get; }
 
+    // Characters and weapons newer than the local metadata; their rarity is not known.
+    public Dictionary<Avatar, int> UnknownAvatar { get; } = [];
+
+    public Dictionary<Weapon, int> UnknownWeapon { get; } = [];
+
     public Dictionary<Avatar, int> PurpleAvatar { get; }
 
     public Dictionary<Weapon, int> OrangeWeapon { get; }

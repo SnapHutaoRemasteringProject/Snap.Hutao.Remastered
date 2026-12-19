@@ -1,6 +1,7 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
+using Snap.Hutao.Remastered.Model.Metadata;
 using Snap.Hutao.Remastered.Model.Metadata.Avatar;
 using Snap.Hutao.Remastered.Model.Metadata.Item;
 using Snap.Hutao.Remastered.Model.Metadata.Weapon;
@@ -257,9 +258,12 @@ public static class MetadataServiceContextExtension
 
     extension(IMetadataDictionaryIdAvatarSource context)
     {
+        /// <summary>
+        /// Returns <see cref="UnknownMetadata"/>'s stand-in when the id is newer than the local metadata.
+        /// </summary>
         public Avatar GetAvatar(AvatarId id)
         {
-            return context.IdAvatarMap[id];
+            return context.IdAvatarMap.TryGetValue(id, out Avatar? avatar) ? avatar : UnknownMetadata.GetAvatar(id);
         }
     }
 
@@ -281,17 +285,23 @@ public static class MetadataServiceContextExtension
 
     extension(IMetadataDictionaryIdMaterialSource context)
     {
+        /// <summary>
+        /// Returns <see cref="UnknownMetadata"/>'s stand-in when the id is newer than the local metadata.
+        /// </summary>
         public Material GetMaterial(MaterialId id)
         {
-            return context.IdMaterialMap[id];
+            return context.IdMaterialMap.TryGetValue(id, out Material? material) ? material : UnknownMetadata.GetMaterial(id);
         }
     }
 
     extension(IMetadataDictionaryIdWeaponSource context)
     {
+        /// <summary>
+        /// Returns <see cref="UnknownMetadata"/>'s stand-in when the id is newer than the local metadata.
+        /// </summary>
         public Weapon GetWeapon(WeaponId id)
         {
-            return context.IdWeaponMap[id];
+            return context.IdWeaponMap.TryGetValue(id, out Weapon? weapon) ? weapon : UnknownMetadata.GetWeapon(id);
         }
     }
 

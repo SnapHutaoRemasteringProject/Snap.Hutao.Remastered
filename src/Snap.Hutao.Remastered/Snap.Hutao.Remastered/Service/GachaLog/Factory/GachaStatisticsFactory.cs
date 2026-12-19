@@ -4,6 +4,7 @@
 using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Model.Entity;
 using Snap.Hutao.Remastered.Model.Intrinsic;
+using Snap.Hutao.Remastered.Model.Metadata;
 using Snap.Hutao.Remastered.Model.Metadata.Avatar;
 using Snap.Hutao.Remastered.Model.Metadata.Item;
 using Snap.Hutao.Remastered.Model.Metadata.Weapon;
@@ -79,6 +80,9 @@ public sealed partial class GachaStatisticsFactory : IGachaStatisticsFactory
                                 itemCounter.PurpleAvatar.IncreaseByOne(avatar);
                                 targetHistoryWishBuilder?.IncreasePurple(avatar);
                                 break;
+                            case QualityType.QUALITY_NONE when UnknownMetadata.IsUnknown(avatar):
+                                itemCounter.UnknownAvatar.IncreaseByOne(avatar);
+                                break;
                         }
 
                         standardWishBuilder.Track(item, avatar, isUp);
@@ -107,6 +111,9 @@ public sealed partial class GachaStatisticsFactory : IGachaStatisticsFactory
                             case QualityType.QUALITY_BLUE:
                                 targetHistoryWishBuilder?.IncreaseBlue(weapon);
                                 itemCounter.BlueWeapon.IncreaseByOne(weapon);
+                                break;
+                            case QualityType.QUALITY_NONE when UnknownMetadata.IsUnknown(weapon):
+                                itemCounter.UnknownWeapon.IncreaseByOne(weapon);
                                 break;
                         }
 
@@ -190,11 +197,13 @@ public sealed partial class GachaStatisticsFactory : IGachaStatisticsFactory
             // Avatars
             OrangeAvatars = itemCounter.OrangeAvatar.ToStatisticsImmutableArray(),
             PurpleAvatars = itemCounter.PurpleAvatar.ToStatisticsImmutableArray(),
+            UnknownAvatars = itemCounter.UnknownAvatar.ToStatisticsImmutableArray(),
 
             // Weapons
             OrangeWeapons = itemCounter.OrangeWeapon.ToStatisticsImmutableArray(),
             PurpleWeapons = itemCounter.PurpleWeapon.ToStatisticsImmutableArray(),
             BlueWeapons = itemCounter.BlueWeapon.ToStatisticsImmutableArray(),
+            UnknownWeapons = itemCounter.UnknownWeapon.ToStatisticsImmutableArray(),
 
             // Typed wish summary
             StandardWish = standardWish,

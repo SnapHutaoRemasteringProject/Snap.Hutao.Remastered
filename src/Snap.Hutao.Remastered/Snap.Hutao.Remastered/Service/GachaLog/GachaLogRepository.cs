@@ -1,7 +1,9 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
+using Microsoft.EntityFrameworkCore.Storage;
 using Snap.Hutao.Remastered.Core.Database;
+using Snap.Hutao.Remastered.Core.Diagnostics;
 using Snap.Hutao.Remastered.Model.Entity;
 using Snap.Hutao.Remastered.Model.Entity.Database;
 using Snap.Hutao.Remastered.Service.Abstraction;
@@ -95,6 +97,28 @@ public sealed partial class GachaLogRepository : IGachaLogRepository
     public void RemoveGachaItemRangeByArchiveIdAndQueryTypeNewerThanEndId(Guid archiveId, GachaType queryType, long endId)
     {
         this.WithDatabase(context => AppDbQueries.DeleteNewerGacha(context, archiveId, queryType, endId));
+    }
+
+    public void ReplaceGachaItemRangeByArchiveIdAndQueryTypeInRange(Guid archiveId, GachaType queryType, long fromId, long beforeId, IEnumerable<GachaItem> items)
+    {
+        List<GachaItem> itemList = [.. items];
+        using SentrySpanScope span = SentrySpanScope.StartOperation("db.replace_gacha_range", "db");
+        span.SetData("db.rows", itemList.Count);
+
+        using (IServiceScope scope = ServiceProvider.CreateScope())
+        {
+            AppDbContext appDbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            using (IDbContextTransaction transaction = appDbContext.Database.BeginTransaction())
+            {
+                AppDbQueries.DeleteGachaInRange(appDbContext, archiveId, queryType, fromId, beforeId);
+
+                appDbContext.GachaItems.AddRange(itemList);
+                appDbContext.SaveChanges();
+
+                transaction.Commit();
+            }
+        }
     }
 
     public ImmutableArray<string> GetGachaArchiveUidImmutableArray()

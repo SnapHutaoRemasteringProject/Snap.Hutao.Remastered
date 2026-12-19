@@ -10,6 +10,11 @@ public sealed partial class GachaAvatarIconConverter : ValueConverter<string, Ur
 {
     public static Uri IconNameToUri(string name)
     {
+        if (name is UnknownMetadata.UnknownIconName)
+        {
+            return StaticResourcesEndpoints.ItemIconUnknown;
+        }
+
         if (string.IsNullOrEmpty(name))
         {
             return default!;

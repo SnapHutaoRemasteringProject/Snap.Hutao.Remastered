@@ -94,10 +94,10 @@ public sealed partial class CultivationService : ICultivationService
                 switch (entry.Type)
                 {
                     case CultivateType.AvatarAndSkill:
-                        calculableAvatar = CalculableAvatar.From(context.IdAvatarMap[(AvatarId)entry.Id]);
+                        calculableAvatar = CalculableAvatar.From(context.GetAvatar((AvatarId)entry.Id));
                         break;
                     case CultivateType.Weapon:
-                        calculableWeapon = CalculableWeapon.From(context.IdWeaponMap[(WeaponId)entry.Id]);
+                        calculableWeapon = CalculableWeapon.From(context.GetWeapon((WeaponId)entry.Id));
                         break;
                 }
 

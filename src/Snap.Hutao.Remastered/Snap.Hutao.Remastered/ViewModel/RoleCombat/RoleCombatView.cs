@@ -140,7 +140,7 @@ public sealed partial class RoleCombatView : ObservableObject, IEntityAccess<Rol
             return default;
         }
 
-        return new(avatarDamage.Value, context.IdAvatarMap[avatarDamage.AvatarId]);
+        return new(avatarDamage.Value, context.GetAvatar(avatarDamage.AvatarId));
     }
 
     protected override void OnPropertyChanged(PropertyChangedEventArgs e)

@@ -28,9 +28,13 @@ public sealed class GachaStatistics
 
     public required ImmutableArray<StatisticsItem> PurpleAvatars { get; init; }
 
+    public required ImmutableArray<StatisticsItem> UnknownAvatars { get; init; }
+
     public required ImmutableArray<StatisticsItem> OrangeWeapons { get; init; }
 
     public required ImmutableArray<StatisticsItem> PurpleWeapons { get; init; }
 
     public required ImmutableArray<StatisticsItem> BlueWeapons { get; init; }
+
+    public required ImmutableArray<StatisticsItem> UnknownWeapons { get; init; }
 }

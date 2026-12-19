@@ -611,6 +611,20 @@
                                 </StackPanel>
                             </Border>
                         </Border>
+                        <Border
+                            Margin="0,16,0,0"
+                            cw:Effects.Shadow="{ThemeResource CompatCardShadow}"
+                            Visibility="{x:Bind DataContext.Statistics.UnknownAvatars.IsDefaultOrEmpty, Converter={StaticResource BoolToVisibilityRevertConverter}, Mode=OneWay, FallbackValue=Collapsed}">
+                            <Border Padding="16,16,12,4" Style="{ThemeResource AcrylicBorderCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource BaseTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewControlStatisticsCardUnknownText}"/>
+                                    <GridView
+                                        ItemTemplate="{StaticResource HistoryWishGridTemplate}"
+                                        ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.Statistics.UnknownAvatars, DataContext.Statistics.UnknownAvatars.IsDefaultOrEmpty), Mode=OneWay}"
+                                        SelectionMode="None"/>
+                                </StackPanel>
+                            </Border>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
             </PivotItem>
@@ -655,6 +669,20 @@
                                     <GridView
                                         ItemTemplate="{StaticResource HistoryWishGridTemplate}"
                                         ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.Statistics.BlueWeapons, DataContext.Statistics.BlueWeapons.IsDefaultOrEmpty), Mode=OneWay}"
+                                        SelectionMode="None"/>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border
+                            Margin="0,16,0,0"
+                            cw:Effects.Shadow="{ThemeResource CompatCardShadow}"
+                            Visibility="{x:Bind DataContext.Statistics.UnknownWeapons.IsDefaultOrEmpty, Converter={StaticResource BoolToVisibilityRevertConverter}, Mode=OneWay, FallbackValue=Collapsed}">
+                            <Border Padding="16,16,12,4" Style="{ThemeResource AcrylicBorderCardStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource BaseTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewControlStatisticsCardUnknownText}"/>
+                                    <GridView
+                                        ItemTemplate="{StaticResource HistoryWishGridTemplate}"
+                                        ItemsSource="{x:Bind shux:ItemsSourceHelper.Create(DataContext.Statistics.UnknownWeapons, DataContext.Statistics.UnknownWeapons.IsDefaultOrEmpty), Mode=OneWay}"
                                         SelectionMode="None"/>
                                 </StackPanel>
                             </Border>

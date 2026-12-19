@@ -452,6 +452,14 @@ the build fails with `CS9275`); write a normal constructor in that case.
   the resulting bundle even if it still does not match the computed version. A missing cache always
   downloads. Background refreshes are silent (no `MetadataInitialization` activity updates) and are
   serialized with the foreground refresh in `HttpMetadataBundleSource`.
+- **Ids from the game or the Hutao server may be newer than the metadata.** A character, weapon or
+  material can exist in the game before the metadata has it. Resolve such ids through `GetAvatar` /
+  `GetWeapon` / `GetMaterial` (`MetadataServiceContextExtension`), never `IdAvatarMap[id]` and the
+  like: those helpers return a `UnknownMetadata` stand-in that keeps the id, is named 未知物品 and
+  uses the `Item_Unknown` icon, instead of throwing. A stand-in has no skills, constellations,
+  ascension or grow curves, so code that reads those checks `UnknownMetadata.IsUnknown` first
+  (`SummaryAvatarFactory` is the example). Wish records keep the item id the game sends; only a
+  record with neither a known name nor an id is held back until the metadata catches up.
 - Pages read through the `GetContextAsync` extensions
   (`Service/Metadata/ContextAbstraction/MetadataServiceContextExtension.cs`) and the
   `Service/Metadata/MetadataServiceImmutable*Extension.cs` projections; both go through
@@ -750,6 +758,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 | Date | Change |
 |---|---|
 | 2026-12-19 | Added game launch preset configs (#422): `launch_game_preset_config` stores named snapshots (`LaunchGamePresetConfig.SettingsJson`) mirrored after the backpack reliquary score config flow (`IsActive`, `InnerId`, repository/service CRUD and preset dialog). Presets cover only display/performance/window/platform/touch/injection settings; changing one of those launch options auto-saves the active preset (`LaunchGamePresetSettings.Subscribe`). The launch page preset combo applies a saved snapshot immediately and the gear dialog supports new/delete/apply. Added migration `20261219021228_AddLaunchGamePresetConfig` (49 migrations, 26 database entities) and regenerated the database SQL/catalog/model. |
+| 2026-12-17 | Added `UnknownMetadata` stand-ins (§5.5): `GetAvatar`/`GetWeapon`/`GetMaterial` no longer throw for ids newer than the metadata, and the direct `IdAvatarMap`/`IdWeaponMap` lookups for game or Hutao-server ids in 我的角色, wish history, 深境螺旋, 幻想真境剧诗, 养成计划 and team statistics go through them. Unknown wish items keep the id the game sends (issue #457). |
 | 2026-12-12 | The proto metadata bundle cache now expires after 21 days instead of 7 (`MetadataBundleConstants.MaxCacheAge`), so an offline client keeps a validated bundle for half a normal 42-day version cycle before it is removed and the source falls back to Git. §5.5 updated. |
 | 2026-12-11 | Fixed the Dependabot NuGet entry point in `.github/dependabot.yml`: `directory` pointed at the pre-rename path `/src/Snap.Hutao` (no such directory, so no NuGet updates ran) and now points at `/src/Snap.Hutao.Remastered`, which contains `Snap.Hutao.Remastered.slnx`; removed the resolved drift row from §8. |
 | 2026-12-05 | Generalized the Native AOT XAML connector rule in §5.3 beyond wiki views: a `DataTemplate` root must stay a framework type (wrap a custom root in a single-child `Grid`), and properties bound on custom controls use classic `{Binding}` with generated bindable accessors. Fixes the 幽境危战 page crash (#435, Sentry `SNAP-HUTAO-REMASTERED-16Z`). |

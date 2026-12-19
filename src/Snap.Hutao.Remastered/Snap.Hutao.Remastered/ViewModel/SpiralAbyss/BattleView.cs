@@ -4,6 +4,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Snap.Hutao.Remastered.Model.Metadata.Tower;
 using Snap.Hutao.Remastered.Model;
+using Snap.Hutao.Remastered.Service.Metadata.ContextAbstraction;
 using Snap.Hutao.Remastered.Web.Hoyolab.Takumi.GameRecord.SpiralAbyss;
 using System.Collections.Immutable;
 
@@ -48,6 +49,6 @@ public sealed partial class BattleView : ObservableObject
     public void Attach(SpiralAbyssBattle battle, TimeSpan offset, SpiralAbyssMetadataContext context)
     {
         Time = $"{DateTimeOffset.FromUnixTimeSeconds(battle.Timestamp).ToOffset(offset):yyyy.MM.dd HH:mm:ss}";
-        Avatars = battle.Avatars.SelectAsArray(static (a, context) => AvatarView.From(context.IdAvatarMap[a.Id]), context);
+        Avatars = battle.Avatars.SelectAsArray(static (a, context) => AvatarView.From(context.GetAvatar(a.Id)), context);
     }
 }
