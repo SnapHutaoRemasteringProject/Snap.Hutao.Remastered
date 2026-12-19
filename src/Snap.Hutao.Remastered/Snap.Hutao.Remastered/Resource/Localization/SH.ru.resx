@@ -5021,7 +5021,7 @@
     <value>Выберите программу для запуска</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartPickPathDescription" xml:space="preserve">
-    <value>Выберите путь к программе, который нужно запустить, он должен заканчиваться на '.exe'</value>
+    <value>从已安装应用中选择，或浏览可执行文件（.exe）</value>
   </data>
   <data name="ViewPageLaunchGameAdvancedStartOpenCommunityAction" xml:space="preserve">
     <value>Перейти в сообщество за программами, которыми поделились</value>
@@ -5058,6 +5058,21 @@
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartExtracting" xml:space="preserve">
     <value>Распаковка {0} ({1}/{2})</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerTitle" xml:space="preserve">
+    <value>选择启动程序</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerSearchPlaceholder" xml:space="preserve">
+    <value>搜索应用名称或路径</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerBrowse" xml:space="preserve">
+    <value>浏览可执行文件...</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerEmpty" xml:space="preserve">
+    <value>未找到匹配的应用</value>
+  </data>
+  <data name="ViewDialogLaunchGameAdvancedStartProgramPickerLoading" xml:space="preserve">
+    <value>正在加载应用列表...</value>
   </data>
   <data name="ViewDialogLaunchGameAdvancedStartTitle" xml:space="preserve">
     <value>Скачать пользовательскую программу из пользовательского источника</value>
@@ -5144,7 +5159,7 @@
     <value>Путь к пользовательской программе запуска не задан</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramNotExists" xml:space="preserve">
-    <value>Пользовательская программа запуска не существует</value>
+    <value>自定义启动程序不存在或无法访问</value>
   </data>
   <data name="ViewModelLaunchGameAdvancedStartProgramLaunched" xml:space="preserve">
     <value>Пользовательская программа запущена</value>
