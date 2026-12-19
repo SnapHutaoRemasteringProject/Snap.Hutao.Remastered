@@ -31,4 +31,34 @@ public sealed class SophonDecodedBuild
     public ImmutableArray<SophonDecodedManifest> Manifests { get; }
 
     public int TotalChunks { get => Manifests.Sum(SumSophonDecodedManifestAssets); }
+
+    /// <summary>A copy that keeps only the matching assets, with totals recomputed from them.</summary>
+    public SophonDecodedBuild WhereAssets(Func<AssetProperty, bool> predicate)
+    {
+        long downloadTotalBytes = 0L;
+        long uncompressedTotalBytes = 0L;
+        ImmutableArray<SophonDecodedManifest>.Builder manifests = ImmutableArray.CreateBuilder<SophonDecodedManifest>();
+        foreach (SophonDecodedManifest manifest in Manifests)
+        {
+            SophonManifestProto data = new();
+            foreach (AssetProperty asset in manifest.Data.Assets)
+            {
+                if (!predicate(asset))
+                {
+                    continue;
+                }
+
+                data.Assets.Add(asset);
+                downloadTotalBytes += asset.AssetChunks.Sum(static chunk => chunk.ChunkSize);
+                uncompressedTotalBytes += asset.AssetSize;
+            }
+
+            if (data.Assets.Count > 0)
+            {
+                manifests.Add(manifest.WithData(data));
+            }
+        }
+
+        return new(Tag, downloadTotalBytes, uncompressedTotalBytes, manifests.ToImmutable());
+    }
 }

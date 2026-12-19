@@ -295,6 +295,7 @@ public sealed partial class GamePackageService : IGamePackageService
         using SentrySpanScope span = SentrySpanScope.StartOperation("game.decode_manifests", "game");
         span.SetData("game.manifest_count", build.Manifests.Count);
 
+        GameAssetExclusion exclusion = await GameAssetExclusion.ReadAsync(gameFileSystem.GameDirectory, token).ConfigureAwait(false);
         long downloadTotalBytes = 0L;
         long totalBytes = 0L;
         ImmutableArray<SophonDecodedManifest>.Builder decodedManifests = ImmutableArray.CreateBuilder<SophonDecodedManifest>();
@@ -333,7 +334,11 @@ public sealed partial class GamePackageService : IGamePackageService
                                 if (manifestMd5.Equals(sophonManifest.Manifest.Checksum, StringComparison.OrdinalIgnoreCase))
                                 {
                                     inMemoryManifestStream.Position = 0;
-                                    decodedManifests.Add(new(sophonManifest.ChunkDownload.UrlPrefix, sophonManifest.ChunkDownload.UrlSuffix, SophonManifestProto.Parser.ParseFrom(inMemoryManifestStream)));
+                                    SophonManifestProto manifestData = SophonManifestProto.Parser.ParseFrom(inMemoryManifestStream);
+                                    (long excludedDownloadBytes, long excludedBytes) = exclusion.RemoveFrom(manifestData);
+                                    downloadTotalBytes -= excludedDownloadBytes;
+                                    totalBytes -= excludedBytes;
+                                    decodedManifests.Add(new(sophonManifest.ChunkDownload.UrlPrefix, sophonManifest.ChunkDownload.UrlSuffix, manifestData));
                                 }
                             }
                         }
@@ -420,6 +425,7 @@ public sealed partial class GamePackageService : IGamePackageService
         using SentrySpanScope span = SentrySpanScope.StartOperation("game.decode_diff_manifests", "game");
         span.SetData("game.manifest_count", patchBuild.Manifests.Count);
 
+        GameAssetExclusion exclusion = await GameAssetExclusion.ReadAsync(gameFileSystem.GameDirectory, token).ConfigureAwait(false);
         long downloadTotalBytes = 0L;
         long downloadFileCount = 0L;
         long totalBytes = 0L;
@@ -463,7 +469,13 @@ public sealed partial class GamePackageService : IGamePackageService
                                 if (manifestMd5.Equals(sophonPatchManifest.Manifest.Checksum, StringComparison.OrdinalIgnoreCase))
                                 {
                                     inMemoryManifestStream.Position = 0;
-                                    decodedPatchManifests.Add(new(version, patchBuild.Tag, sophonPatchManifest.DiffDownload.UrlPrefix, sophonPatchManifest.DiffDownload.UrlSuffix, PatchManifest.Parser.ParseFrom(inMemoryManifestStream)));
+                                    PatchManifest patchData = PatchManifest.Parser.ParseFrom(inMemoryManifestStream);
+                                    GameAssetExclusion.ExcludedPatchTotals excluded = exclusion.RemoveFrom(patchData, version);
+                                    downloadTotalBytes -= excluded.DownloadBytes;
+                                    downloadFileCount -= excluded.DownloadFiles;
+                                    totalBytes -= excluded.InstallBytes;
+                                    installFileCount -= excluded.InstallFiles;
+                                    decodedPatchManifests.Add(new(version, patchBuild.Tag, sophonPatchManifest.DiffDownload.UrlPrefix, sophonPatchManifest.DiffDownload.UrlSuffix, patchData));
                                 }
                             }
                         }

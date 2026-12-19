@@ -1,6 +1,7 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
+using CommunityToolkit.Common;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml.Controls;
 using Snap.Hutao.Remastered.Core.Logging;
@@ -13,10 +14,13 @@ using Snap.Hutao.Remastered.Service.Game.FileSystem;
 using Snap.Hutao.Remastered.Service.Game.Package;
 using Snap.Hutao.Remastered.Service.Game.Package.Advanced;
 using Snap.Hutao.Remastered.Service.Game.Package.Advanced.Model;
+using Snap.Hutao.Remastered.Service.Game.Package.Resource;
 using Snap.Hutao.Remastered.Service.Game.Scheme;
 using Snap.Hutao.Remastered.Service.Notification;
+using Snap.Hutao.Remastered.UI.Xaml.View.Dialog;
 using Snap.Hutao.Remastered.Web.Hoyolab.HoyoPlay.Connect.Branch;
 using Snap.Hutao.Remastered.Web.Hoyolab.HoyoPlay.Connect.ChannelSDK;
+using System.Collections.Immutable;
 using System.IO;
 
 namespace Snap.Hutao.Remastered.ViewModel.Game;
@@ -26,6 +30,7 @@ namespace Snap.Hutao.Remastered.ViewModel.Game;
 public sealed partial class GamePackageViewModel : Abstraction.ViewModel
 {
     private readonly IContentDialogFactory contentDialogFactory;
+    private readonly ICutsceneResourceService cutsceneResourceService;
     private readonly GameInstallationService gameInstallationService;
     private readonly AsyncLock reloadLock = new();
     private readonly IGamePackageService gamePackageService;
@@ -50,8 +55,13 @@ public sealed partial class GamePackageViewModel : Abstraction.ViewModel
     [NotifyPropertyChangedFor(nameof(IsNotRefreshing), nameof(IsUpdateAvailable), nameof(IsPredownloadButtonEnabled), nameof(HasInstallationWarning), nameof(CanOperate))]
     public partial bool IsRefreshing { get; private set; }
 
+    // Start and the cutscene manager both write game files, so one must not begin while the other runs.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanOperate))]
+    public partial bool IsOperating { get; private set; }
+
     public bool IsNotRefreshing { get => !IsRefreshing; }
-    public bool CanOperate { get => !IsRefreshing && InstallationInfo is { Channel.ErrorKind: ChannelOptionsErrorKind.None }; }
+    public bool CanOperate { get => !IsRefreshing && !IsOperating && InstallationInfo is { Channel.ErrorKind: ChannelOptionsErrorKind.None }; }
     public string VerifyOperationLabel { get => InstallationInfo is { InstalledVersion: null } ? SH.ViewPageGameVerifyAndRepairLatest : SH.ViewPageLaunchGamePackageOperationVerify; }
     public bool HasInstallationWarning { get => !IsRefreshing && InstallationInfo is { HasVersionProblem: true }; }
     public string VersionSourcesText { get => InstallationInfo is { } info ? SH.FormatViewModelGameInstallationSources(FormatVersion(info.ConfigVersion, info.ConfigStatus), FormatVersion(info.ScriptVersion, info.ScriptStatus)) : string.Empty; }
@@ -211,11 +221,14 @@ public sealed partial class GamePackageViewModel : Abstraction.ViewModel
     private async Task StartAsync(string? operation)
     {
         if (!CanOperate) { return; }
+        IsOperating = true;
         try { await StartCoreAsync(operation).ConfigureAwait(false); }
         catch (OperationCanceledException) when (CancellationToken.IsCancellationRequested) { }
         catch (Exception ex) { messenger.Send(InfoBarMessage.Error(ex)); }
         finally
         {
+            await taskContext.SwitchToMainThreadAsync();
+            IsOperating = false;
             await RefreshInstallationAsync().ConfigureAwait(false);
         }
     }
@@ -455,6 +468,169 @@ public sealed partial class GamePackageViewModel : Abstraction.ViewModel
 
         // Channel sdk can be null
         return channelSDKsWrapper.GameChannelSDKs.FirstOrDefault(sdk => sdk.Game.Id == launchScheme.GameId);
+    }
+
+    [Command("ManageCutscenesCommand")]
+    private async Task ManageCutscenesAsync()
+    {
+        if (!CanOperate) { return; }
+        IsOperating = true;
+        try { await ManageCutscenesCoreAsync().ConfigureAwait(false); }
+        catch (OperationCanceledException) when (CancellationToken.IsCancellationRequested) { }
+        catch (Exception ex) { messenger.Send(InfoBarMessage.Error(ex)); }
+        finally
+        {
+            await taskContext.SwitchToMainThreadAsync();
+            IsOperating = false;
+            await RefreshInstallationAsync().ConfigureAwait(false);
+        }
+    }
+
+    private async Task ManageCutscenesCoreAsync()
+    {
+        SentrySdk.AddBreadcrumb(BreadcrumbFactory2.CreateUI("Manage cutscenes", "GamePackageViewModel.Command"));
+
+        if (!IsInitialized || IsRefreshing)
+        {
+            return;
+        }
+
+        if (await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false))
+        {
+            messenger.Send(InfoBarMessage.Warning(SH.ViewModelGameCutsceneGameRunning));
+            return;
+        }
+
+        const string LockTrace = $"{nameof(GamePackageViewModel)}.{nameof(ManageCutscenesAsync)}";
+        if (launchOptions.TryGetGameFileSystem(LockTrace, out IGameFileSystem? gameFileSystem) is not GameFileSystemErrorKind.None)
+        {
+            return;
+        }
+
+        ArgumentNullException.ThrowIfNull(gameFileSystem);
+        using (gameFileSystem)
+        {
+            ImmutableArray<CutsceneResource> resources = await cutsceneResourceService.GetResourcesAsync(gameFileSystem, CancellationToken).ConfigureAwait(false);
+            if (resources.IsDefaultOrEmpty)
+            {
+                messenger.Send(InfoBarMessage.Warning(SH.ViewModelGameCutsceneMetadataEmpty));
+                return;
+            }
+
+            CutsceneResourceRequest? request;
+            using (IServiceScope scope = serviceProvider.CreateScope())
+            {
+                CutsceneResourceDialog dialog = await contentDialogFactory
+                    .CreateInstanceAsync<CutsceneResourceDialog>(scope.ServiceProvider)
+                    .ConfigureAwait(false);
+                request = await dialog.GetRequestAsync(resources).ConfigureAwait(false);
+            }
+
+            if (request is null || request.Resources.IsDefaultOrEmpty)
+            {
+                return;
+            }
+
+            // The dialog can stay open for a while: check again right before touching files.
+            if (await GameLifeCycle.IsGameRunningAsync(taskContext).ConfigureAwait(false))
+            {
+                messenger.Send(InfoBarMessage.Warning(SH.ViewModelGameCutsceneGameRunning));
+                return;
+            }
+
+            switch (request.Kind)
+            {
+                case CutsceneResourceRequestKind.Remove:
+                    await RemoveCutscenesAsync(gameFileSystem, request).ConfigureAwait(false);
+                    break;
+                case CutsceneResourceRequestKind.Restore:
+                    await RestoreCutscenesAsync(gameFileSystem, request).ConfigureAwait(false);
+                    break;
+            }
+        }
+    }
+
+    private async ValueTask RemoveCutscenesAsync(IGameFileSystem gameFileSystem, CutsceneResourceRequest request)
+    {
+        string size = Converters.ToFileSizeString(request.TotalSize);
+        ContentDialogResult result = await contentDialogFactory
+            .CreateForConfirmCancelAsync(SH.ViewModelGameCutsceneRemoveConfirmTitle, SH.FormatViewModelGameCutsceneRemoveConfirmMessage(request.Resources.Length, size))
+            .ConfigureAwait(false);
+
+        if (result is not ContentDialogResult.Primary)
+        {
+            return;
+        }
+
+        ImmutableArray<string> failed = await cutsceneResourceService.RemoveAsync(gameFileSystem, request.Paths).ConfigureAwait(false);
+        if (!failed.IsEmpty)
+        {
+            messenger.Send(InfoBarMessage.Warning(SH.FormatViewModelGameCutsceneRemovePartiallyFailed(request.Resources.Length - failed.Length, failed.Length)));
+            return;
+        }
+
+        messenger.Send(InfoBarMessage.Success(SH.FormatViewModelGameCutsceneRemoved(request.Resources.Length, size)));
+    }
+
+    /// <summary>
+    /// Takes the cutscenes off the removed list, then runs a verify over just those assets,
+    /// which downloads the missing files without checking the rest of the game.
+    /// </summary>
+    private async ValueTask RestoreCutscenesAsync(IGameFileSystem gameFileSystem, CutsceneResourceRequest request)
+    {
+        if (launchGameShared.GetCurrentLaunchSchemeFromConfigurationFile() is not { } currentScheme)
+        {
+            return;
+        }
+
+        GameInstallationInfo installation = gameInstallationService.Read(gameFileSystem);
+        if (installation.InstalledVersion is not { } installedVersion)
+        {
+            messenger.Send(InfoBarMessage.Warning(installation.HasVersionConflict ? SH.ViewModelGameInstallationConflict : SH.ViewModelGameInstallationInvalid));
+            return;
+        }
+
+        if (await GetCurrentGameBranchAsync(currentScheme).ConfigureAwait(false) is not { } branch)
+        {
+            return;
+        }
+
+        await cutsceneResourceService.UnmarkRemovedAsync(gameFileSystem, request.Paths).ConfigureAwait(false);
+
+        SophonDecodedBuild? localBuild;
+        ContentDialog fetchManifestDialog = await contentDialogFactory
+            .CreateForIndeterminateProgressAsync(SH.UIXamlViewSpecializedSophonProgressDefault)
+            .ConfigureAwait(false);
+        using (await contentDialogFactory.BlockAsync(fetchManifestDialog).ConfigureAwait(false))
+        {
+            BranchWrapper localBranch = LocalSetting.Get(SettingKeys.TreatPredownloadAsMain, false)
+                ? branch.PreDownload?.GetTaggedCopy(installedVersion.ToString()) ?? branch.Main.GetTaggedCopy(installedVersion.ToString())
+                : branch.Main.GetTaggedCopy(installedVersion.ToString());
+            localBuild = await gamePackageService.DecodeManifestsAsync(gameFileSystem, localBranch).ConfigureAwait(false);
+        }
+
+        if (localBuild is null)
+        {
+            return;
+        }
+
+        HashSet<string> paths = new(request.Paths, StringComparer.OrdinalIgnoreCase);
+        SophonDecodedBuild restoreBuild = localBuild.WhereAssets(asset => GameAssetExclusion.ToDataRelativePath(asset.AssetName) is { } path && paths.Contains(path));
+        if (restoreBuild.Manifests.IsEmpty)
+        {
+            // The cutscenes are not part of this version's package: nothing to download.
+            messenger.Send(InfoBarMessage.Warning(SH.ViewModelGameCutsceneRestoreNotInPackage));
+            return;
+        }
+
+        GamePackageOperationContext context = new(serviceProvider, GamePackageOperationKind.Verify, gameFileSystem)
+        {
+            InstallationAtPreparation = installation,
+            LocalBuild = restoreBuild,
+            RemoteBuild = restoreBuild,
+        };
+
+        await gamePackageService.ExecuteOperationAsync(context).ConfigureAwait(false);
     }
 
     private sealed class SophonDecodedBuilds
