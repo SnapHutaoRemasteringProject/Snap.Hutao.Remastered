@@ -1,7 +1,9 @@
 // Copyright (c) Snap Hutao RP. All rights reserved.
 // Licensed under the MIT license.
 
+using Snap.Hutao.Remastered.Core;
 using Snap.Hutao.Remastered.Core.ExceptionService;
+using Snap.Hutao.Remastered.Core.Logging;
 using System.IO;
 using System.Net.Http;
 using System.Net.Http.Json;
@@ -11,6 +13,11 @@ namespace Snap.Hutao.Remastered.Web.MirrorChyan;
 
 internal static class MirrorChyanClient
 {
+    // Match the resources in mirrorchyan_release.yml.
+    private const string LatestEndpoint = "https://mirrorchyan.com/api/resources";
+    private const string PackagedResourceId = "SnapHutaoRemastered_msix";
+    private const string UnpackagedResourceId = "SnapHutaoRemastered";
+
     public const int BufferSize = 81920;
     public const uint DownloadProgressLimit = 80;
     public const string ApiClientName = nameof(MirrorChyanClient);
@@ -19,9 +26,8 @@ internal static class MirrorChyanClient
 
     public static async Task<MirrorChyanMsixPackage> GetPackageAsync(HttpClient client, string? cdk, bool isAlpha, CancellationToken token)
     {
-        // Match the platform of SnapHutaoRemastered_msix in mirrorchyan_release.yml.
         string channel = isAlpha ? "alpha" : "stable";
-        string endpoint = $"https://mirrorchyan.com/api/resources/SnapHutaoRemastered_msix/latest?os=win&arch=x64&channel={channel}&cdk={Uri.EscapeDataString(cdk ?? string.Empty)}";
+        string endpoint = CreateLatestEndpoint(PackagedResourceId, cdk, channel);
         using HttpResponseMessage response = await client.GetAsync(endpoint, token).ConfigureAwait(false);
         MirrorChyanMsixResponse result = await ReadResponseAsync(response, token).ConfigureAwait(false);
         // The Alpha lookup can return a stable release if no matching Alpha exists.
@@ -31,6 +37,27 @@ internal static class MirrorChyanClient
         }
 
         throw HutaoException.Throw(SH.ServiceUpdateMirrorChyanPackageUnavailable);
+    }
+
+    public static async ValueTask ReportLaunchAsync(HttpClient client, CancellationToken token)
+    {
+        try
+        {
+            // The result is only used by MirrorChyan for launch statistics.
+            string resourceId = RuntimeEnvironment.IsPackaged ? PackagedResourceId : UnpackagedResourceId;
+            using HttpResponseMessage response = await client
+                .GetAsync(CreateLatestEndpoint(resourceId, cdk: null, channel: "stable"), HttpCompletionOption.ResponseHeadersRead, token)
+                .ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException)
+        {
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateDebug("MirrorChyan launch statistics request failed", "update"));
+        }
+    }
+
+    private static string CreateLatestEndpoint(string resourceId, string? cdk, string channel)
+    {
+        return $"{LatestEndpoint}/{resourceId}/latest?os=win&arch=x64&channel={channel}&cdk={Uri.EscapeDataString(cdk ?? string.Empty)}";
     }
 
     public static async Task DownloadAsync(HttpClient client, Uri uri, string? sha256, Stream destination, Action<uint?> report, CancellationToken token)
