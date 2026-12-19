@@ -6769,4 +6769,70 @@
   <data name="ViewPagePluginSettingInvalidInteger" xml:space="preserve">
     <value>请输入有效的 32 位整数。</value>
   </data>
+  <data name="ServiceGameCutsceneStatePresent" xml:space="preserve">
+    <value>已下载</value>
+  </data>
+  <data name="ServiceGameCutsceneStateRemoved" xml:space="preserve">
+    <value>已删除</value>
+  </data>
+  <data name="ServiceGameCutsceneStateMissing" xml:space="preserve">
+    <value>缺失</value>
+  </data>
+  <data name="ServiceGameCutsceneTravelerBoy" xml:space="preserve">
+    <value>空</value>
+  </data>
+  <data name="ServiceGameCutsceneTravelerGirl" xml:space="preserve">
+    <value>荧</value>
+  </data>
+  <data name="ViewPageLaunchGamePackageOperationCutscene" xml:space="preserve">
+    <value>过场动画</value>
+  </data>
+  <data name="ViewDialogCutsceneResourceTitle" xml:space="preserve">
+    <value>过场动画管理</value>
+  </data>
+  <data name="ViewDialogCutsceneResourceHint" xml:space="preserve">
+    <value>删除的过场动画会记录在游戏目录中，胡桃安装、修复和更新游戏时不会再下载它们。游戏自身的资源校验仍可能重新下载。恢复只会下载所选的过场动画。</value>
+  </data>
+  <data name="ViewDialogCutsceneResourceSummary" xml:space="preserve">
+    <value>共 {0} 个过场动画，已下载 {1}，已删除 {2}</value>
+  </data>
+  <data name="ViewDialogCutsceneResourceRemove" xml:space="preserve">
+    <value>删除所选</value>
+  </data>
+  <data name="ViewDialogCutsceneResourceRestore" xml:space="preserve">
+    <value>恢复所选</value>
+  </data>
+  <data name="ViewDialogCutsceneResourceSelectPresent" xml:space="preserve">
+    <value>全选已下载</value>
+  </data>
+  <data name="ViewDialogCutsceneResourceSelectTraveler" xml:space="preserve">
+    <value>选择{0}的过场</value>
+  </data>
+  <data name="ViewDialogCutsceneResourceClearSelection" xml:space="preserve">
+    <value>清空选择</value>
+  </data>
+  <data name="ViewDialogCutsceneResourceSelection" xml:space="preserve">
+    <value>已选择 {0} 个，可释放 {1}</value>
+  </data>
+  <data name="ViewModelGameCutsceneGameRunning" xml:space="preserve">
+    <value>原神正在运行（包括其他区服的客户端），请先关闭游戏</value>
+  </data>
+  <data name="ViewModelGameCutsceneMetadataEmpty" xml:space="preserve">
+    <value>无法获取过场动画元数据</value>
+  </data>
+  <data name="ViewModelGameCutsceneRemoveConfirmTitle" xml:space="preserve">
+    <value>删除所选过场动画？</value>
+  </data>
+  <data name="ViewModelGameCutsceneRemoveConfirmMessage" xml:space="preserve">
+    <value>将删除 {0} 个过场动画，释放 {1}。之后可以在过场动画管理中恢复。</value>
+  </data>
+  <data name="ViewModelGameCutsceneRemoved" xml:space="preserve">
+    <value>已删除 {0} 个过场动画，释放 {1}</value>
+  </data>
+  <data name="ViewModelGameCutsceneRestoreNotInPackage" xml:space="preserve">
+    <value>所选过场动画不在当前版本的游戏资源中</value>
+  </data>
+  <data name="ViewModelGameCutsceneRemovePartiallyFailed" xml:space="preserve">
+    <value>已删除 {0} 个过场动画，{1} 个文件正被占用或无权访问，未删除</value>
+  </data>
 </root>

@@ -390,6 +390,12 @@
                                                     Label="{x:Bind DataContext.GamePackageViewModel.VerifyOperationLabel, Mode=OneWay}"
                                                     Style="{StaticResource DefaultAppBarButtonStyle}"/>
                                                 <AppBarButton
+                                                    Command="{x:Bind DataContext.GamePackageViewModel.ManageCutscenesCommand, Mode=OneWay}"
+                                                    Icon="{shuxm:FontIcon Glyph={StaticResource FontIconContentVideo}}"
+                                                    IsEnabled="{x:Bind DataContext.GamePackageViewModel.CanOperate, Mode=OneWay}"
+                                                    Label="{shuxm:ResourceString Name=ViewPageLaunchGamePackageOperationCutscene}"
+                                                    Style="{StaticResource DefaultAppBarButtonStyle}"/>
+                                                <AppBarButton
                                                     Command="{x:Bind DataContext.GamePackageViewModel.StartCommand, Mode=OneWay}"
                                                     CommandParameter="Update"
                                                     Icon="{shuxm:FontIcon Glyph={StaticResource FontIconContentUpArrowShiftKey}}"

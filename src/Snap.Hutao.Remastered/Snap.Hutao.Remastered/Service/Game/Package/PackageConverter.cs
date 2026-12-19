@@ -9,6 +9,7 @@ using Snap.Hutao.Remastered.Core.IO.Compression.Zstandard;
 using Snap.Hutao.Remastered.Core.IO.Hashing;
 using Snap.Hutao.Remastered.Factory.IO;
 using Snap.Hutao.Remastered.Service.Game.FileSystem;
+using Snap.Hutao.Remastered.Service.Game.Package.Advanced;
 using Snap.Hutao.Remastered.Service.Game.Package.Advanced.AssetOperation;
 using Snap.Hutao.Remastered.Service.Game.Package.Advanced.Model;
 using Snap.Hutao.Remastered.Service.Game.Scheme;
@@ -296,8 +297,12 @@ public sealed partial class PackageConverter : IPackageConverter
                     }
 
                     inMemoryManifestStream.Position = 0;
-                    SophonDecodedManifest decodedManifest = new(sophonManifest.ChunkDownload.UrlPrefix, sophonManifest.ChunkDownload.UrlSuffix, SophonManifestProto.Parser.ParseFrom(inMemoryManifestStream));
-                    return new(build.Tag, sophonManifest.Stats.CompressedSize, sophonManifest.Stats.UncompressedSize, [decodedManifest]);
+                    SophonManifestProto manifestData = SophonManifestProto.Parser.ParseFrom(inMemoryManifestStream);
+
+                    // Assets the user removed must not come back through a server switch either.
+                    (long excludedDownloadBytes, long excludedBytes) = GameAssetExclusion.Read(context.GameFileSystem.GameDirectory).RemoveFrom(manifestData);
+                    SophonDecodedManifest decodedManifest = new(sophonManifest.ChunkDownload.UrlPrefix, sophonManifest.ChunkDownload.UrlSuffix, manifestData);
+                    return new(build.Tag, sophonManifest.Stats.CompressedSize - excludedDownloadBytes, sophonManifest.Stats.UncompressedSize - excludedBytes, [decodedManifest]);
                 }
             }
         }

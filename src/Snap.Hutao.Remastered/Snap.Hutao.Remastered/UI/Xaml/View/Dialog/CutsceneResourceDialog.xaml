@@ -1,0 +1,101 @@
+<ContentDialog
+    x:Class="Snap.Hutao.Remastered.UI.Xaml.View.Dialog.CutsceneResourceDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shsgpr="using:Snap.Hutao.Remastered.Service.Game.Package.Resource"
+    xmlns:shuxcth="using:Snap.Hutao.Remastered.UI.Xaml.Control.Theme"
+    xmlns:shuxm="using:Snap.Hutao.Remastered.UI.Xaml.Markup"
+    xmlns:wl="using:WinUI.LiquidGlass"
+    Title="{shuxm:ResourceString Name=ViewDialogCutsceneResourceTitle}"
+    CloseButtonText="{shuxm:ResourceString Name=ContentDialogCancelCloseButtonText}"
+    DefaultButton="Close"
+    IsPrimaryButtonEnabled="False"
+    IsSecondaryButtonEnabled="False"
+    PrimaryButtonText="{shuxm:ResourceString Name=ViewDialogCutsceneResourceRemove}"
+    SecondaryButtonText="{shuxm:ResourceString Name=ViewDialogCutsceneResourceRestore}"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    mc:Ignorable="d">
+
+    <ContentDialog.Resources>
+        <x:Double x:Key="ContentDialogMaxWidth">640</x:Double>
+
+        <DataTemplate x:Key="CutsceneResourceTemplate" x:DataType="shsgpr:CutsceneResource">
+            <Grid Padding="0,6" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        Text="{x:Bind Title}"
+                        TextTrimming="CharacterEllipsis"/>
+                    <TextBlock
+                        Opacity="0.7"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="{x:Bind Description}"
+                        TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <StackPanel
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Spacing="2">
+                    <TextBlock
+                        HorizontalAlignment="Right"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Text="{x:Bind SizeText}"/>
+                    <TextBlock
+                        HorizontalAlignment="Right"
+                        Opacity="0.7"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="{x:Bind StateText}"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </ContentDialog.Resources>
+
+    <StackPanel Width="520" Spacing="12">
+        <TextBlock
+            Style="{StaticResource CaptionTextBlockStyle}"
+            Text="{shuxm:ResourceString Name=ViewDialogCutsceneResourceHint}"
+            TextWrapping="Wrap"/>
+
+        <TextBlock x:Name="SummaryTextBlock" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <wl:LiquidGlassButton
+                shuxcth:ControlMaterialState.IsManaged="True"
+                Click="OnSelectPresentClick"
+                Content="{shuxm:ResourceString Name=ViewDialogCutsceneResourceSelectPresent}"/>
+            <wl:LiquidGlassButton
+                x:Name="SelectBoyButton"
+                shuxcth:ControlMaterialState.IsManaged="True"
+                Click="OnSelectBoyClick"/>
+            <wl:LiquidGlassButton
+                x:Name="SelectGirlButton"
+                shuxcth:ControlMaterialState.IsManaged="True"
+                Click="OnSelectGirlClick"/>
+            <wl:LiquidGlassButton
+                shuxcth:ControlMaterialState.IsManaged="True"
+                Click="OnClearSelectionClick"
+                Content="{shuxm:ResourceString Name=ViewDialogCutsceneResourceClearSelection}"/>
+        </StackPanel>
+
+        <ListView
+            x:Name="ResourceListView"
+            Height="400"
+            ItemTemplate="{StaticResource CutsceneResourceTemplate}"
+            SelectionChanged="OnSelectionChanged"
+            SelectionMode="Multiple">
+            <ListView.ItemContainerStyle>
+                <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+        </ListView>
+
+        <TextBlock x:Name="SelectionTextBlock" Style="{StaticResource CaptionTextBlockStyle}"/>
+    </StackPanel>
+</ContentDialog>
